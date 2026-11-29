@@ -1,0 +1,395 @@
+{
+  "maj": "2026-11-29",
+  "maj_txt": "29 novembre 2026",
+  "ingredients": {
+    "cafe": {"nom": "Café en grains", "unite": "g", "prix": 19, "unite_prix": "€/kg", "note": "Café de qualité de torréfacteur : 14 à 22 € le kilo HT, voir <a href=\"/guides/prix-cafe-en-grains-professionnel/\">notre guide du café en grains</a>."},
+    "lait": {"nom": "Lait entier", "unite": "ml", "prix": 1.05, "unite_prix": "€/L", "note": "Voir <a href=\"/guides/prix-lait-gobelets-professionnel/\">notre guide du prix du lait</a>."},
+    "avoine": {"nom": "Boisson avoine barista", "unite": "ml", "prix": 2.10, "unite_prix": "€/L", "note": "Milieu de notre fourchette de 1,80 à 2,40 € le litre HT (<a href=\"/guides/prix-lait-gobelets-professionnel/\">guide du lait</a>)."},
+    "gobelet": {"nom": "Gobelet + couvercle", "unite": "pièce", "prix": 0.06, "unite_prix": "€", "note": "Notre hypothèse habituelle pour un gobelet carton à emporter ; à mettre à 0 pour une tasse servie sur place."},
+    "gobelet_froid": {"nom": "Gobelet froid + couvercle", "unite": "pièce", "prix": 0.12, "unite_prix": "€", "hyp": true, "note": "Gobelet transparent 12 à 16 oz et son couvercle : hypothèse, nous n'avons pas relevé de tarif professionnel public fiable."},
+    "glace": {"nom": "Glaçons", "unite": "g", "prix": 0.20, "unite_prix": "€/kg", "hyp": true, "note": "Hypothèse pour des glaçons faits sur place (eau, électricité, usure de la machine). Achetés en sac, ils reviennent nettement plus cher."},
+    "choco": {"nom": "Chocolat en poudre", "unite": "g", "prix": 14, "unite_prix": "€/kg", "hyp": true, "note": "Hypothèse. Repères affichés en ligne chez MaxiCoffee le 29 novembre 2026, sans précision HT/TTC : <a href=\"https://www.maxicoffee.com/en-eu/houten-vh2-chocolate-drink-powder-1kg-p-156003.html\">Van Houten VH2, 9,90 € le kilo</a> et <a href=\"https://www.maxicoffee.com/en-eu/monbana-tresor-chocolat-cocoa-powder-1kg-p-2248.html\">Monbana Trésor de chocolat, 20,90 € le kilo</a>."},
+    "chai": {"nom": "Concentré ou sirop chai", "unite": "ml", "prix": 15, "unite_prix": "€/L", "hyp": true, "note": "Hypothèse : nous n'avons pas trouvé de tarif professionnel public fiable pour les concentrés chai en France. À titre de repère, les sirops barista Sweetbird s'affichent entre 10 et 15 € le litre chez MaxiCoffee."},
+    "matcha": {"nom": "Matcha", "unite": "g", "prix": 120, "unite_prix": "€/kg", "hyp": true, "note": "Hypothèse pour un matcha « barista ». Repères publics : <a href=\"https://ileauxepices.com/pro/thes-verts/649-the-matcha-bio.html\">matcha bio grade AAA à 30,90 € HT les 500 g</a> chez L'île aux épices (espace pro), soit 61,80 € le kilo, et <a href=\"https://shop.ikkyu-tea.com/fr-int/products/shizuoka-kagoshima-ff-matcha-1kg-bulk\">matcha « premium barista » à 265 $ le kilo</a> chez Ikkyu."},
+    "the_vrac": {"nom": "Thé en vrac", "unite": "g", "prix": 60, "unite_prix": "€/kg", "hyp": true, "note": "Hypothèse pour un thé de qualité intermédiaire. Repère d'entrée de gamme : <a href=\"https://baristadiscount.com/en/26977-the-noir-pour-professionnels-strong-breakfast-bop-vrac-1-kg-comptoir-francais-du-the.html\">thé noir Strong Breakfast pour professionnels du Comptoir Français du Thé, 38,64 € le kilo</a> chez Barista Discount."},
+    "the_sachet": {"nom": "Sachet de thé", "unite": "pièce", "prix": 0.30, "unite_prix": "€", "hyp": true, "note": "Hypothèse. Repères chez MaxiCoffee : <a href=\"https://www.maxicoffee.com/en-eu/dammann-freres-breakfast-cristaltm-sachets-p-174.html\">Dammann Frères Breakfast, 17,50 € les 50 sachets</a> (0,35 € pièce) et <a href=\"https://www.maxicoffee.com/en-eu/english-shop-organic-english-breakfast-sachets-professionals-p-74541.html\">English Tea Shop bio, 28,90 € les 100 sachets</a> (0,29 € pièce)."},
+    "sirop": {"nom": "Sirop (vanille, caramel…)", "unite": "ml", "prix": 12, "unite_prix": "€/L", "hyp": true, "note": "Hypothèse. Les sirops barista Sweetbird s'affichent entre 10 et 15 € le litre chez MaxiCoffee."},
+    "bouteille": {"nom": "Bouteille 25 cl + bouchon", "unite": "pièce", "prix": 0.30, "unite_prix": "€", "hyp": true, "note": "Hypothèse, très variable selon le verre ou le PET et les quantités."}
+  },
+  "boissons": [
+    {
+      "slug": "espresso",
+      "nom": "Espresso",
+      "de": "d'un espresso",
+      "title": "Coût de revient d'un espresso : calcul et marge (2026)",
+      "description": "Combien coûte un espresso à produire ? Dose de café, gobelet, électricité : le calcul au centime, la marge à 2,10 € et les leviers pour payer moins cher.",
+      "h1": "Coût de revient d'un espresso : le calcul au centime",
+      "mot_cle": "coût de revient espresso",
+      "recette_courte": "9 g de café",
+      "taille": "Tasse de 6 à 8 cl, ou gobelet 4 oz à emporter",
+      "prix_ttc": 2.10,
+      "prix_fourchette": "1,80 à 2,50 €",
+      "chapo": "L'espresso est la boisson la plus simple de votre carte et, souvent, celle qui rapporte le moins en euros par tasse. Une seule matière première, le café, mais une dose qui décide de tout : à 9 g ou à 18 g, ce n'est pas le même produit ni le même coût.",
+      "recette": "<p>Nous prenons ici l'espresso « simple » de la plupart des cafés français : <b>9 g de café moulu</b> pour 25 à 30 ml en tasse. Beaucoup de coffee shops de spécialité servent en réalité un double panier de 16 à 20 g, même quand la carte dit « espresso » : si c'est votre cas, regardez la variante plus bas, le coût double.</p><p>Pas de lait, pas de sirop. À emporter, il faut un petit gobelet ; sur place, la tasse ne coûte que son lavage. Le sucre en bûchette et la touillette ne sont pas comptés ici : ajoutez-les si vous les donnez systématiquement.</p>",
+      "prix_note": "Prix d'exemple : 2,10 €, le même que dans notre <a href=\"/guides/prix-de-vente-cafe-coffee-shop/\">guide du prix de vente</a>. Repère haut de gamme : le café-restaurant du musée d'Orsay affiche l'expresso à 3,50 € (<a href=\"https://www.musee-orsay.fr/sites/default/files/2026-11/Carte_Restaurant.pdf\">carte de novembre 2026</a>), le café Augustine du musée Rodin à 2,90 € (<a href=\"https://www.musee-rodin.fr/sites/default/files/2025-12/AUGUSTINE_Chevalet%20boissons%20chaudes_A5.pdf\">carte boissons chaudes</a>).",
+      "lignes": [{"ing": "cafe", "dose": 9}, {"ing": "gobelet", "dose": 1}],
+      "marge": "<p>Le coefficient paraît confortable, mais l'espresso rapporte peu en valeur absolue : {marge} par tasse, contre plus de 3 € pour un cappuccino. Si vos charges fixes représentent 2 à 3 € par boisson vendue (le calcul est dans notre <a href=\"/guides/prix-de-vente-cafe-coffee-shop/\">guide du prix de vente</a>), un espresso à 2,10 € ne les couvre pas à lui seul. Ce n'est pas un drame : c'est une boisson d'appel, qui fait venir les habitués du matin. Mais il faut le savoir avant de baisser son prix.</p><p>L'électricité de la machine ajoute environ 1,4 centime par tasse en moyenne (voir <a href=\"/guides/consommation-electrique-machine-espresso/\">ce que consomme une machine espresso</a>) : c'est peu, mais sur une boisson à 0,17 € de café, cela représente environ 8 % de plus.</p>",
+      "astuces": [
+        "<b>Pesez la dose.</b> Sur 9 g, un gramme de trop à chaque extraction, c'est 11 % de café en plus. Une balance sous le porte-filtre ou un moulin à dose programmée paie vite.",
+        "<b>Comptez les purges.</b> Le premier café de réglage du matin, les shots ratés et les tests après changement de mouture finissent à l'évier. Notez-les une semaine : c'est souvent 2 à 4 % du café acheté.",
+        "<b>Le prix du kilo pèse plus que tout le reste.</b> Avec une seule ligne de matière, chaque euro de plus au kilo se retrouve presque entièrement dans votre coût. Comparez votre prix sur <a href=\"/carte/\">la carte des prix</a>.",
+        "<b>Servez en tasse quand c'est possible.</b> Le gobelet coûte un tiers du café d'un espresso simple."
+      ],
+      "variantes_intro": "Trois façons courantes de servir un « espresso », au même prix ou presque :",
+      "variantes": [
+        {"nom": "Double espresso (18 g)", "prix_ttc": 3.00, "modifs": {"cafe": {"dose": 18}}},
+        {"nom": "Café de spécialité à 30 €/kg (9 g)", "prix_ttc": 2.50, "modifs": {"cafe": {"prix": 30}}},
+        {"nom": "Servi sur place en tasse", "prix_ttc": 2.10, "retire": ["gobelet"]}
+      ],
+      "liees": ["cafe-allonge-americano", "cortado-noisette", "flat-white"]
+    },
+    {
+      "slug": "cafe-allonge-americano",
+      "nom": "Café allongé / americano",
+      "de": "d'un café allongé",
+      "title": "Coût de revient d'un café allongé ou americano",
+      "description": "Café allongé ou americano : combien coûte-t-il vraiment ? Double dose, eau chaude, gobelet : le calcul ligne par ligne, la marge à 3 € et les pièges à éviter.",
+      "h1": "Coût de revient d'un café allongé ou d'un americano",
+      "mot_cle": "coût de revient café allongé",
+      "recette_courte": "18 g de café + eau chaude",
+      "taille": "Tasse ou gobelet de 8 à 12 oz (240 à 350 ml)",
+      "prix_ttc": 3.00,
+      "prix_fourchette": "2,50 à 3,50 €",
+      "chapo": "Le café allongé, c'est la boisson où l'on se trompe le plus souvent de calcul. On le pense « un espresso avec de l'eau », donc à peine plus cher, alors que la plupart des coffee shops le montent sur une double dose. Voilà ce qu'il coûte vraiment.",
+      "recette": "<p>Deux écoles se croisent sous ce nom. Le <b>café allongé à la française</b> fait couler plus d'eau à travers une dose simple : 9 g de café pour 80 à 110 ml, un goût plus amer car on sur-extrait. L'<b>americano</b> verse un double espresso de 18 g sur 150 à 200 ml d'eau chaude, dans un gobelet de 8 à 12 oz. C'est la version la plus courante en coffee shop, et celle que nous calculons ici.</p><p>L'eau sort de la machine : elle ne compte pas en matière, mais elle tire sur la chaudière. Le gobelet est plus grand que pour un espresso ; nous gardons notre hypothèse de 6 centimes, à ajuster si vous utilisez des 12 oz double paroi.</p>",
+      "prix_note": "Prix d'exemple : 3,00 €. Les cartes affichent souvent l'allongé au prix de l'espresso, comme au café Augustine du musée Rodin, à 2,90 € les deux (<a href=\"https://www.musee-rodin.fr/sites/default/files/2025-12/AUGUSTINE_Chevalet%20boissons%20chaudes_A5.pdf\">carte boissons chaudes</a>). Si votre allongé utilise une double dose, ce prix aligné vous coûte de la marge.",
+      "lignes": [{"ing": "cafe", "dose": 18}, {"ing": "gobelet", "dose": 1}],
+      "marge": "<p>À 3,00 €, l'americano garde {part} de part matière : c'est très correct. Le vrai piège est ailleurs. Si vous le vendez au même prix qu'un espresso simple, vous servez deux fois plus de café pour le même chiffre d'affaires. Regardez votre carte : si l'allongé et l'espresso ont le même prix et que l'un utilise 18 g, l'autre 9 g, l'un des deux est mal placé.</p>",
+      "astuces": [
+        "<b>Décidez d'une recette et écrivez-la.</b> Dose simple ou double, la question doit être tranchée pour toute l'équipe. Deux baristas qui ne font pas le même allongé, c'est un coût qui varie du simple au double.",
+        "<b>Préférez l'eau chaude de la colonne à une longue extraction.</b> Allonger en faisant couler 110 ml à travers le café donne une tasse amère : les clients compensent avec du sucre et du lait, et finissent par commander autre chose.",
+        "<b>Proposez une taille.</b> Un americano 12 oz se vend facilement 30 à 50 centimes de plus que le 8 oz, pour la même dose de café et un peu plus d'eau.",
+        "<b>Attention au gobelet.</b> Sur une boisson sans lait, même notre gobelet à 6 centimes pèse 15 % du coût matière : un modèle double paroi plus cher se voit tout de suite."
+      ],
+      "variantes_intro": "Le même nom, des coûts très différents :",
+      "variantes": [
+        {"nom": "Allongé « à la française » (9 g)", "prix_ttc": 2.40, "modifs": {"cafe": {"dose": 9}}},
+        {"nom": "Americano 12 oz, 18 g", "prix_ttc": 3.40},
+        {"nom": "Americano sur place, en tasse", "prix_ttc": 3.00, "retire": ["gobelet"]}
+      ],
+      "liees": ["espresso", "cold-brew", "flat-white"]
+    },
+    {
+      "slug": "latte",
+      "nom": "Latte",
+      "de": "d'un latte",
+      "title": "Coût de revient d'un latte : calcul ligne par ligne",
+      "description": "Combien coûte un latte à produire ? 18 g de café, 250 ml de lait, gobelet, lait d'avoine et lait perdu au pichet : le calcul détaillé et la marge à 4,50 €.",
+      "h1": "Coût de revient d'un latte : le calcul ligne par ligne",
+      "mot_cle": "coût de revient latte",
+      "recette_courte": "18 g + 250 ml de lait",
+      "taille": "Tasse ou gobelet de 12 oz (350 ml)",
+      "prix_ttc": 4.50,
+      "prix_fourchette": "4,00 à 5,00 €",
+      "chapo": "Dans un latte, le lait coûte déjà les trois quarts du prix du café. C'est la boisson où le pichet mal dosé et le lait végétal offert font le plus de dégâts sur la marge, et c'est souvent aussi la plus vendue l'après-midi.",
+      "recette": "<p>La recette de référence : un double espresso de <b>18 g</b> et <b>250 ml de lait entier</b> texturé, pour une tasse ou un gobelet de 12 oz. La mousse est plus fine que sur un cappuccino, à peine un centimètre. Certains cafés montent jusqu'à 280 ml de lait sur un 12 oz bien rempli : comptez ce que vos baristas versent vraiment.</p><p>Le chiffre qui compte n'est pas le lait dans la tasse, c'est le lait sorti de la brique. Entre le fond de pichet jeté et le lait réchauffé deux fois, on en perd facilement 10 à 15 %, comme nous l'expliquons dans le <a href=\"/guides/cout-de-revient-cappuccino/\">calcul du cappuccino</a>.</p>",
+      "prix_note": "Prix d'exemple : 4,50 €, celui de notre <a href=\"/guides/prix-de-vente-cafe-coffee-shop/\">guide du prix de vente</a>. Repère : le café du musée Rodin facture le café au lait 5 € (<a href=\"https://www.musee-rodin.fr/sites/default/files/2025-12/AUGUSTINE_Chevalet%20boissons%20chaudes_A5.pdf\">carte boissons chaudes</a>).",
+      "lignes": [{"ing": "cafe", "dose": 18}, {"ing": "lait", "dose": 250}, {"ing": "gobelet", "dose": 1}],
+      "marge": "<p>{part} de part matière, c'est encore loin des 25 à 30 % qui commencent à poser problème. Mais le latte est la boisson la plus sensible au lait : chaque 10 % de lait perdu ajoute environ 3 centimes, et le passage à l'avoine sans supplément en ajoute 26. Sur 60 lattes par jour, l'avoine non facturée sur un tiers d'entre eux, c'est environ 140 € de marge par mois.</p>",
+      "astuces": [
+        "<b>Un pichet par taille de boisson.</b> Un pichet de 600 ml pour un seul latte, c'est la garantie de jeter 100 ml. Gardez un 350 ml pour les boissons seules et un grand pour les commandes groupées.",
+        "<b>Marquez le niveau.</b> Un trait au feutre ou une gravure à l'intérieur du pichet, à la hauteur d'un latte, suffit à régler la plupart des surdosages.",
+        "<b>Facturez le végétal.</b> Avec la boisson avoine à 2,10 € le litre, le lait passe de 0,26 à 0,53 €. Un supplément de 0,30 à 0,50 € couvre l'écart ; le café du musée Rodin facture 0,50 €.",
+        "<b>Mesurez votre perte réelle.</b> Litres achetés sur une semaine divisés par le nombre de boissons lactées vendues dans votre <a href=\"/caisse/\">caisse</a> : vous saurez si votre « 250 ml » en fait 290."
+      ],
+      "variantes_intro": "Ce que changent le lait, la taille et la perte au pichet :",
+      "variantes": [
+        {"nom": "Avoine barista, sans supplément", "prix_ttc": 4.50, "modifs": {"lait": {"ing": "avoine"}}},
+        {"nom": "Avoine barista, + 0,50 €", "prix_ttc": 5.00, "modifs": {"lait": {"ing": "avoine"}}},
+        {"nom": "Avec 12 % de lait perdu (280 ml)", "prix_ttc": 4.50, "modifs": {"lait": {"dose": 280}}},
+        {"nom": "Grand 16 oz (18 g + 350 ml)", "prix_ttc": 5.00, "modifs": {"lait": {"dose": 350}}}
+      ],
+      "liees": ["flat-white", "iced-latte", "mocha"]
+    },
+    {
+      "slug": "flat-white",
+      "nom": "Flat white",
+      "de": "d'un flat white",
+      "title": "Coût de revient d'un flat white : calcul et marge",
+      "description": "Combien coûte un flat white à produire ? Double ristretto, 110 ml de lait, gobelet 6 oz : le coût ligne par ligne, la marge à 4 € et pourquoi c'est rentable.",
+      "h1": "Coût de revient d'un flat white",
+      "mot_cle": "coût de revient flat white",
+      "recette_courte": "18 g + 110 ml de lait",
+      "taille": "Tasse de 160 à 180 ml (5 à 6 oz)",
+      "prix_ttc": 4.00,
+      "prix_fourchette": "3,60 à 4,50 €",
+      "chapo": "Le flat white est une petite boisson vendue presque au prix d'un cappuccino. Peu de lait, beaucoup de café : sur le papier, c'est l'une des boissons lactées les plus rentables de la carte. À condition que la tasse reste petite.",
+      "recette": "<p>La recette la plus répandue : <b>18 g de café</b> en double ristretto ou double espresso, et <b>110 ml de lait</b> texturé très finement, dans une tasse de 160 à 180 ml. Le goût du café domine, c'est tout l'intérêt.</p><p>Le flat white a un défaut côté coûts : il se prépare souvent dans le même grand pichet que les autres boissons. Pour 110 ml servis, il n'est pas rare d'en chauffer 250 et d'en jeter la moitié.</p>",
+      "prix_note": "Prix d'exemple : 4,00 €, celui de notre <a href=\"/guides/prix-de-vente-cafe-coffee-shop/\">guide du prix de vente</a>. La fourchette indiquée plus haut est un ordre de grandeur, pas une moyenne mesurée : regardez les cartes des coffee shops de votre quartier.",
+      "lignes": [{"ing": "cafe", "dose": 18}, {"ing": "lait", "dose": 110}, {"ing": "gobelet", "dose": 1}],
+      "marge": "<p>À {prix}, le flat white dégage {marge} par tasse avec seulement {part} de matière. C'est moins de lait qu'un cappuccino pour un prix voisin : si vos clients l'apprécient, il mérite une place en vue sur l'ardoise. Le seul vrai risque est le pichet : un flat white préparé dans un pichet de latte coûte en pratique 7 centimes de lait ou plus que sur le papier.</p>",
+      "astuces": [
+        "<b>Petit pichet obligatoire.</b> Un pichet de 300 à 350 ml pour les flat whites et cortados limite le lait jeté.",
+        "<b>Ne laissez pas la tasse grossir.</b> Servi en gobelet 8 oz pour « faire plein », le flat white devient un petit latte vendu moins cher.",
+        "<b>Une dose fixe de café.</b> Le flat white est souvent l'occasion de « mettre un peu plus » : décidez une fois pour toutes entre 18 et 20 g.",
+        "<b>L'avoine fonctionne bien ici.</b> Avec seulement 110 ml, le surcoût de l'avoine n'est que de 12 centimes : un supplément de 0,30 € suffit largement."
+      ],
+      "variantes_intro": "Les variantes courantes :",
+      "variantes": [
+        {"nom": "Avoine barista, sans supplément", "prix_ttc": 4.00, "modifs": {"lait": {"ing": "avoine"}}},
+        {"nom": "Dose 20 g (ristretto plus chargé)", "prix_ttc": 4.00, "modifs": {"cafe": {"dose": 20}}},
+        {"nom": "Lait chauffé dans un grand pichet (180 ml sortis)", "prix_ttc": 4.00, "modifs": {"lait": {"dose": 180}}}
+      ],
+      "liees": ["latte", "cortado-noisette", "espresso"]
+    },
+    {
+      "slug": "cortado-noisette",
+      "nom": "Cortado / café noisette",
+      "de": "d'un cortado",
+      "title": "Coût de revient d'un cortado et d'un café noisette",
+      "description": "Cortado ou café noisette : combien coûtent-ils à produire ? Café, quelques millilitres de lait, gobelet : le calcul ligne par ligne et la marge à viser en 2026.",
+      "h1": "Coût de revient d'un cortado et d'un café noisette",
+      "mot_cle": "coût de revient cortado",
+      "recette_courte": "18 g + 40 ml de lait",
+      "taille": "Verre de 120 à 150 ml (4 à 5 oz)",
+      "prix_ttc": 3.40,
+      "prix_fourchette": "3,00 à 3,80 € (noisette : 2,20 à 3,50 €)",
+      "chapo": "Le cortado et le café noisette se ressemblent dans la tasse, beaucoup moins sur la facture. L'un est une double dose coupée de lait chaud, l'autre un espresso simple avec une larme de lait. Les deux ont un point commun : le lait n'y coûte presque rien, c'est le café qui fait le prix.",
+      "recette": "<p>Le <b>cortado</b> espagnol, devenu un classique des coffee shops : <b>18 g de café</b> et environ <b>40 ml de lait</b> chaud peu mousseux, en verre de 120 à 150 ml. Le <b>café noisette</b> français est un espresso simple de 9 g avec 10 à 20 ml de lait ou de mousse, servi dans la tasse de l'espresso.</p><p>Sur 40 ml de lait, la question n'est pas la dose mais le pichet : on chauffe rarement 40 ml seuls. Le lait restant doit repartir dans la boisson suivante ou il finit à l'évier.</p>",
+      "prix_note": "Prix d'exemple : 3,40 €. Repères pour le noisette : 3,50 € au café du musée Rodin (« espresso noisette », <a href=\"https://www.musee-rodin.fr/sites/default/files/2025-12/AUGUSTINE_Chevalet%20boissons%20chaudes_A5.pdf\">carte</a>), 3,60 € au musée d'Orsay (<a href=\"https://www.musee-orsay.fr/sites/default/files/2026-11/Carte_Restaurant.pdf\">carte de novembre 2026</a>). Dans un café de quartier, le noisette se vend souvent bien moins cher.",
+      "lignes": [{"ing": "cafe", "dose": 18}, {"ing": "lait", "dose": 40}, {"ing": "gobelet", "dose": 1}],
+      "marge": "<p>Le cortado a presque le coût d'un americano, avec {part} de part matière à {prix}. Le noisette, lui, est surtout une question de prix : avec 9 g de café et un trait de lait, il coûte à peine plus qu'un espresso. Le facturer 30 à 40 centimes de plus que l'espresso est cohérent, au-delà vos clients le remarqueront.</p>",
+      "astuces": [
+        "<b>Regroupez le lait.</b> Quand un cortado tombe dans une commande avec un cappuccino, chauffez les deux laits ensemble.",
+        "<b>Distinguez les deux sur la carte.</b> Un client qui demande « un noisette » et reçoit un cortado 18 g, c'est 9 g de café donnés.",
+        "<b>Servez en verre sur place.</b> Le cortado se boit vite, au comptoir : le gobelet n'a souvent pas lieu d'être.",
+        "<b>Végétal sans supplément ?</b> Sur 40 ml, l'avoine coûte 4 centimes de plus : ici, vous pouvez l'offrir."
+      ],
+      "variantes_intro": "Du noisette au cortado :",
+      "variantes": [
+        {"nom": "Café noisette (9 g + 15 ml)", "prix_ttc": 2.40, "modifs": {"cafe": {"dose": 9}, "lait": {"dose": 15}}},
+        {"nom": "Cortado à l'avoine", "prix_ttc": 3.40, "modifs": {"lait": {"ing": "avoine"}}},
+        {"nom": "Cortado sur place, en verre", "prix_ttc": 3.40, "retire": ["gobelet"]}
+      ],
+      "liees": ["espresso", "flat-white", "latte"]
+    },
+    {
+      "slug": "chocolat-chaud",
+      "nom": "Chocolat chaud",
+      "de": "d'un chocolat chaud",
+      "title": "Coût de revient d'un chocolat chaud en coffee shop",
+      "description": "Combien coûte un chocolat chaud à produire ? Poudre de chocolat, 200 ml de lait, gobelet : le calcul ligne par ligne, la marge à 4,20 € et le choix du chocolat.",
+      "h1": "Coût de revient d'un chocolat chaud",
+      "mot_cle": "coût de revient chocolat chaud",
+      "recette_courte": "28 g de poudre + 200 ml de lait",
+      "taille": "Tasse ou gobelet de 8 à 12 oz",
+      "prix_ttc": 4.20,
+      "prix_fourchette": "3,80 à 5,00 €",
+      "chapo": "Le chocolat chaud n'a pas de café, mais il coûte plus cher à produire qu'un cappuccino. C'est la boisson d'hiver par excellence, celle des enfants et de ceux qui ne boivent pas de café, et c'est souvent elle qui fait baisser la marge moyenne de la carte sans qu'on s'en aperçoive.",
+      "recette": "<p>La recette de base en coffee shop : <b>25 à 30 g de chocolat en poudre</b> sucré pour <b>200 ml de lait entier</b>, mélangés à la buse vapeur. Nous calculons avec 28 g. Les poudres « barista » contiennent du cacao et du sucre en proportions variables : une poudre à 34 % de cacao et une poudre plus riche ne se dosent pas pareil, lisez la fiche de votre fournisseur.</p><p>Certains cafés travaillent avec du chocolat en pistoles fondu ou une ganache maison : le goût est meilleur, le coût plus élevé et surtout plus difficile à suivre. Si c'est votre cas, pesez une préparation et divisez par le nombre de tasses.</p>",
+      "prix_note": "Prix d'exemple : 4,20 €. Repères haut de gamme : boisson chocolatée à 5 € au café du musée Rodin (<a href=\"https://www.musee-rodin.fr/sites/default/files/2025-12/AUGUSTINE_Chevalet%20boissons%20chaudes_A5.pdf\">carte</a>), chocolat chaud à 6,50 € au musée d'Orsay (<a href=\"https://www.musee-orsay.fr/sites/default/files/2026-11/Carte_Restaurant.pdf\">carte de novembre 2026</a>).",
+      "lignes": [{"ing": "choco", "dose": 28}, {"ing": "lait", "dose": 200}, {"ing": "gobelet", "dose": 1}],
+      "marge": "<p>À {prix}, le chocolat garde {part} de part matière, plus qu'un cappuccino au même prix. Ce n'est pas alarmant, mais l'écart grandit vite avec une poudre plus riche : à 22 € le kilo, la même tasse dépasse 0,80 €. Et le chocolat est souvent vendu moins cher que les boissons au café, « parce qu'il n'y a pas de café dedans ». C'est le raisonnement à éviter.</p><p>Le prix du cacao a été très volatil ces dernières années ; vos fournisseurs répercutent ces mouvements avec retard. Suivez le cours sur <a href=\"/marche/\">le tableau du marché</a>.</p>",
+      "astuces": [
+        "<b>Dosez à la cuillère calibrée.</b> Une cuillère « bombée » ou « rase », c'est facilement 5 g d'écart, soit 7 centimes à chaque tasse.",
+        "<b>Choisissez la poudre sur le coût par tasse, pas au kilo.</b> Une poudre plus riche en cacao se dose parfois moins : comparez à goût égal.",
+        "<b>Facturez la chantilly.</b> Un chocolat viennois se vend 1 € de plus sur les cartes que nous avons regardées (5 € et 6 € au musée Rodin).",
+        "<b>Le lait végétal est plus cher ici aussi.</b> Sur 200 ml, l'avoine ajoute 21 centimes."
+      ],
+      "variantes_intro": "Le chocolat, la dose et le lait :",
+      "variantes": [
+        {"nom": "Poudre haut de gamme à 22 €/kg", "prix_ttc": 4.50, "modifs": {"choco": {"prix": 22}}},
+        {"nom": "Dose généreuse (35 g)", "prix_ttc": 4.20, "modifs": {"choco": {"dose": 35}}},
+        {"nom": "Avoine barista, + 0,50 €", "prix_ttc": 4.70, "modifs": {"lait": {"ing": "avoine"}}}
+      ],
+      "liees": ["mocha", "chai-latte", "matcha-latte"]
+    },
+    {
+      "slug": "chai-latte",
+      "nom": "Chai latte",
+      "de": "d'un chai latte",
+      "title": "Coût de revient d'un chai latte : calcul et marge",
+      "description": "Combien coûte un chai latte à produire ? Concentré ou sirop chai, lait, gobelet : le calcul ligne par ligne, la marge à 4,80 € et le chai maison face au sirop.",
+      "h1": "Coût de revient d'un chai latte",
+      "mot_cle": "coût de revient chai latte",
+      "recette_courte": "30 ml de concentré + 220 ml de lait",
+      "taille": "Gobelet ou tasse de 12 oz (350 ml)",
+      "prix_ttc": 4.80,
+      "prix_fourchette": "4,50 à 5,50 €",
+      "chapo": "Le chai latte se vend presque au prix d'un matcha, mais il repose sur un ingrédient que peu de cafés chiffrent vraiment : le concentré. Un trait de pompe en plus, et c'est la boisson la moins rentable de l'ardoise.",
+      "recette": "<p>La version la plus simple, et la plus répandue : <b>30 ml de concentré ou de sirop chai</b> et <b>220 ml de lait</b> texturé, dans un 12 oz. Monin indique pour son concentré une dilution d'environ 1 pour 8 (<a href=\"https://monin1912.com/products/le-concentre-de-monin-chai-tea\">fiche produit</a>), ce qui donne bien autour de 30 ml pour une boisson de 250 ml.</p><p>Concentré et sirop ne sont pas la même chose : le concentré contient du thé noir infusé et des épices, le sirop seulement un arôme sucré. Le prix au litre peut être proche, le goût non. Un chai « maison » (thé noir, cannelle, cardamome, gingembre, sucre, infusés en grande quantité) revient souvent moins cher par tasse, mais demande du temps de préparation que nous ne savons pas chiffrer pour vous.</p>",
+      "prix_note": "Prix d'exemple : 4,80 €. Repères haut de gamme : chaï latte à 6,50 € au café du musée Rodin (<a href=\"https://www.musee-rodin.fr/sites/default/files/2025-12/AUGUSTINE_Chevalet%20boissons%20chaudes_A5.pdf\">carte</a>), 6,60 € au musée d'Orsay (<a href=\"https://www.musee-orsay.fr/sites/default/files/2026-11/Carte_Restaurant.pdf\">carte de novembre 2026</a>).",
+      "lignes": [{"ing": "chai", "dose": 30}, {"ing": "lait", "dose": 220}, {"ing": "gobelet", "dose": 1}],
+      "marge": "<p>À {prix}, le chai latte garde {part} de part matière : c'est l'une des parts les plus élevées de notre série. Le concentré représente à lui seul plus de la moitié du coût. Notre prix de 15 € le litre est une hypothèse : si vous payez votre chai 20 € le litre, chaque tasse coûte 15 centimes de plus. Regardez votre facture, c'est la ligne qui compte ici.</p>",
+      "astuces": [
+        "<b>Une pompe doseuse, réglée.</b> À 15 € le litre, 10 ml de trop, c'est 15 centimes. Une pompe qui délivre une dose fixe vaut mieux que le versement « à l'œil ».",
+        "<b>Calculez le coût par tasse, pas au litre.</b> Un concentré plus cher mais plus dilué peut revenir moins cher qu'un sirop bon marché qu'on dose à 40 ml.",
+        "<b>Le dirty chai se vend plus cher.</b> Ajouter un espresso simple coûte 17 centimes de café : facturez-le au moins 50 centimes.",
+        "<b>Le chai glacé n'a pas besoin de buse vapeur.</b> Concentré, lait froid, glaçons : moins de lait jeté, mais comptez le gobelet froid."
+      ],
+      "variantes_intro": "Le concentré, le lait et l'espresso :",
+      "variantes": [
+        {"nom": "Concentré à 20 €/L", "prix_ttc": 4.80, "modifs": {"chai": {"prix": 20}}},
+        {"nom": "Dirty chai (+ espresso 9 g)", "prix_ttc": 5.30, "ajouts": [{"ing": "cafe", "dose": 9}]},
+        {"nom": "Avoine barista, + 0,50 €", "prix_ttc": 5.30, "modifs": {"lait": {"ing": "avoine"}}}
+      ],
+      "liees": ["matcha-latte", "the", "chocolat-chaud"]
+    },
+    {
+      "slug": "matcha-latte",
+      "nom": "Matcha latte",
+      "de": "d'un matcha latte",
+      "title": "Coût de revient d'un matcha latte : le vrai calcul",
+      "description": "Combien coûte un matcha latte à produire ? Grammes de matcha, grade, lait, gobelet : le calcul ligne par ligne, la marge à 5,20 € et l'effet du grade.",
+      "h1": "Coût de revient d'un matcha latte",
+      "mot_cle": "coût de revient matcha latte",
+      "recette_courte": "2,5 g de matcha + 220 ml de lait",
+      "taille": "Gobelet ou tasse de 12 oz (350 ml)",
+      "prix_ttc": 5.20,
+      "prix_fourchette": "4,80 à 6,50 €",
+      "chapo": "Le matcha latte est devenu en quelques années une boisson que les clients s'attendent à trouver, et qu'ils acceptent de payer plus cher qu'un latte. Bonne nouvelle : avec un matcha bien choisi, c'est aussi l'une des boissons les plus rentables. Mauvaise nouvelle : avec un matcha mal choisi, c'est le contraire.",
+      "recette": "<p>Pour un 12 oz : <b>2 à 3 g de matcha</b> fouetté dans 30 à 40 ml d'eau à 75–80 °C, puis <b>220 ml de lait</b> texturé. Nous calculons avec 2,5 g, l'équivalent d'une cuillère chashaku bien remplie ou d'une petite cuillère rase. Les cafés qui mettent en avant le goût du matcha montent à 3 ou 4 g.</p><p>Tout se joue sur le <b>grade</b>. Un matcha « culinaire » est fait pour la pâtisserie : amer, terne, il oblige à sucrer. Un matcha « barista » ou « premium latte » est fait pour tenir face au lait. Le matcha « cérémonial », le plus cher, est souvent gâché dans un latte.</p>",
+      "prix_note": "Prix d'exemple : 5,20 €. Repères haut de gamme : matcha latte à 6,50 € au café du musée Rodin (<a href=\"https://www.musee-rodin.fr/sites/default/files/2025-12/AUGUSTINE_Chevalet%20boissons%20chaudes_A5.pdf\">carte</a>) et 6,60 € au musée d'Orsay (<a href=\"https://www.musee-orsay.fr/sites/default/files/2026-11/Carte_Restaurant.pdf\">carte de novembre 2026</a>), où il est aussi proposé frappé à 9 €.",
+      "lignes": [{"ing": "matcha", "dose": 2.5}, {"ing": "lait", "dose": 220}, {"ing": "gobelet", "dose": 1}],
+      "marge": "<p>À {prix} et avec un matcha à 120 € le kilo, la part matière reste à {part} : moins qu'un latte. Mais l'écart entre grades est énorme. Avec un matcha premium à 250 € le kilo dosé à 3 g, le matcha seul passe de 0,30 à 0,75 €. C'est encore viable à plus de 5 €, ça ne l'est plus si vous alignez le prix sur celui d'un latte.</p>",
+      "astuces": [
+        "<b>Pesez une fois, puis gardez la cuillère.</b> Pesez 10 cuillères de votre matcha et divisez : vous connaîtrez votre vraie dose, et le coût qui va avec.",
+        "<b>Choisissez le grade pour le latte, pas pour l'étiquette.</b> Faites goûter deux grades à l'équipe, en latte, à l'aveugle. Le moins cher qui passe le test est le bon.",
+        "<b>Achetez petit, souvent.</b> Le matcha s'oxyde vite une fois ouvert : un sachet d'un kilo entamé pendant trois mois perd sa couleur et son goût. Le format 100 ou 250 g coûte plus cher au kilo mais se jette moins.",
+        "<b>Le lait végétal est la norme ici.</b> Beaucoup de clients matcha demandent de l'avoine : intégrez-le dans le prix de base plutôt que de le facturer en supplément à chaque fois."
+      ],
+      "variantes_intro": "Le grade, le lait et la version glacée :",
+      "variantes": [
+        {"nom": "Matcha premium à 250 €/kg, 3 g", "prix_ttc": 5.50, "modifs": {"matcha": {"prix": 250, "dose": 3}}},
+        {"nom": "Avoine barista, sans supplément", "prix_ttc": 5.20, "modifs": {"lait": {"ing": "avoine"}}},
+        {"nom": "Iced matcha (180 ml lait + glaçons)", "prix_ttc": 5.50, "modifs": {"lait": {"dose": 180}, "gobelet": {"ing": "gobelet_froid"}}, "ajouts": [{"ing": "glace", "dose": 150}]}
+      ],
+      "liees": ["chai-latte", "the", "iced-latte"]
+    },
+    {
+      "slug": "the",
+      "nom": "Thé (vrac ou sachet)",
+      "de": "d'un thé",
+      "title": "Coût de revient d'un thé : vrac ou sachet ?",
+      "description": "Combien coûte une tasse de thé à un café ? Thé en vrac ou en sachet, grammes par théière, gobelet : le calcul ligne par ligne et la marge à 3,50 € en 2026.",
+      "h1": "Coût de revient d'un thé : vrac ou sachet",
+      "mot_cle": "coût de revient thé",
+      "recette_courte": "3 g de thé en vrac",
+      "taille": "Théière ou gobelet de 30 à 40 cl",
+      "prix_ttc": 3.50,
+      "prix_fourchette": "3,00 à 5,50 €",
+      "chapo": "Le thé est la boisson la plus rentable de beaucoup de cartes, et la moins soignée. Quelques grammes de feuilles, de l'eau chaude : le coût matière se compte en centimes. La vraie question est ailleurs : vrac ou sachet, et combien de thés différents garder en stock.",
+      "recette": "<p>Pour une théière ou un gobelet de 30 à 40 cl : <b>2,5 à 3 g de thé en vrac</b>, soit une cuillère à café bombée, ou <b>un sachet</b> de 2 à 3 g. Nous calculons avec 3 g de vrac. L'eau sort de la colonne de la machine ou d'une bouilloire : elle ne compte pas en matière, comme pour l'americano.</p><p>Les thés verts et blancs s'infusent plus bas en température, les thés noirs plus chauds. Une fiche par thé, collée près de la machine, évite les tasses amères qu'on rembourse.</p>",
+      "prix_note": "Prix d'exemple : 3,50 €. Repères haut de gamme : thé à 5 € au café du musée Rodin (<a href=\"https://www.musee-rodin.fr/sites/default/files/2025-12/AUGUSTINE_Chevalet%20boissons%20chaudes_A5.pdf\">carte</a>), 5,50 € pour toute la gamme de thés et infusions au musée d'Orsay (<a href=\"https://www.musee-orsay.fr/sites/default/files/2026-11/Carte_Restaurant.pdf\">carte de novembre 2026</a>).",
+      "lignes": [{"ing": "the_vrac", "dose": 3}, {"ing": "gobelet", "dose": 1}],
+      "marge": "<p>À {prix}, la matière ne pèse que {part} du prix hors taxe : c'est la part la plus basse de toute notre série. Même avec un sachet de marque à 30 centimes, le thé reste plus rentable qu'un cappuccino. La vraie perte sur le thé, ce sont les boîtes qui s'éventent : un thé qu'on vend trois fois par mois et qu'on jette au bout d'un an a un coût par tasse bien plus élevé que celui du tableau.</p><p>Côté TVA, le thé servi en tasse ou en gobelet suit le taux de 10 %. Si vous vendez aussi du thé en vrac au poids, à emporter pour la maison, ce produit relève du taux réduit de 5,5 % applicable aux denrées alimentaires : deux taux, deux touches de caisse.</p>",
+      "astuces": [
+        "<b>Une carte courte.</b> Six thés bien choisis (un noir nature, un Earl Grey, un vert, un parfumé, une infusion, un rooibos) se vendent mieux et s'abîment moins que vingt boîtes.",
+        "<b>Le vrac pour la marge, le sachet pour la régularité.</b> Le vrac revient souvent moins cher par tasse et se vend mieux en théière ; le sachet évite les erreurs de dose aux heures de pointe.",
+        "<b>Pesez la cuillère.</b> Une cuillère « bombée » de thé en feuilles entières peut faire 2 g, une de thé brisé 4 g.",
+        "<b>Proposez la deuxième infusion.</b> En théière, les thés de qualité se réinfusent : un argument pour vendre plus cher sans coût supplémentaire."
+      ],
+      "variantes_intro": "Vrac, sachet et thé haut de gamme :",
+      "variantes": [
+        {"nom": "Sachet à 0,30 € HT", "prix_ttc": 3.50, "modifs": {"the_vrac": {"ing": "the_sachet", "dose": 1}}},
+        {"nom": "Thé d'origine en vrac à 120 €/kg", "prix_ttc": 4.50, "modifs": {"the_vrac": {"prix": 120}}},
+        {"nom": "Servi sur place en théière", "prix_ttc": 3.50, "retire": ["gobelet"]}
+      ],
+      "liees": ["chai-latte", "matcha-latte", "chocolat-chaud"]
+    },
+    {
+      "slug": "cold-brew",
+      "nom": "Cold brew",
+      "de": "d'un cold brew",
+      "title": "Coût de revient d'un cold brew : calcul et rendement",
+      "description": "Combien coûte un cold brew à produire ? Ratio café/eau, café absorbé par le marc, glaçons, gobelet : le calcul ligne par ligne, la marge et la TVA en bouteille.",
+      "h1": "Coût de revient d'un cold brew",
+      "mot_cle": "coût de revient cold brew",
+      "recette_courte": "20 g de café (1:12) + glaçons",
+      "taille": "Gobelet froid de 12 oz : 200 ml de cold brew et des glaçons",
+      "prix_ttc": 4.50,
+      "prix_fourchette": "4,00 à 5,50 €",
+      "chapo": "Le cold brew se prépare la veille, se sert en dix secondes et ne demande pas de machine. Mais il consomme beaucoup plus de café qu'on ne le croit : le marc garde une partie de l'eau, et les glaçons, s'ils fondent trop vite, diluent ce qu'on a payé cher.",
+      "recette": "<p>Le cold brew « prêt à boire » se prépare souvent autour d'un ratio de <b>1 pour 12</b> : 83 g de café moulu gros pour 1 litre d'eau froide, infusés 12 à 18 heures au frais puis filtrés. Le marc retient une partie de l'eau : nous comptons que vous récupérez environ <b>85 %</b> du volume d'eau, soit 850 ml de cold brew par litre (une hypothèse à vérifier avec votre propre matériel).</p><p>Pour servir <b>200 ml</b> de cold brew, il faut donc 200 ÷ 0,85 ÷ 12 ≈ <b>20 g de café</b>, plus que pour un americano. À cela s'ajoutent environ 150 g de glaçons et un gobelet froid avec son couvercle. Pas de vapeur, pas d'extraction : l'électricité de la machine espresso n'entre pas en jeu, celle du réfrigérateur si.</p>",
+      "prix_note": "Prix d'exemple : 4,50 €. La fourchette indiquée plus haut est un ordre de grandeur, pas une moyenne mesurée. Repère haut de gamme : le café frappé est affiché 7,40 € au musée d'Orsay (<a href=\"https://www.musee-orsay.fr/sites/default/files/2026-11/Carte_Restaurant.pdf\">carte de novembre 2026</a>), une autre recette mais la même idée de café froid.",
+      "lignes": [{"ing": "cafe", "dose": 20}, {"ing": "glace", "dose": 150}, {"ing": "gobelet_froid", "dose": 1}],
+      "marge": "<p>À {prix}, le cold brew garde {part} de part matière. Notez que le gobelet froid représente près d'un quart du coût total. Le vrai risque est la perte : un bidon de cold brew préparé pour une journée chaude et qui ne se vend pas, c'est 80 g de café par litre jeté. Le cold brew se garde quelques jours au froid : préparez selon vos ventes des trois derniers jours, pas selon la météo espérée.</p><p><b>La TVA change en bouteille.</b> Servi dans un gobelet pour être bu tout de suite, le cold brew suit le taux de 10 %. Vendu à emporter dans une bouteille fermée, qui permet de le conserver, il relève du taux de 5,5 % : le BOFiP cite les boissons en « bouteilles, fûts, briques ou canettes » (<a href=\"https://bofip.impots.gouv.fr/bofip/2033-PGP.html/identifiant=BOI-TVA-LIQ-30-10-10-20160302\">BOI-TVA-LIQ-30-10-10, § 470</a>). Pour un cas précis, demandez confirmation à votre expert-comptable.</p>",
+      "astuces": [
+        "<b>Servez un concentré.</b> Un cold brew à 1 pour 6 coupé à l'eau ou au lait au moment du service prend moins de place au frigo et se gère plus facilement que des litres de prêt-à-boire.",
+        "<b>Des gros glaçons.</b> Des glaçons pleins et froids fondent moins vite que de la glace pilée ou des glaçons creux : la boisson reste à la bonne concentration, le client ne se plaint pas d'un café « à l'eau ».",
+        "<b>Pressez le marc.</b> Un filtre qu'on laisse égoutter dix minutes de plus récupère une partie de l'eau retenue, donc du café payé.",
+        "<b>Un café moins cher marche bien.</b> L'infusion à froid adoucit l'acidité : un café de qualité à 14–16 € le kilo donne souvent un meilleur cold brew qu'un café de spécialité très fruité."
+      ],
+      "variantes_intro": "Le ratio, le café et la bouteille :",
+      "variantes": [
+        {"nom": "Ratio 1:8, plus corsé (29 g)", "prix_ttc": 4.80, "modifs": {"cafe": {"dose": 29}}},
+        {"nom": "Café à 14 €/kg", "prix_ttc": 4.50, "modifs": {"cafe": {"prix": 14}}},
+        {"nom": "Bouteille 25 cl à emporter (TVA 5,5 %)", "prix_ttc": 4.50, "tva": 5.5, "modifs": {"cafe": {"dose": 25}, "gobelet_froid": {"ing": "bouteille"}}, "retire": ["glace"]}
+      ],
+      "liees": ["iced-latte", "cafe-allonge-americano", "espresso"]
+    },
+    {
+      "slug": "iced-latte",
+      "nom": "Iced latte",
+      "de": "d'un iced latte",
+      "title": "Coût de revient d'un iced latte : calcul et marge",
+      "description": "Combien coûte un iced latte à produire ? Espresso, lait froid, glaçons, gobelet transparent et sirop : le calcul ligne par ligne et la marge à 4,80 € en 2026.",
+      "h1": "Coût de revient d'un iced latte",
+      "mot_cle": "coût de revient iced latte",
+      "recette_courte": "18 g + 180 ml de lait + glaçons",
+      "taille": "Gobelet froid de 12 à 16 oz",
+      "prix_ttc": 4.80,
+      "prix_fourchette": "4,50 à 5,50 €",
+      "chapo": "L'iced latte remplit un grand gobelet avec moins de lait qu'un latte chaud : les glaçons prennent la place. Sur le papier, c'est donc une bonne affaire. Dans la réalité, le gobelet transparent, le sirop offert et les glaçons achetés en sac l'été rattrapent vite la différence.",
+      "recette": "<p>Pour un gobelet de 12 à 16 oz : un double espresso de <b>18 g</b> versé sur <b>150 g de glaçons</b>, puis <b>180 ml de lait froid</b>, sans moussage. Beaucoup de clients ajoutent un sirop vanille ou caramel : comptez 15 ml, soit une à deux pressions de pompe.</p><p>Le lait froid n'est pas chauffé : pas de pichet jeté, c'est un vrai avantage sur le latte chaud. En revanche, il faut un gobelet transparent avec couvercle, qui coûte plus cher que le gobelet carton.</p>",
+      "prix_note": "Prix d'exemple : 4,80 €. Repère haut de gamme : café latte frappé à 8,40 € au musée d'Orsay (<a href=\"https://www.musee-orsay.fr/sites/default/files/2026-11/Carte_Restaurant.pdf\">carte de novembre 2026</a>). Dans un coffee shop de quartier, l'iced latte se vend en général 30 à 50 centimes de plus que le latte chaud.",
+      "lignes": [{"ing": "cafe", "dose": 18}, {"ing": "lait", "dose": 180}, {"ing": "glace", "dose": 150}, {"ing": "gobelet_froid", "dose": 1}],
+      "marge": "<p>À {prix}, l'iced latte garde {part} de part matière, à peu près comme le latte chaud, alors qu'il se vend plus cher. Le gobelet froid y est pour beaucoup : avec notre hypothèse de 12 centimes, il coûte presque les deux tiers du lait. Si vous achetez vos glaçons en sac l'été au lieu de les produire, refaites le calcul avec votre prix au kilo : la ligne glace peut être multipliée par dix.</p>",
+      "astuces": [
+        "<b>Dosez les glaçons.</b> Un gobelet rempli à ras de glace, c'est un client qui trouve sa boisson « petite » et du lait en moins. Une pelle à glace avec une dose fixe règle les deux problèmes.",
+        "<b>Faites payer le sirop.</b> 15 ml de sirop à 12 € le litre coûtent 18 centimes. Le supplément habituel de 0,40 à 0,60 € couvre largement.",
+        "<b>Un seul gobelet froid pour plusieurs boissons.</b> Iced latte, iced matcha, cold brew : la même référence de gobelet et de couvercle, c'est un meilleur prix au volume.",
+        "<b>Pensez aux tasses.</b> Sur place, un verre réutilisable remplace le gobelet : c'est imposé par la loi AGEC dans beaucoup d'établissements (voir notre <a href=\"/guides/prix-lait-gobelets-professionnel/\">guide des gobelets</a>)."
+      ],
+      "variantes_intro": "Sirop, avoine et service sur place :",
+      "variantes": [
+        {"nom": "Iced vanilla latte (+ 15 ml de sirop)", "prix_ttc": 5.30, "ajouts": [{"ing": "sirop", "dose": 15}]},
+        {"nom": "Avoine barista, + 0,50 €", "prix_ttc": 5.30, "modifs": {"lait": {"ing": "avoine"}}},
+        {"nom": "Sur place, en verre", "prix_ttc": 4.80, "retire": ["gobelet_froid"]}
+      ],
+      "liees": ["cold-brew", "latte", "matcha-latte"]
+    },
+    {
+      "slug": "mocha",
+      "nom": "Mocha",
+      "de": "d'un mocha",
+      "title": "Coût de revient d'un mocha : café, chocolat, lait",
+      "description": "Combien coûte un mocha (café mocha) à produire ? Double espresso, chocolat, 200 ml de lait : le calcul ligne par ligne et pourquoi sa marge est la plus serrée.",
+      "h1": "Coût de revient d'un mocha",
+      "mot_cle": "coût de revient mocha",
+      "recette_courte": "18 g + 20 g de chocolat + 200 ml de lait",
+      "taille": "Tasse ou gobelet de 12 oz (350 ml)",
+      "prix_ttc": 5.00,
+      "prix_fourchette": "4,50 à 5,50 €",
+      "chapo": "Le mocha additionne les deux matières les plus chères de votre comptoir : le café et le chocolat. C'est la boisson gourmande que l'on vend à peine plus cher qu'un latte, et celle dont la part matière est la plus élevée de notre série.",
+      "recette": "<p>Un mocha, c'est un latte au chocolat : un double espresso de <b>18 g</b>, <b>20 g de chocolat en poudre</b> (ou 20 à 25 ml de sauce chocolat) et <b>200 ml de lait</b> texturé, dans un 12 oz. On réduit un peu le lait par rapport au latte pour laisser la place au chocolat.</p><p>La sauce chocolat est plus facile à doser à la pompe que la poudre, mais elle se paie souvent plus cher. Comme pour le chocolat chaud, comparez au coût par tasse, à goût égal.</p>",
+      "prix_note": "Prix d'exemple : 5,00 €. La fourchette indiquée plus haut est un ordre de grandeur, pas une moyenne mesurée : le mocha est souvent placé entre le latte et les boissons « signature » de la carte.",
+      "lignes": [{"ing": "cafe", "dose": 18}, {"ing": "choco", "dose": 20}, {"ing": "lait", "dose": 200}, {"ing": "gobelet", "dose": 1}],
+      "marge": "<p>À {prix}, le mocha garde {part} de part matière : c'est la boisson la plus chère à produire de notre série. Il reste rentable, mais il supporte mal les petites générosités : une cuillère de chocolat en plus, une chantilly offerte, un lait d'avoine sans supplément, et l'on dépasse vite 1 € de matière. Vendu au prix du latte, il vous rapporte environ 23 centimes de moins par tasse.</p>",
+      "astuces": [
+        "<b>Écart de prix avec le latte.</b> Le chocolat coûte environ 28 centimes par mocha : un écart de 50 centimes avec le latte est le minimum.",
+        "<b>Une seule poudre pour le chocolat et le mocha.</b> Moins de références, de meilleurs prix au volume, moins de produits entamés.",
+        "<b>Chantilly en option payante.</b> Offerte, elle ajoute de la crème à une boisson qui est déjà la plus chère de la carte à produire.",
+        "<b>Simple dose sur demande.</b> Certains clients veulent surtout le chocolat : proposez un mocha « doux » à 9 g, au même prix."
+      ],
+      "variantes_intro": "Le café, le chocolat et le lait :",
+      "variantes": [
+        {"nom": "Mocha doux (9 g de café)", "prix_ttc": 5.00, "modifs": {"cafe": {"dose": 9}}},
+        {"nom": "Chocolat haut de gamme à 22 €/kg", "prix_ttc": 5.00, "modifs": {"choco": {"prix": 22}}},
+        {"nom": "Avoine barista, sans supplément", "prix_ttc": 5.00, "modifs": {"lait": {"ing": "avoine"}}}
+      ],
+      "liees": ["chocolat-chaud", "latte", "iced-latte"]
+    }
+  ],
+  "cappuccino": {"nom": "Cappuccino", "recette_courte": "18 g + 150 ml de lait", "cout": 0.56, "prix_ttc": 4.20, "url": "/guides/cout-de-revient-cappuccino/"}
+}

@@ -10,26 +10,70 @@
 <title>Créer mon compte gratuit · Tasse Nette</title>
 <meta name="description" content="Créez gratuitement le compte de votre coffee shop sur Tasse Nette : coût par tasse, énergie, cours du café et comparaison de vos prix d'achat avec les cafés de votre région.">
 <link rel="canonical" href="https://tasse-nette.vercel.app/inscription/">
+<style>
+.aide{display:block;font-size:12.5px;color:var(--soft);margin-top:5px}.aide.err{color:var(--err)}.aide.bon{color:var(--ok)}
+.opt{font-weight:400;color:var(--soft)}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--err)}
+.mdp{position:relative}.mdp input{padding-right:84px}
+.oeil{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font:600 13px Inter,sans-serif;color:var(--coffee);padding:8px 10px;border-radius:8px;cursor:pointer}
+.sugg{background:none;border:0;padding:0;font:inherit;color:var(--coffee);text-decoration:underline;cursor:pointer}
+.gain{margin:0 0 18px;padding:0;list-style:none;font-size:14px;color:var(--soft)}.gain li{padding-left:18px;position:relative;margin:4px 0}.gain li::before{content:"";position:absolute;left:3px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--crema)}
+.rass{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 0}
+.ensuite{margin-top:22px;border-top:1px dashed var(--line);padding-top:16px}.ensuite h2{font-size:18px;margin:0 0 8px}
+.ensuite ol{margin:0;padding-left:20px;font-size:14px;color:var(--soft)}.ensuite li{margin:4px 0}
+</style>
 <script src="/assets/anim.js" defer></script></head><body><header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="/#outils">Les outils</a><a href="/carte/">La carte des prix</a><a href="/connexion/">Se connecter</a></nav></header>
 <main class="box">
 <span class="hand">Gratuit, sans carte bancaire</span>
 <h1>Créer le compte de mon café</h1>
 <p>Deux minutes, et vos premiers chiffres sont là.</p>
+<ul class="gain"><li>Le coût et la marge de chaque boisson de votre carte</li><li>Vos prix d'achat comparés aux cafés de votre département</li><li>Le cours du café, du lait et du cacao, en centimes par tasse</li></ul>
 <form id="f" novalidate>
-<label for="nom">Nom du café</label><input id="nom" required minlength="2" maxlength="120" autocomplete="organization">
-<div class="row"><div><label for="dep">Département</label><select id="dep" required></select></div>
-<div><label for="ville">Ville</label><input id="ville" maxlength="80" autocomplete="address-level2"></div></div>
-<label for="email">E-mail</label><input id="email" type="email" required autocomplete="email">
-<label for="mdp">Mot de passe <span style="font-weight:400;color:var(--soft)">(10 caractères minimum)</span></label><input id="mdp" type="password" required minlength="10" autocomplete="new-password">
+<label for="nom">Nom du café</label><input id="nom" required minlength="2" maxlength="120" autocomplete="organization" aria-describedby="a-nom"><span class="aide" id="a-nom"></span>
+<div class="row"><div><label for="dep">Département</label><select id="dep" required aria-describedby="a-dep"></select></div>
+<div><label for="ville">Ville <span class="opt">(facultatif)</span></label><input id="ville" maxlength="80" autocomplete="address-level2"></div></div>
+<span class="aide" id="a-dep">Pour vous comparer aux cafés proches de chez vous.</span>
+<label for="email">E-mail</label><input id="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="a-email"><span class="aide" id="a-email">Pour vous connecter. Pas de publicité.</span>
+<label for="mdp">Mot de passe <span class="opt">(10 caractères minimum)</span></label><div class="mdp"><input id="mdp" type="password" required minlength="10" autocomplete="new-password" aria-describedby="a-mdp"><button type="button" class="oeil" id="oeil" aria-controls="mdp" aria-pressed="false">Afficher</button></div><span class="aide" id="a-mdp">Une phrase courte fait très bien l'affaire, par exemple « mon-espresso-du-matin ».</span>
 <input id="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-<label class="check"><input id="ok" type="checkbox" required> J'accepte que Tasse Nette conserve les données de mon café pour me fournir le service. Mes prix ne sont jamais montrés à personne d'autre : <a href="/confidentialite/">confidentialité</a>.</label>
+<label class="check"><input id="ok" type="checkbox" required aria-describedby="a-ok"> <span>J'accepte que Tasse Nette conserve les données de mon café pour me fournir le service. Mes prix ne sont jamais montrés à personne d'autre : <a href="/confidentialite/">confidentialité</a>.</span></label><span class="aide" id="a-ok"></span>
 <button class="btn" id="go">Créer mon compte gratuit</button>
+<p class="rass">Gratuit, sans carte bancaire. Données hébergées en France, supprimables à tout moment.</p>
 <div id="msg" class="msg" role="status"></div>
 </form>
+<div class="ensuite"><h2>Et ensuite ?</h2><ol>
+<li>Si un e-mail de confirmation vous est envoyé, cliquez sur son lien (pensez à regarder dans les indésirables).</li>
+<li>Votre espace s'ouvre : ajoutez vos prix de café, de lait et de gobelets.</li>
+<li>Le coût et la marge de vos boissons s'affichent tout de suite.</li></ol></div>
 <p class="small">Déjà inscrit ? <a href="/connexion/">Se connecter</a></p>
 </main>
 <script>
 departements($('dep'));
+// Aide à la saisie : messages sous chaque champ, sans bloquer la frappe.
+const DOM = ['gmail.com','hotmail.com','hotmail.fr','outlook.com','outlook.fr','live.fr','yahoo.fr','yahoo.com','orange.fr','wanadoo.fr','free.fr','sfr.fr','laposte.net','icloud.com','bbox.fr','neuf.fr'];
+const dist = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[a.length][b.length]; };
+const AIDE = { email: 'Pour vous connecter. Pas de publicité.', dep: 'Pour vous comparer aux cafés proches de chez vous.', mdp: "Une phrase courte fait très bien l'affaire, par exemple « mon-espresso-du-matin »." };
+function aide(id, txt, type) { const a = $('a-' + id); a.textContent = txt || AIDE[id] || ''; a.className = 'aide' + (type ? ' ' + type : ''); const c = $(id); if (type === 'err') c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid'); }
+const VERIF = {
+  nom: () => $('nom').value.trim().length >= 2 ? '' : 'Indiquez le nom de votre café (2 caractères minimum).',
+  dep: () => $('dep').value ? '' : 'Choisissez votre département dans la liste.',
+  email: () => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim()) ? '' : 'Vérifiez l’adresse : il manque peut-être le « @ » ou le « .fr / .com ».',
+  mdp: () => { const n = 10 - $('mdp').value.length; return n <= 0 ? '' : 'Encore ' + n + ' caractère' + (n > 1 ? 's' : '') + ' pour atteindre 10.'; },
+  ok: () => $('ok').checked ? '' : 'Cochez la case pour que nous puissions garder les données de votre café.'
+};
+const touche = {};
+function verifier(id) { const e = VERIF[id](); if (e) aide(id, e, 'err'); else if (id === 'mdp') aide(id, 'Mot de passe valable.', 'bon'); else if (id !== 'email' || !suggerer()) aide(id, '', ''); return !e; }
+function suggerer() { const v = $('email').value.trim(), at = v.lastIndexOf('@'); if (at < 1) return false; const d = v.slice(at + 1).toLowerCase(); if (DOM.includes(d)) return false;
+  const m = DOM.find((x) => dist(d, x) <= (x.length > 8 ? 2 : 1)); if (!m) return false;
+  const a = $('a-email'); a.className = 'aide'; a.textContent = 'Vouliez-vous dire '; const b = document.createElement('button'); b.type = 'button'; b.className = 'sugg'; b.textContent = v.slice(0, at + 1) + m;
+  b.addEventListener('click', () => { $('email').value = b.textContent; aide('email', '', ''); $('mdp').focus(); }); a.append(b, ' ?'); return true; }
+['nom', 'dep', 'email', 'mdp', 'ok'].forEach((id) => {
+  $(id).addEventListener(id === 'dep' || id === 'ok' ? 'change' : 'blur', () => { touche[id] = true; verifier(id); });
+  $(id).addEventListener('input', () => { if (id === 'mdp' && !touche.mdp) { const n = 10 - $('mdp').value.length; aide('mdp', n > 0 ? 'Encore ' + n + ' caractère' + (n > 1 ? 's' : '') + ' pour atteindre 10.' : 'Mot de passe valable.', n > 0 ? '' : 'bon'); } else if (touche[id]) verifier(id); });
+});
+$('oeil').addEventListener('click', () => { const v = $('mdp').type === 'password'; $('mdp').type = v ? 'text' : 'password'; $('oeil').textContent = v ? 'Masquer' : 'Afficher'; $('oeil').setAttribute('aria-pressed', v); });
+$('f').addEventListener('submit', (e) => { const bad = ['nom', 'dep', 'email', 'mdp', 'ok'].filter((id) => { touche[id] = true; return !verifier(id); }); if (bad.length && !$('site').value) $(bad[0]).focus(); }, true);
 $('f').addEventListener('submit', async (e) => {
   e.preventDefault(); if ($('site').value) return;
   const nom = $('nom').value.trim(), dep = $('dep').value, ville = $('ville').value.trim(), email = $('email').value.trim(), mdp = $('mdp').value;
@@ -38,13 +82,13 @@ $('f').addEventListener('submit', async (e) => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return message('Cette adresse e-mail ne semble pas valide.');
   if (mdp.length < 10) return message('Le mot de passe doit faire au moins 10 caractères.');
   if (!$('ok').checked) return message('Cochez la case pour accepter la conservation des données.');
-  $('go').disabled = true;
+  $('go').disabled = true; $('go').textContent = 'Création du compte…';
   const { data, error } = await tn.auth.signUp({ email, password: mdp, options: { emailRedirectTo: location.origin + '/espace/', data: { cafe_nom: nom, cafe_departement: dep, cafe_ville: ville } } });
-  $('go').disabled = false;
+  $('go').disabled = false; $('go').textContent = 'Créer mon compte gratuit';
   if (error) return message(traduire(error));
   tnEvent('sign_up', { method: 'email', departement: dep });
   if (data.session) return location.href = '/espace/';
   $('f').querySelectorAll('input,select,button').forEach((x) => x.disabled = true);
-  message('Presque fini : un e-mail de confirmation vient de partir à ' + email + '. Cliquez sur le lien pour ouvrir votre espace.', 'ok');
+  message('Presque fini : un e-mail de confirmation vient de partir à ' + email + '. Cliquez sur le lien pour ouvrir votre espace. Rien reçu dans 5 minutes ? Regardez dans les indésirables.', 'ok');
 });
 </script></body></html>
