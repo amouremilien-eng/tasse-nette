@@ -28,6 +28,14 @@ summary{transition:color .2s}summary:hover{color:var(--coffee)}
 .logo,.brand{display:inline-block;transition:transform .3s}.logo:hover,.brand:hover{transform:rotate(-2deg) scale(1.03)}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tn-r{opacity:1;transform:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  // Menu : page en cours mise en avant, ombre de la barre collante au défilement.
+  const chemin = location.pathname;
+  document.querySelectorAll('header.top nav a').forEach(a => {
+    const h = a.getAttribute('href') || '';
+    if (h === '/guides/' && (chemin.startsWith('/guides/') || chemin.startsWith('/cout-de-revient/'))) a.setAttribute('aria-current', 'page');
+  });
+  const barre = document.querySelector('header.top');
+  if (barre) { const f = () => barre.classList.toggle('tn-colle', scrollY > 8); addEventListener('scroll', f, { passive: true }); f(); }
   if (calme) return;
 
   // 1. Apparition au défilement : uniquement ce qui est sous la ligne de flottaison au chargement.

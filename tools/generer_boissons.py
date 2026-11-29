@@ -241,7 +241,7 @@ def page_boisson(b):
                f'avec la TVA à 10 % des boissons servies sur place ou à emporter en gobelet pour une consommation immédiate '
                f'(<a href="{BOFIP}">BOFiP</a>).')
     corps = f"""<article class="art">
-<p class="crumb"><a href="/">Accueil</a> › <a href="/guides/">Guides</a> › <a href="{HUB}">Coût de revient</a> › {html.escape(b['nom'])}</p>
+<nav aria-label="Fil d'Ariane" class="crumb"><a href="/">Accueil</a><span class="tn-sep" aria-hidden="true"></span><a href="/guides/">Guides</a><span class="tn-sep" aria-hidden="true"></span><a href="{HUB}">Coût de revient</a><span class="tn-sep" aria-hidden="true"></span><span class="tn-ici" aria-current="page">{html.escape(b['nom'])}</span></nav>
 <span class="hand">Coût de revient par boisson</span>
 <h1>{html.escape(b['h1'])}</h1>
 <p class="maj">Mis à jour le {DONNEES['maj_txt']}</p>
@@ -319,7 +319,7 @@ def page_hub():
         f'<li><a href="{HUB}{b["slug"]}/"><b>{html.escape(b["title"].split(" : ")[0], quote=False)}</b></a><br>{html.escape(b["description"])}</li>'
         for b, _ in stats)
     corps = f"""<article class="art">
-<p class="crumb"><a href="/">Accueil</a> › <a href="/guides/">Guides</a> › Coût de revient</p>
+<nav aria-label="Fil d'Ariane" class="crumb"><a href="/">Accueil</a><span class="tn-sep" aria-hidden="true"></span><a href="/guides/">Guides</a><span class="tn-sep" aria-hidden="true"></span><span class="tn-ici" aria-current="page">Coût de revient</span></nav>
 <span class="hand">Coût de revient par boisson</span>
 <h1>Coût de revient des boissons d'un coffee shop</h1>
 <p class="maj">Mis à jour le {DONNEES['maj_txt']}</p>
