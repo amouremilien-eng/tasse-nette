@@ -53,6 +53,7 @@ svg.map path:hover{stroke:var(--ink);stroke-width:1.2}
 .foot{font-size:12.5px;color:var(--soft);padding:16px 4px 0;max-width:80ch}
 @media (max-width:860px){.grid{grid-template-columns:1fr}.head h1{font-size:28px}}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs a{padding:6px 14px;border-radius:99px;font-size:13px;color:var(--soft);background:#fffaf180;text-decoration:none}.tabs a:hover{color:var(--coffee)}.tabs a.on{background:var(--coffee);color:var(--paper)}
+.web h3{margin:2px 0 10px}.web ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.web li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding-bottom:10px;border-bottom:1px dashed rgba(107,66,38,.2)}.web li:last-child{border:0;padding:0}.web a{color:var(--coffee);font-weight:600;text-decoration:none;font-size:14px}.web a:hover{text-decoration:underline}.web .src{grid-row:2;color:var(--soft);font-size:12px}.web b{grid-row:1/3;grid-column:2;align-self:center;text-align:right}.web em{grid-column:1/3;font-style:normal;font-size:12px}.web .note{color:var(--soft);font-size:12px;margin:10px 0 0}
 </style></head>
 <body><div class="wrap">
 <div class="top"><div class="brand">Tasse Nette</div><nav class="tabs" aria-label="Onglets"><a href="../caisse/">Ma caisse</a><a href="../energie/">Énergie</a><a href="../marche/">Le marché</a><a href="../mes-prix/">Mes prix</a><a href="../carte/" class="on" aria-current="page">La carte</a></nav><span class="demo" id="etat">Données de démonstration</span></div>
@@ -73,6 +74,7 @@ svg.map path:hover{stroke:var(--ink);stroke-width:1.2}
   </div>
   <div class="side">
     <div class="card zone" id="zone"></div>
+    <div class="card web" id="web" hidden></div>
     <div class="card rank"><h3 id="rkT">Les écarts</h3><ol id="rk"></ol></div>
   </div>
 </div>
@@ -84,6 +86,14 @@ const GEO={"w":600,"h":578,"deps":[{"c":"01","d":"M404.4,292 405,289.5 405.6,288
 "region":[["Auvergne-Rhône-Alpes",18.406,16.800,19.429,79],["Bourgogne-Franche-Comté",17.209,15.825,18.319,40],["Bretagne",18.341,16.877,18.684,22],["Centre-Val de Loire",18.176,16.814,19.323,34],["Corse",19.801,19.419,21.795,10],["Grand Est",17.815,16.391,18.849,62],["Hauts-de-France",17.641,16.512,18.933,38],["Île-de-France",18.982,17.848,20.765,57],["Normandie",18.130,17.070,18.811,23],["Nouvelle-Aquitaine",17.378,16.453,18.792,55],["Occitanie",17.431,16.273,18.562,81],["Pays de la Loire",17.784,16.153,19.119,46],["Provence-Alpes-Côte d'Azur",19.331,18.338,20.549,47]]}
 ;
 const PROD=[['cafe_grains','Café en grains','€/kg',2],['lait_entier','Lait entier','€/L',2],['avoine_barista','Boisson avoine barista','€/L',2],['gobelet_8oz','Gobelets carton 8 oz','€/1 000',0],['couvercle_8oz','Couvercles 8 oz','€/1 000',0],['chocolat_poudre','Chocolat en poudre','€/kg',2],['sucre_buchettes','Sucre en bûchettes','€/kg',2],['espresso_carte','Espresso (prix de vente)','€/tasse',2]];
+const WEB_URL='https://dbwqlvbkvjamxixkwegq.supabase.co/rest/v1/derniers_prix_catalogue?select=site,url,produit,libelle,prix_unitaire_ht,releve_le';
+let WEB=null;async function loadWeb(){if(WEB)return WEB;try{const r=await fetch(WEB_URL,{headers:{apikey:KEY}});WEB=r.ok?await r.json():[]}catch(e){WEB=[]}return WEB}
+async function drawWeb(nat,P){const L=(await loadWeb()).filter(x=>x.produit===st.prod&&x.prix_unitaire_ht!=null),el=$('web');
+ if(!L.length){el.hidden=true;return}el.hidden=false;
+ const d=new Date(Math.max(...L.map(x=>+new Date(x.releve_le)))).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+ el.innerHTML=`<span class="hand">Relevé sur le web le ${d}</span><h3>Prix affichés en ligne</h3><ul>`+L.map(x=>{const v=+x.prix_unitaire_ht,e=nat?v/nat-1:null;
+  return `<li><a href="${x.url}" target="_blank" rel="noopener">${x.libelle}</a><span class="src">${x.site}</span><b class="num">${fmt(v,P[3])} ${P[2]}</b>${e!=null?`<em style="color:${e>0?'#a2482a':'#4d6b3f'}">${pc(e)} vs médiane France</em>`:''}</li>`}).join('')+
+  `</ul><p class="note">Prix publics hors taxe, sans remise pro. Mis à jour chaque lundi.</p>`}
 const D=Object.fromEntries(DEPS.map(([c,n,r])=>[c,{n,r}]));
 const $=id=>document.getElementById(id);
 const st={prod:'cafe_grains',niv:'departement',sel:'75',data:{}};
@@ -120,6 +130,7 @@ async function draw(){const M=await load(),P=PROD.find(p=>p[0]===st.prod);const 
  $('rkT').textContent=`Les plus chers et les moins chers`;
  $('rk').innerHTML=L.slice(0,4).map((e,i)=>li(e,i+1)).join('')+'<li class="sep" aria-hidden="true"></li>'+L.slice(-4).map((e,i)=>li(e,L.length-3+i)).join('');
  $('rk').querySelectorAll('li[data-k]').forEach(el=>el.addEventListener('click',()=>{const k=el.dataset.k;select(st.niv==='region'?Object.keys(D).find(c=>D[c].r===k):k)}));
+ drawWeb(nat,P);
  $('etat').textContent=st.live?'En direct · données de démonstration':'Données de démonstration';
 }
 function select(c){st.sel=c;draw()}
