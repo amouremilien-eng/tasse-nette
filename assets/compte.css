@@ -55,3 +55,36 @@ header.top.tn-colle{box-shadow:0 8px 24px -18px #6b4226aa;padding-top:9px;paddin
 .crumb a:first-child::before{content:"";width:13px;height:13px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/%3E%3C/svg%3E") center/contain no-repeat}
 .crumb .tn-sep{width:6px;height:6px;border:solid var(--soft);opacity:.5;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 2px}
 .crumb .tn-ici{padding:5px 4px;color:var(--soft)}
+/* Barre de lecture des guides */
+.tn-prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--crema),var(--coffee));z-index:60;pointer-events:none}
+/* Liens dans les textes : soulignement qui se remplit */
+.art p a,.art li a,.encart a,details p a{color:var(--coffee);text-decoration:none;background:linear-gradient(var(--crema),var(--crema)) 0 100%/100% 1.5px no-repeat;transition:background-size .3s,color .2s;padding-bottom:1px}
+.art p a:hover,.art li a:hover,.encart a:hover,details p a:hover{background-size:100% 100%;color:#fff8ee;border-radius:3px}
+/* Tableaux */
+html .art table{box-shadow:0 10px 26px -20px #6b4226aa;border:1px solid var(--line)}
+html .art table tbody tr{transition:background-color .2s}
+html .art table tbody tr:hover{background:var(--milk,#efdcc1)}
+html .art table tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--crema)}
+.tablewrap{background:linear-gradient(90deg,var(--paper) 30%,transparent),linear-gradient(270deg,var(--paper) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,#6b422633,transparent),radial-gradient(farthest-side at 100% 50%,#6b422633,transparent) 100% 0;background-repeat:no-repeat;background-size:40px 100%,40px 100%,12px 100%,12px 100%;background-attachment:local,local,scroll,scroll;border-radius:14px}
+/* Encadré d'appel à l'action */
+html .art .encart{position:relative;border-left:0;background:linear-gradient(135deg,var(--paper),#f7ead6);border:1px solid var(--line);border-radius:18px;padding:20px 22px 20px 70px;box-shadow:0 12px 30px -22px #6b4226aa}
+html .art .encart::before{content:"";position:absolute;left:20px;top:20px;width:34px;height:34px;border-radius:12px;background:var(--coffee) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff8ee' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z'/%3E%3Cpath d='M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3'/%3E%3C/svg%3E") center/20px no-repeat}
+/* Questions fréquentes */
+html details{border:1px solid transparent;transition:border-color .25s,box-shadow .25s,transform .25s}
+html details:hover{border-color:var(--line);box-shadow:0 10px 22px -18px #6b4226aa}
+html details[open]{border-color:var(--crema)}
+html summary{list-style:none;position:relative;padding-right:34px}html summary::-webkit-details-marker{display:none}
+html summary::after{content:"";position:absolute;right:4px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--milk,#efdcc1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4226' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/11px no-repeat;transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .2s}
+html details[open] summary::after{transform:rotate(135deg);background-color:var(--crema)}
+/* Onglets du calculateur : indicateur qui glisse */
+.tabs.tn-glisse{position:relative}
+.tabs.tn-glisse::before{content:"";position:absolute;top:4px;bottom:4px;left:var(--x,4px);width:var(--w,0);border-radius:999px;background:var(--paper);box-shadow:0 2px 6px rgba(107,66,38,.15);transition:left .35s cubic-bezier(.2,.7,.2,1),width .35s cubic-bezier(.2,.7,.2,1)}
+html .tabs.tn-glisse button{position:relative;z-index:1;background:none!important;box-shadow:none!important;transition:color .25s}
+/* Retour en haut */
+.tn-haut{position:fixed;right:18px;bottom:22px;z-index:45;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--coffee);box-shadow:0 10px 22px -12px #6b4226;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.tn-haut.on{opacity:1;transform:none;pointer-events:auto}.tn-haut:hover{background:var(--coffee);color:#fff8ee}
+.tn-haut::before{content:"";position:absolute;left:50%;top:54%;width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:translate(-50%,-50%) rotate(-45deg)}
+/* Pied de page */
+html footer a{text-decoration:none;padding:3px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s,color .2s}
+html footer a:hover{color:var(--coffee);background-size:100% 1px}
+@media (prefers-reduced-motion: reduce){.tn-prog{display:none}}

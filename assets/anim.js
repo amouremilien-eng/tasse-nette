@@ -36,6 +36,30 @@ summary{transition:color .2s}summary:hover{color:var(--coffee)}
   });
   const barre = document.querySelector('header.top');
   if (barre) { const f = () => barre.classList.toggle('tn-colle', scrollY > 8); addEventListener('scroll', f, { passive: true }); f(); }
+  // Barre de lecture (guides) et bouton « retour en haut » (pages longues).
+  const art = document.querySelector('article.art');
+  let prog = null, haut = null;
+  if (art) { prog = document.createElement('div'); prog.className = 'tn-prog'; prog.setAttribute('aria-hidden', 'true'); document.body.appendChild(prog); }
+  if (document.documentElement.scrollHeight > innerHeight * 2.5) {
+    haut = document.createElement('button'); haut.className = 'tn-haut'; haut.type = 'button'; haut.setAttribute('aria-label', 'Revenir en haut de la page');
+    haut.addEventListener('click', () => scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' }));
+    document.body.appendChild(haut);
+  }
+  let tic = 0;
+  const suit = () => { tic = 0;
+    if (prog) { const r = art.getBoundingClientRect(), tot = r.height - innerHeight; prog.style.setProperty('--p', Math.max(0, Math.min(1, tot > 0 ? -r.top / tot : 1))); }
+    if (haut) haut.classList.toggle('on', scrollY > innerHeight * 1.2 && !(document.querySelector('.colle.on')));
+  };
+  if (prog || haut) { addEventListener('scroll', () => { if (!tic) tic = requestAnimationFrame(suit); }, { passive: true }); suit(); }
+
+  // Onglets à boutons : indicateur qui glisse sous l'onglet actif.
+  document.querySelectorAll('.tabs[role="tablist"]').forEach(t => {
+    const place = () => { const b = t.querySelector('[aria-selected="true"]'); if (!b) return;
+      t.style.setProperty('--x', b.offsetLeft + 'px'); t.style.setProperty('--w', b.offsetWidth + 'px'); };
+    t.classList.add('tn-glisse'); place();
+    new MutationObserver(place).observe(t, { attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
+    addEventListener('resize', place);
+  });
   if (calme) return;
 
   // 1. Apparition au défilement : uniquement ce qui est sous la ligne de flottaison au chargement.
