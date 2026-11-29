@@ -17,7 +17,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = json.loads((RACINE / "tools" / "boissons.json").read_text(encoding="utf-8"))
-SITE = "https://tasse-nette.vercel.app"
+SITE = "https://www.tassenette.fr"
 HUB = "/cout-de-revient/"
 BOFIP = "https://bofip.impots.gouv.fr/bofip/2033-PGP.html/identifiant=BOI-TVA-LIQ-30-10-10-20160302"
 

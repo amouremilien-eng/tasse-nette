@@ -3,4 +3,4 @@ Allow: /
 Disallow: /espace/
 Disallow: /connexion/
 
-Sitemap: https://tasse-nette.vercel.app/sitemap.xml
+Sitemap: https://www.tassenette.fr/sitemap.xml
