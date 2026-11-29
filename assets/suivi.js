@@ -1,6 +1,6 @@
 // Tasse Nette · consentement + Google Tag Manager (mode « basique » : GTM n'est chargé qu'après « Accepter »).
 // Renseigner l'identifiant du conteneur GTM ci-dessous (ex. 'GTM-ABC1234'). Vide = aucune bannière, aucun traceur.
-const TN_GTM_ID = '';
+const TN_GTM_ID = 'GTM-WHS7TCMX';
 (function () {
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { dataLayer.push(arguments); };
