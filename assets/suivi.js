@@ -7,6 +7,7 @@ const TN_GTM_ID = 'GTM-WHS7TCMX';
   // Événements métier, utilisables dans GTM (déclencheur « Événement personnalisé »). Rien ne part sans consentement.
   window.tnEvent = (name, params = {}) => dataLayer.push({ event: name, ...params });
   if (!TN_GTM_ID) return;
+
   const CLE = 'tn-consentement', DUREE = 182 * 86400e3; // 6 mois, recommandation CNIL
   const lire = () => { try { const v = JSON.parse(localStorage.getItem(CLE)); return v && Date.now() - v.t < DUREE ? v.choix : null; } catch (e) { return null; } };
   const ecrire = (choix) => { try { localStorage.setItem(CLE, JSON.stringify({ choix, t: Date.now() })); } catch (e) {} };
@@ -33,4 +34,36 @@ const TN_GTM_ID = 'GTM-WHS7TCMX';
   const choix = lire();
   if (choix === 'ok') chargerGTM();
   else if (choix !== 'refus') (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', banniere) : banniere());
+})();
+
+// Suivi automatique de chaque action (jamais de texte saisi, ni e-mail, ni mot de passe).
+(function () {
+  const ev = (name, p) => window.tnEvent(name, Object.assign({ page_type: (location.pathname.split('/')[1] || 'accueil') }, p));
+  const txt = (el) => (el.getAttribute('aria-label') || el.textContent || el.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  const zone = (el) => { const z = el.parentElement && el.parentElement.closest('[id],header,footer,nav,section,main'); return z ? (z.id || z.tagName.toLowerCase()) : ''; };
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest && e.target.closest('a,button,summary,[role=tab],path[data-c],li[data-k],[data-tn-cookies]');
+    if (!el || el.closest('#tn-cookies')) return;
+    if (el.tagName === 'SUMMARY') return; // géré par « toggle »
+    const href = el.getAttribute && el.getAttribute('href');
+    let nom = 'clic', dest = '';
+    if (href) { try { const u = new URL(href, location.href); dest = u.host === location.host ? u.pathname + u.hash : u.host; if (u.host !== location.host) nom = 'lien_sortant'; } catch (x) {} }
+    if (el.matches('[role=tab]')) nom = 'onglet';
+    const lib = el.matches('path[data-c]') ? 'departement ' + el.dataset.c : el.matches('li[data-k]') ? 'classement ' + el.dataset.k : txt(el);
+    ev(nom, { libelle: lib, zone: zone(el), destination: dest });
+  }, true);
+  document.addEventListener('toggle', (e) => { if (e.target.tagName === 'DETAILS' && e.target.open) ev('faq_ouverte', { libelle: txt(e.target.querySelector('summary')), zone: zone(e.target) }); }, true);
+  const vus = new WeakSet();
+  document.addEventListener('focusin', (e) => { const f = e.target.form || e.target.closest('form,#calc'); if (f && !vus.has(f) && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) { vus.add(f); ev(f.id === 'calc' || f.closest('#calc') ? 'calculateur_debut' : 'formulaire_debut', { zone: f.id || zone(f) }); } });
+  document.addEventListener('change', (e) => {
+    const t = e.target; if (!t.tagName) return;
+    const label = (t.id && document.querySelector('label[for="' + t.id + '"]')) ? txt(document.querySelector('label[for="' + t.id + '"]')) : t.id;
+    if (t.tagName === 'SELECT') ev('choix', { libelle: label, valeur: (t.options[t.selectedIndex] || {}).text || '', zone: zone(t) });
+    else if (t.type === 'checkbox' || t.type === 'radio') ev('choix', { libelle: label || txt(t.closest('label') || t), valeur: t.checked ? 'oui' : 'non', zone: zone(t) });
+    else if (t.type === 'number') ev('saisie_chiffre', { libelle: label, zone: zone(t) });
+  }, true);
+  document.addEventListener('submit', (e) => ev('formulaire_envoi', { zone: e.target.id || zone(e.target) }), true);
+  const obs = new MutationObserver(() => { const m = document.getElementById('msg'); if (m && m.classList.contains('err') && m.dataset.vu !== m.textContent) { m.dataset.vu = m.textContent; ev('erreur_formulaire', { libelle: m.textContent.slice(0, 100) }); } });
+  const go = () => { const m = document.getElementById('msg'); if (m) obs.observe(m, { attributes: true, childList: true, characterData: true, subtree: true }); };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
 })();
