@@ -70,10 +70,15 @@ footer{margin-top:22px;display:flex;justify-content:space-between;gap:12px;flex-
 [data-style=terrazzo] .hero,[data-style=terrazzo] .k,[data-style=terrazzo] .d,[data-style=terrazzo] .day{border-radius:28px;box-shadow:0 14px 30px -22px #22324a55}
 [data-style=terrazzo] .note{border-radius:22px;transform:none!important;box-shadow:none}
 [data-style=terrazzo] .note:nth-child(3){background:#fff1c9}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:18px;color:var(--coffee);text-decoration:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs a{padding:6px 14px;border-radius:99px;font-size:13px;color:var(--soft);background:#fffaf180;text-decoration:none}.tabs a:hover{color:var(--coffee)}.tabs a.on{background:var(--coffee);color:var(--paper)}
 </style><script src="/assets/suivi.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head><body><div class="wrap">
+<div class="top"><a class="brand" href="/">Tasse Nette</a><nav class="tabs" aria-label="Onglets"><a href="../caisse/" class="on" aria-current="page">Ma caisse</a><a href="../energie/">Énergie</a><a href="../marche/">Le marché</a><a href="../mes-prix/">Mes prix</a><a href="../carte/">La carte</a></nav></div>
+
 <section class="hero">
  <div><div class="hand">le vrai prix de chaque tasse</div><h1>Tasse <em>Nette</em></h1>
  <div class="who" id="who"></div><span class="chip" id="per"></span></div>

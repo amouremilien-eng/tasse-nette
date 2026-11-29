@@ -27,10 +27,15 @@ td input{width:70px;font:600 14px var(--b);padding:6px 8px;border:1px solid #e6d
 .err{color:#a8382a;font-weight:600;margin-top:10px}.hidden{display:none!important}
 .empty{text-align:center;color:var(--mut);padding:40px}
 @media(max-width:900px){.load,.g2{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:18px;color:var(--coffee);text-decoration:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs a{padding:6px 14px;border-radius:99px;font-size:13px;color:var(--soft);background:#fffaf180;text-decoration:none}.tabs a:hover{color:var(--coffee)}.tabs a.on{background:var(--coffee);color:var(--paper)}
 </style><script src="/assets/suivi.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head><body><div class="wrap">
+<div class="top"><a class="brand" href="/">Tasse Nette</a><nav class="tabs" aria-label="Onglets"><a href="../caisse/">Ma caisse</a><a href="../energie/" class="on" aria-current="page">Énergie</a><a href="../marche/">Le marché</a><a href="../mes-prix/">Mes prix</a><a href="../carte/">La carte</a></nav></div>
+
 <div class="bar"><div class="logo" id="lg">C</div><div><input id="nom" value="Votre café" aria-label="Nom du café"><div style="color:var(--mut);font-size:12.5px">Démo Mouture · tout est calculé dans ce navigateur, rien n'est envoyé</div></div></div>
 <h1 id="hello">Bonjour 👋</h1><p class="hi">Chargez le relevé Linky du café pour voir ses vrais chiffres.</p>
 

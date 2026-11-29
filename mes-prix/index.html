@@ -12,7 +12,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
 .hand{font-family:Caveat,cursive;color:var(--terra);font-size:24px;line-height:1}
 .num{font-variant-numeric:tabular-nums}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.brand{font-family:Fraunces,serif;font-weight:700;font-size:18px;color:var(--coffee)}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:18px;color:var(--coffee);text-decoration:none}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs a{padding:6px 14px;border-radius:99px;font-size:13px;color:var(--soft);background:#fffaf180;text-decoration:none}.tabs a:hover{color:var(--coffee)}.tabs a.on{background:var(--coffee);color:var(--paper)}
 .demo{font-size:12px;background:var(--kraft);color:var(--coffee);border-radius:99px;padding:4px 12px}
 .hero{background:var(--paper);border-radius:28px;padding:28px 32px;display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;box-shadow:0 10px 30px -18px #6b422666;margin-bottom:24px}
@@ -65,7 +65,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
 <body><div class="wrap">
 
 <div class="top">
-  <div class="brand">Tasse Nette</div>
+  <a class="brand" href="/">Tasse Nette</a>
   <nav class="tabs" aria-label="Onglets"><a href="../caisse/">Ma caisse</a><a href="../energie/">Énergie</a><a href="../marche/">Le marché</a><a href="../mes-prix/" class="on" aria-current="page">Mes prix</a><a href="../carte/">La carte</a></nav>
   <a class="demo" id="etat" href="/inscription/">Exemple · créer mon compte</a>
 </div>

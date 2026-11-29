@@ -13,7 +13,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
 .hand{font-family:Caveat,cursive;color:var(--terra);font-size:23px;line-height:1}
 .num{font-variant-numeric:tabular-nums}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.brand{font-family:Fraunces,serif;font-weight:700;font-size:18px;color:var(--coffee)}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:18px;color:var(--coffee);text-decoration:none}
 .demo{font-size:12px;background:var(--kraft);color:var(--coffee);border-radius:99px;padding:4px 12px}
 .head{margin:0 4px 18px}.head h1{font-size:36px;line-height:1.1;letter-spacing:-.4px}.head h1 em{font-style:italic;color:var(--crema);font-weight:500}
 .head p{color:var(--soft);margin:8px 0 0;max-width:62ch}
@@ -59,7 +59,7 @@ svg.map path:hover{stroke:var(--ink);stroke-width:1.2}
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body><div class="wrap">
-<div class="top"><div class="brand">Tasse Nette</div><nav class="tabs" aria-label="Onglets"><a href="../caisse/">Ma caisse</a><a href="../energie/">Énergie</a><a href="../marche/">Le marché</a><a href="../mes-prix/">Mes prix</a><a href="../carte/" class="on" aria-current="page">La carte</a></nav><span class="demo" id="etat">Données de démonstration</span></div>
+<div class="top"><a class="brand" href="/">Tasse Nette</a><nav class="tabs" aria-label="Onglets"><a href="../caisse/">Ma caisse</a><a href="../energie/">Énergie</a><a href="../marche/">Le marché</a><a href="../mes-prix/">Mes prix</a><a href="../carte/" class="on" aria-current="page">La carte</a></nav><span class="demo" id="etat">Données de démonstration</span></div>
 <div class="head">
   <span class="hand">Ce que paient vraiment les cafés</span>
   <h1>Le prix des achats des coffee shops, <em>région par région</em></h1>
