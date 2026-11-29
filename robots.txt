@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /espace/
+Disallow: /connexion/
+
+Sitemap: https://tasse-nette.vercel.app/sitemap.xml

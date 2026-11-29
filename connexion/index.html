@@ -1,0 +1,39 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/compte.css"><link rel="icon" href="/favicon.svg">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/compte.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Se connecter · Tasse Nette</title>
+<meta name="robots" content="noindex">
+</head><body><header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="/#outils">Les outils</a><a href="/carte/">La carte des prix</a><a href="/connexion/">Se connecter</a></nav></header>
+<main class="box">
+<span class="hand">Bon retour</span>
+<h1>Se connecter</h1>
+<p>Retrouvez les chiffres de votre café.</p>
+<form id="f" novalidate>
+<label for="email">E-mail</label><input id="email" type="email" required autocomplete="email">
+<label for="mdp">Mot de passe</label><input id="mdp" type="password" required autocomplete="current-password">
+<button class="btn" id="go">Se connecter</button>
+<div id="msg" class="msg" role="status"></div>
+</form>
+<p class="small"><a href="#" id="oubli">Mot de passe oublié ?</a> · <a href="/inscription/">Créer un compte gratuit</a></p>
+</main>
+<script>
+tn.auth.getSession().then(({ data }) => { if (data.session) location.href = '/espace/'; });
+$('f').addEventListener('submit', async (e) => {
+  e.preventDefault(); $('go').disabled = true;
+  const { error } = await tn.auth.signInWithPassword({ email: $('email').value.trim(), password: $('mdp').value });
+  $('go').disabled = false;
+  if (error) return message(traduire(error));
+  location.href = '/espace/';
+});
+$('oubli').addEventListener('click', async (e) => {
+  e.preventDefault(); const email = $('email').value.trim();
+  if (!email) return message("Saisissez d'abord votre e-mail ci-dessus.");
+  await tn.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/espace/?nouveau-mdp=1' });
+  message('Si un compte existe pour cette adresse, un lien pour changer de mot de passe vient de partir.', 'ok');
+});
+</script></body></html>

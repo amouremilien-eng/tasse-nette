@@ -1,0 +1,48 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/compte.css"><link rel="icon" href="/favicon.svg">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/compte.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Créer mon compte gratuit · Tasse Nette</title>
+<meta name="description" content="Créez gratuitement le compte de votre coffee shop sur Tasse Nette : coût par tasse, énergie, cours du café et comparaison de vos prix d'achat avec les cafés de votre région.">
+<link rel="canonical" href="https://tasse-nette.vercel.app/inscription/">
+</head><body><header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="/#outils">Les outils</a><a href="/carte/">La carte des prix</a><a href="/connexion/">Se connecter</a></nav></header>
+<main class="box">
+<span class="hand">Gratuit, sans carte bancaire</span>
+<h1>Créer le compte de mon café</h1>
+<p>Deux minutes, et vos premiers chiffres sont là.</p>
+<form id="f" novalidate>
+<label for="nom">Nom du café</label><input id="nom" required minlength="2" maxlength="120" autocomplete="organization">
+<div class="row"><div><label for="dep">Département</label><select id="dep" required></select></div>
+<div><label for="ville">Ville</label><input id="ville" maxlength="80" autocomplete="address-level2"></div></div>
+<label for="email">E-mail</label><input id="email" type="email" required autocomplete="email">
+<label for="mdp">Mot de passe <span style="font-weight:400;color:var(--soft)">(10 caractères minimum)</span></label><input id="mdp" type="password" required minlength="10" autocomplete="new-password">
+<input id="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<label class="check"><input id="ok" type="checkbox" required> J'accepte que Tasse Nette conserve les données de mon café pour me fournir le service. Mes prix ne sont jamais montrés à personne d'autre : <a href="/confidentialite/">confidentialité</a>.</label>
+<button class="btn" id="go">Créer mon compte gratuit</button>
+<div id="msg" class="msg" role="status"></div>
+</form>
+<p class="small">Déjà inscrit ? <a href="/connexion/">Se connecter</a></p>
+</main>
+<script>
+departements($('dep'));
+$('f').addEventListener('submit', async (e) => {
+  e.preventDefault(); if ($('site').value) return;
+  const nom = $('nom').value.trim(), dep = $('dep').value, ville = $('ville').value.trim(), email = $('email').value.trim(), mdp = $('mdp').value;
+  if (nom.length < 2) return message('Indiquez le nom de votre café.');
+  if (!dep) return message('Choisissez votre département.');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return message('Cette adresse e-mail ne semble pas valide.');
+  if (mdp.length < 10) return message('Le mot de passe doit faire au moins 10 caractères.');
+  if (!$('ok').checked) return message('Cochez la case pour accepter la conservation des données.');
+  $('go').disabled = true;
+  const { data, error } = await tn.auth.signUp({ email, password: mdp, options: { emailRedirectTo: location.origin + '/espace/', data: { cafe_nom: nom, cafe_departement: dep, cafe_ville: ville } } });
+  $('go').disabled = false;
+  if (error) return message(traduire(error));
+  if (data.session) return location.href = '/espace/';
+  $('f').querySelectorAll('input,select,button').forEach((x) => x.disabled = true);
+  message('Presque fini : un e-mail de confirmation vient de partir à ' + email + '. Cliquez sur le lien pour ouvrir votre espace.', 'ok');
+});
+</script></body></html>

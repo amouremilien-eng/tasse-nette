@@ -1,0 +1,19 @@
+// Tasse Nette · comptes (Supabase Auth). Clé publique uniquement : la sécurité des données repose sur les règles RLS en base.
+const TN_URL = 'https://dbwqlvbkvjamxixkwegq.supabase.co';
+const TN_KEY = 'sb_publishable_jcYvCiPOoIRaX6n7nlKv0Q_gnPJpnb-';
+const tn = window.supabase.createClient(TN_URL, TN_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function message(txt, type = 'err') { const m = $('msg'); m.textContent = txt; m.className = 'msg on ' + type; }
+const ERREURS = {
+  'Invalid login credentials': 'E-mail ou mot de passe incorrect.',
+  'Email not confirmed': "Votre e-mail n'est pas encore confirmé : cliquez sur le lien reçu par e-mail.",
+  'User already registered': 'Un compte existe déjà avec cet e-mail. Connectez-vous.',
+  'Password should be at least': 'Le mot de passe doit faire au moins 8 caractères.',
+  'rate limit': 'Trop de tentatives. Réessayez dans quelques minutes.',
+};
+function traduire(e) { const t = e?.message || String(e); for (const k in ERREURS) if (t.includes(k)) return ERREURS[k]; return 'Une erreur est survenue. Réessayez.'; }
+async function departements(select) {
+  const { data } = await tn.from('departements').select('code,nom').order('code');
+  select.innerHTML = '<option value="">Choisir…</option>' + (data || []).map((d) => `<option value="${esc(d.code)}">${esc(d.code)} · ${esc(d.nom)}</option>`).join('');
+}

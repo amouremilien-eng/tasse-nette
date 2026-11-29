@@ -1,28 +1,147 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tasse Nette</title>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coût de revient d'un café et prix d'achat · Tasse Nette, gratuit</title>
+<meta name="description" content="Calculez gratuitement le coût de revient de vos espressos, cappuccinos et lattés, et vérifiez si vous payez votre café en grains trop cher. L'outil des coffee shops indépendants.">
+<link rel="canonical" href="https://tasse-nette.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Tasse Nette">
+<meta property="og:title" content="Combien vous coûte vraiment chaque tasse ?"><meta property="og:description" content="Coût de revient par boisson, prix d'achat comparés, cours du café : gratuit pour les coffee shops indépendants.">
+<meta property="og:url" content="https://tasse-nette.vercel.app/"><meta property="og:image" content="https://tasse-nette.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap">
-<style>
-:root{--bg:#f4ebdd;--paper:#fffaf1;--ink:#3a281d;--soft:#8c7563;--coffee:#6b4226;--crema:#d39a5c;--terra:#c4643f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding-block:48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1{font-family:Fraunces,Georgia,serif;font-size:44px;margin:0;line-height:1.05}h1 em{font-style:italic;color:var(--crema);font-weight:500}
-.hand{font-family:Caveat,cursive;color:var(--terra);font-size:24px}
-p{color:var(--soft);max-width:58ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:28px}
-a.c{display:block;background:var(--paper);border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--ink)}
-a.c:hover,a.c:focus-visible{outline:2px solid var(--crema)}
-a.c b{font-family:Fraunces,serif;font-size:20px;color:var(--coffee)}a.c span{display:block;font-size:13.5px;color:var(--soft);margin-top:4px}
-</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<link rel="stylesheet" href="/assets/compte.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://tasse-nette.vercel.app/#org","name":"Tasse Nette","url":"https://tasse-nette.vercel.app/","logo":"https://tasse-nette.vercel.app/favicon.svg"},
+{"@type":"WebApplication","name":"Tasse Nette","url":"https://tasse-nette.vercel.app/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"fr-FR","audience":{"@type":"BusinessAudience","name":"Coffee shops indépendants"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://tasse-nette.vercel.app/#org"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Combien coûte un espresso à produire ?","acceptedAnswer":{"@type":"Answer","text":"Avec 18 g de café payé 20 € le kilo, la matière première d'un espresso coûte environ 0,36 € hors taxe, auxquels s'ajoutent le gobelet ou le sucre si vous en servez. Le calculateur de Tasse Nette fait le calcul avec vos propres prix."}},
+{"@type":"Question","name":"Quel prix pour le café en grains quand on est un coffee shop ?","acceptedAnswer":{"@type":"Answer","text":"En France, un mélange pour cafés-restaurants se paie souvent entre 11 et 14 € le kilo hors taxe, un café de qualité entre 14 et 22 €, et un café de spécialité entre 22 et 65 €. Les prix dépendent du volume, de la région et du contrat avec le torréfacteur."}},
+{"@type":"Question","name":"Tasse Nette est-il vraiment gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le compte est gratuit pour chaque commerçant, sans carte bancaire."}},
+{"@type":"Question","name":"Mes prix d'achat sont-ils visibles par d'autres cafés ?","acceptedAnswer":{"@type":"Answer","text":"Non. Vos prix servent seulement à calculer des médianes d'au moins 5 cafés. Aucun prix individuel n'est jamais montré."}}
+]}]}
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-</head><body><div class="wrap">
-<span class="hand">Pour les coffee shops indépendants</span>
-<h1>Tasse Nette, <em>ce que coûte chaque tasse</em></h1>
-<p>Coût de revient par boisson, énergie, cours des matières premières et comparaison des prix d'achat avec les cafés de la région.</p>
-<div class="grid">
-<a class="c" href="caisse/"><b>Ma caisse</b><span>Ventes, coût et marge de chaque boisson</span></a>
-<a class="c" href="energie/"><b>Énergie</b><span>Consommation électrique lue sur le compteur Linky</span></a>
-<a class="c" href="marche/"><b>Le marché</b><span>Cours du café, du lait, du cacao, traduits en tasses</span></a>
-<a class="c" href="mes-prix/"><b>Mes prix</b><span>Vos prix d'achat comparés aux cafés de votre région</span></a>
-<a class="c" href="carte/"><b>La carte</b><span>Les prix médians, région par région et département par département</span></a>
-</div></div></body></html>
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:28px 0 56px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px}}
+.hero h1{font-size:clamp(36px,6vw,60px);margin:8px 0 16px;letter-spacing:-.01em}.hero h1 em{color:var(--crema);font-weight:500}
+.hero p.lead{font-size:18px;color:var(--soft);max-width:44ch;margin:0 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.calc{background:var(--paper);border-radius:28px;padding:26px 26px 22px;box-shadow:0 18px 40px -28px rgba(58,40,29,.45)}
+.calc h2{font-size:22px;margin:0 0 4px}.calc>p{margin:0 0 6px;color:var(--soft);font-size:14px}
+.tabs{display:flex;gap:6px;background:#efe3cf;border-radius:999px;padding:4px;margin:14px 0 6px}
+.tabs button{flex:1;border:0;background:none;border-radius:999px;padding:9px 6px;font:600 14px Inter,sans-serif;color:var(--soft);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--coffee);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:420px){.g3{grid-template-columns:1fr 1fr}}
+.calc label{font-size:12.5px;margin:12px 0 5px}.calc input,.calc select{padding:10px 12px;font-size:15px}
+.res{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.res div{background:#f6ede0;border-radius:14px;padding:10px 6px}.res b{display:block;font-family:Fraunces,serif;font-size:24px;color:var(--coffee);font-variant-numeric:tabular-nums}.res span{font-size:12px;color:var(--soft)}
+.verdict{margin-top:12px;font-size:14px;line-height:1.45}
+.bar{position:relative;height:12px;border-radius:999px;background:linear-gradient(90deg,#cfdcc0,#efe0c4 45%,#f0cdb9);margin:18px 0 26px}
+.bar i{position:absolute;top:-5px;width:4px;height:22px;border-radius:2px;background:var(--coffee);transform:translateX(-50%)}
+.bar small{position:absolute;top:18px;font-size:11.5px;color:var(--soft);transform:translateX(-50%);white-space:nowrap}
+section.s{padding:56px 0;border-top:1px solid var(--line)}
+section.s h2{font-size:clamp(28px,4vw,38px);margin:6px 0 12px}section.s>p{color:var(--soft);max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:24px}
+.cards a{background:var(--paper);border-radius:20px;padding:20px;text-decoration:none;color:var(--ink)}.cards a:hover{outline:2px solid var(--crema)}
+.cards b{font-family:Fraunces,serif;font-size:20px;color:var(--coffee);display:block;margin-bottom:4px}.cards span{font-size:14px;color:var(--soft)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:24px;padding:0;list-style:none}
+.steps li{counter-increment:s;padding-left:46px;position:relative}.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;font-family:Fraunces,serif;font-size:30px;color:var(--crema)}
+.steps b{display:block;margin-bottom:2px}.steps span{color:var(--soft);font-size:14.5px}
+details{background:var(--paper);border-radius:16px;padding:16px 20px;margin-top:10px}summary{cursor:pointer;font-weight:600}details p{color:var(--soft);margin:10px 0 0}
+.final{background:var(--coffee);color:#fff3e3;border-radius:28px;padding:40px max(22px,4vw);margin:40px 0 64px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.final h2{color:#fff3e3;margin:0;font-size:clamp(26px,4vw,36px)}.final .btn{background:#fff3e3;color:var(--coffee)}
+footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--soft)}
+</style>
+</head><body>
+<header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="#outils">Les outils</a><a href="/guides/cout-de-revient-cappuccino/">Guides</a><a href="/connexion/" id="nav-compte">Se connecter</a></nav></header>
+<main class="wrap">
+<div class="hero">
+ <div>
+  <span class="hand">Pour les coffee shops indépendants</span>
+  <h1>Combien vous coûte <em>vraiment</em> chaque tasse&nbsp;?</h1>
+  <p class="lead">Tapez vos prix d'achat : en 30 secondes, vous voyez le coût de revient de chaque boisson, votre marge, et si vous payez votre café trop cher.</p>
+  <div class="cta"><a class="btn" href="/inscription/">Créer mon compte gratuit</a><span class="free">Gratuit · sans carte bancaire</span></div>
+ </div>
+ <div class="calc" id="calc">
+  <h2>Le calculateur</h2><p>Prix hors taxe, tels qu'ils figurent sur vos factures.</p>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="cout">Coût par boisson</button><button role="tab" aria-selected="false" data-t="achat">Mon prix du café</button></div>
+  <div id="t-cout">
+   <div class="g3">
+    <div><label for="pc">Café (€/kg)</label><input id="pc" type="number" inputmode="decimal" step="0.1" value="19"></div>
+    <div><label for="pl">Lait (€/L)</label><input id="pl" type="number" inputmode="decimal" step="0.01" value="1.05"></div>
+    <div><label for="pg">Gobelet (€)</label><input id="pg" type="number" inputmode="decimal" step="0.01" value="0.06"></div>
+   </div>
+   <div class="g3">
+    <div style="grid-column:span 2"><label for="bv">Boisson</label><select id="bv"><option value="esp">Espresso (18 g)</option><option value="cap" selected>Cappuccino (18 g + 150 ml)</option><option value="lat">Latte (18 g + 250 ml)</option><option value="flat">Flat white (18 g + 110 ml)</option></select></div>
+    <div><label for="pv">Prix de vente TTC</label><input id="pv" type="number" inputmode="decimal" step="0.1" value="4.2"></div>
+   </div>
+   <div class="res"><div><b id="r1">–</b><span>coût matière</span></div><div><b id="r2">–</b><span>marge par tasse</span></div><div><b id="r3">–</b><span>coefficient</span></div></div>
+   <p class="verdict" id="v1"></p>
+  </div>
+  <div id="t-achat" hidden>
+   <div class="g3"><div style="grid-column:span 2"><label for="type">Votre café</label><select id="type"><option value="chr">Mélange pour bar et restaurant</option><option value="qual" selected>Café de qualité, torréfacteur</option><option value="spe">Café de spécialité</option></select></div>
+   <div><label for="pa">Prix (€/kg HT)</label><input id="pa" type="number" inputmode="decimal" step="0.1" value="19"></div></div>
+   <div class="bar" id="bar"></div>
+   <p class="verdict" id="v2"></p>
+  </div>
+ </div>
+</div>
+
+<section class="s" id="outils">
+ <span class="hand">Tout est gratuit</span>
+ <h2>Les outils de votre compte</h2>
+ <p>Chaque commerçant a son propre compte, gratuit. Vos chiffres restent à vous : personne d'autre ne voit vos prix.</p>
+ <div class="cards">
+  <a href="/mes-prix/"><b>Mes prix</b><span>Vos prix d'achat face aux cafés de votre région, produit par produit.</span></a>
+  <a href="/caisse/"><b>Ma caisse</b><span>Le coût et la marge de chaque boisson, à partir de vos ventes.</span></a>
+  <a href="/marche/"><b>Le marché</b><span>Le cours du café, du lait et du cacao, traduit en centimes par tasse.</span></a>
+  <a href="/energie/"><b>Énergie</b><span>Ce que consomment vos machines, lu sur votre compteur Linky.</span></a>
+  <a href="/carte/"><b>La carte des prix</b><span>Le prix médian payé par les cafés, département par département.</span></a>
+ </div>
+</section>
+
+<section class="s">
+ <span class="hand">Comment ça marche</span>
+ <h2>Trois étapes, pas de tableur</h2>
+ <ol class="steps">
+  <li><b>Créez votre compte</b><span>Nom du café, département, e-mail. C'est tout.</span></li>
+  <li><b>Ajoutez vos prix</b><span>Café, lait, gobelets : ce que vous payez à vos fournisseurs.</span></li>
+  <li><b>Suivez vos marges</b><span>Coût par tasse, comparaison avec la région et alerte quand les cours bougent.</span></li>
+ </ol>
+</section>
+
+<section class="s">
+ <span class="hand">Vos questions</span>
+ <h2>Questions fréquentes</h2>
+ <details><summary>Combien coûte un espresso à produire ?</summary><p>Avec 18 g de café payé 20 € le kilo, la matière première d'un espresso coûte environ 0,36 € hors taxe. Ajoutez le gobelet si vous vendez à emporter, et le sucre. Le calculateur ci-dessus refait le calcul avec vos propres prix. Pour aller plus loin, lisez notre <a href="/guides/cout-de-revient-cappuccino/">guide du coût de revient d'un cappuccino</a>.</p></details>
+ <details><summary>Quel prix pour le café en grains quand on est un coffee shop ?</summary><p>En France, un mélange pour cafés-restaurants se paie souvent entre 11 et 14 € le kilo hors taxe, un café de qualité entre 14 et 22 €, et un café de spécialité entre 22 et 65 €. Voir notre <a href="/guides/prix-cafe-en-grains-professionnel/">guide des prix du café en grains</a>.</p></details>
+ <details><summary>Tasse Nette est-il vraiment gratuit ?</summary><p>Oui. Le compte est gratuit pour chaque commerçant, sans carte bancaire.</p></details>
+ <details><summary>Mes prix d'achat sont-ils visibles par d'autres cafés ?</summary><p>Non. Vos prix servent seulement à calculer des médianes d'au moins 5 cafés. Aucun prix individuel n'est jamais montré, ni aux autres cafés ni aux fournisseurs.</p></details>
+</section>
+
+<div class="final"><h2>Vos marges, chaque semaine,<br>sans y penser.</h2><a class="btn" href="/inscription/">Créer mon compte gratuit</a></div>
+<footer><a href="/guides/cout-de-revient-cappuccino/">Coût de revient d'un cappuccino</a><a href="/guides/prix-cafe-en-grains-professionnel/">Prix du café en grains</a><a href="/carte/">Carte des prix</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),eur=(x,d=2)=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d});
+const R={esp:[18,0],cap:[18,150],lat:[18,250],flat:[18,110]};
+function cout(){const [g,ml]=R[$('bv').value],c=(+$('pc').value||0)*g/1000+(+$('pl').value||0)*ml/1000+(+$('pg').value||0),ht=(+$('pv').value||0)/1.1;
+ $('r1').textContent=eur(c);$('r2').textContent=ht?eur(ht-c):'–';$('r3').textContent=c&&ht?'×'+(ht/c).toFixed(1).replace('.',','):'–';
+ const k=ht/c,pct=Math.round(c/ht*100);$('v1').innerHTML=!c||!ht?'':k>=4?'<b style="color:var(--ok)">Bonne marge.</b> La matière première pèse '+pct+' % du prix hors taxe ; la plupart des cafés visent entre 20 et 30 %.':k>=3?'<b>Correct, mais serré.</b> La matière pèse '+pct+' % du prix hors taxe. Au-delà de 30 %, une hausse du café se voit vite sur vos marges.':'<b style="color:var(--err)">Marge faible.</b> La matière pèse '+pct+' % du prix hors taxe. Vérifiez vos prix d\'achat ou votre prix de vente.'}
+const B={chr:[10.9,13.9,'mélange pour bars et restaurants'],qual:[14,22,'café de qualité chez un torréfacteur'],spe:[22,65,'café de spécialité']};
+function achat(){const [lo,hi,lbl]=B[$('type').value],p=+$('pa').value||0,min=lo*.75,max=hi*1.2,x=v=>Math.max(2,Math.min(98,(v-min)/(max-min)*100))+'%';
+ $('bar').innerHTML=`<i style="left:${x(p)}"></i><small style="left:${x(lo)}">${eur(lo)}</small><small style="left:${x(hi)}">${eur(hi)}</small>`;
+ const f=`(${eur(lo)} à ${eur(hi)} le kilo)`,c='<a href="/inscription/">Créez votre compte</a> pour vous comparer aux cafés de votre département.';
+ $('v2').innerHTML=!p?'':p<lo?`<b style="color:var(--ok)">Vous payez moins que la fourchette habituelle</b> pour un ${lbl} ${f}.`:p>hi?`<b style="color:var(--err)">Vous payez plus que la fourchette habituelle</b> pour un ${lbl} ${f}. ${c}`:`<b>Vous êtes dans la fourchette habituelle</b> pour un ${lbl} ${f}. ${c}`}
+['pc','pl','pg','bv','pv'].forEach(i=>$(i).addEventListener('input',cout));['type','pa'].forEach(i=>$(i).addEventListener('input',achat));
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('t-cout').hidden=b.dataset.t!=='cout';$('t-achat').hidden=b.dataset.t!=='achat'}));
+cout();achat();
+try{if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))){$('nav-compte').textContent='Mon espace';$('nav-compte').href='/espace/'}}catch(e){}
+</script>
+</body></html>

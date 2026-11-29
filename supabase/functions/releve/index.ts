@@ -73,9 +73,19 @@ async function relever(url: string) {
 
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json" } });
 
+// Rôle du jeton appelant (la signature est déjà vérifiée par Supabase, verify_jwt = true).
+function role(req: Request) {
+  try { return JSON.parse(atob((req.headers.get("Authorization") ?? "").split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).role; } catch (_) { return null; }
+}
+
 Deno.serve(async (req) => {
   const test = new URL(req.url).searchParams.get("test");
-  if (test) return json(await relever(test));
+  // Mode essai réservé à l'administration (évite que la fonction serve de relais vers n'importe quelle adresse).
+  if (test) return role(req) === "service_role" ? json(await relever(test)) : json({ erreur: "réservé" }, 403);
+  if (req.method !== "POST") return json({ erreur: "méthode" }, 405);
+  // Au plus un relevé toutes les 20 h, quel que soit le nombre d'appels (le cron passe chaque lundi).
+  const { data: dernier } = await sb.from("prix_catalogue").select("releve_le").order("releve_le", { ascending: false }).limit(1);
+  if (dernier?.length && Date.now() - +new Date(dernier[0].releve_le) < 20 * 3600e3) return json({ erreur: "déjà relevé récemment" }, 429);
   const { data: sources, error } = await sb.from("sources_catalogue").select("*").eq("actif", true);
   if (error) return json({ erreur: error.message }, 500);
   const res = [];

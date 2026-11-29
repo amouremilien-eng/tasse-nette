@@ -89,12 +89,13 @@ const GEO={"w":600,"h":578,"deps":[{"c":"01","d":"M404.4,292 405,289.5 405.6,288
 ;
 const PROD=[['cafe_grains','Café en grains','€/kg',2],['lait_entier','Lait entier','€/L',2],['avoine_barista','Boisson avoine barista','€/L',2],['gobelet_8oz','Gobelets carton 8 oz','€/1 000',0],['couvercle_8oz','Couvercles 8 oz','€/1 000',0],['chocolat_poudre','Chocolat en poudre','€/kg',2],['sucre_buchettes','Sucre en bûchettes','€/kg',2],['espresso_carte','Espresso (prix de vente)','€/tasse',2]];
 const WEB_URL='https://dbwqlvbkvjamxixkwegq.supabase.co/rest/v1/derniers_prix_catalogue?select=site,url,produit,libelle,prix_unitaire_ht,releve_le';
+const escH=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let WEB=null;async function loadWeb(){if(WEB)return WEB;try{const r=await fetch(WEB_URL,{headers:{apikey:KEY}});WEB=r.ok?await r.json():[]}catch(e){WEB=[]}return WEB}
 async function drawWeb(nat,P){const L=(await loadWeb()).filter(x=>x.produit===st.prod&&x.prix_unitaire_ht!=null),el=$('web');
  if(!L.length){el.hidden=true;return}el.hidden=false;
  const d=new Date(Math.max(...L.map(x=>+new Date(x.releve_le)))).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
  el.innerHTML=`<span class="hand">Relevé sur le web le ${d}</span><h3>Prix affichés en ligne</h3><ul>`+L.map(x=>{const v=+x.prix_unitaire_ht,e=nat?v/nat-1:null;
-  return `<li><a href="${x.url}" target="_blank" rel="noopener">${x.libelle}</a><span class="src">${x.site}</span><b class="num">${fmt(v,P[3])} ${P[2]}</b>${e!=null?`<em style="color:${e>0?'#a2482a':'#4d6b3f'}">${pc(e)} vs médiane France</em>`:''}</li>`}).join('')+
+  return `<li><a href="${/^https:\/\//.test(x.url)?escH(x.url):'#'}" target="_blank" rel="noopener nofollow">${escH(x.libelle)}</a><span class="src">${escH(x.site)}</span><b class="num">${fmt(v,P[3])} ${P[2]}</b>${e!=null?`<em style="color:${e>0?'#a2482a':'#4d6b3f'}">${pc(e)} vs médiane France</em>`:''}</li>`}).join('')+
   `</ul><p class="note">Prix publics hors taxe, sans remise pro. Mis à jour chaque lundi.</p>`}
 const D=Object.fromEntries(DEPS.map(([c,n,r])=>[c,{n,r}]));
 const $=id=>document.getElementById(id);

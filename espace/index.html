@@ -1,0 +1,83 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/compte.css"><link rel="icon" href="/favicon.svg">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/compte.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Mon espace · Tasse Nette</title>
+<meta name="robots" content="noindex">
+<style>.wrap{max-width:980px;margin:0 auto 64px;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.hello h1{font-size:clamp(30px,5vw,44px);margin:6px 0}.hello p{color:var(--soft);margin:0}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:28px 0}
+.tools a{background:var(--paper);border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--ink)}.tools a:hover{outline:2px solid var(--crema)}
+.tools b{font-family:Fraunces,serif;font-size:20px;color:var(--coffee);display:block}.tools span{font-size:13.5px;color:var(--soft)}
+.card{background:var(--paper);border-radius:20px;padding:22px 24px;margin-top:14px}.card h2{font-size:22px;margin:0 0 6px}
+.card .row{max-width:620px}.card .btn{margin-top:16px}.danger{color:var(--err);background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+#pwd{display:none}</style>
+</head><body></head><body><header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="/#outils">Les outils</a><a href="/carte/">La carte des prix</a><a href="/connexion/">Se connecter</a></nav></header>
+<div class="wrap" id="app" hidden>
+<section class="hello"><span class="hand" id="hi">Bonjour</span><h1 id="cafe">Mon café</h1><p id="lieu"></p></section>
+<div class="tools">
+<a href="/mes-prix/"><b>Mes prix</b><span>Vos prix d'achat face aux cafés de votre région</span></a>
+<a href="/caisse/"><b>Ma caisse</b><span>Coût et marge de chaque boisson</span></a>
+<a href="/marche/"><b>Le marché</b><span>Cours du café, du lait et du cacao</span></a>
+<a href="/energie/"><b>Énergie</b><span>Votre consommation Linky</span></a>
+<a href="/carte/"><b>La carte</b><span>Les prix médians par département</span></a>
+</div>
+<section class="card" id="pwd"><h2>Choisir un nouveau mot de passe</h2>
+<form id="fp"><label for="np">Nouveau mot de passe (10 caractères minimum)</label><input id="np" type="password" minlength="10" autocomplete="new-password"><button class="btn">Enregistrer</button></form></section>
+<section class="card"><h2>Mon café</h2>
+<form id="fc" novalidate><label for="nom">Nom</label><input id="nom" maxlength="120">
+<div class="row"><div><label for="dep">Département</label><select id="dep"></select></div><div><label for="ville">Ville</label><input id="ville" maxlength="80"></div></div>
+<button class="btn">Enregistrer</button></form></section>
+<div id="msg" class="msg" role="status"></div>
+<section class="card"><h2>Mes données</h2><p style="color:var(--soft);margin:0 0 12px">Vos prix servent uniquement à calculer des médianes d'au moins 5 cafés. Personne ne voit les vôtres.</p>
+<button class="btn light" id="out">Se déconnecter</button> &nbsp; <button class="danger" id="del">Supprimer mon café et toutes ses données</button></section>
+</div>
+<script>
+let cafe = null;
+(async () => {
+  const { data: { session } } = await tn.auth.getSession();
+  if (!session) return location.replace('/connexion/');
+  const u = session.user, m = u.user_metadata || {};
+  await departements($('dep'));
+  let { data } = await tn.from('cafes').select('id,nom,departement,ville').maybeSingle();
+  if (!data && m.cafe_nom && m.cafe_departement) {
+    const r = await tn.from('cafes').insert({ nom: m.cafe_nom, departement: m.cafe_departement, ville: m.cafe_ville || null }).select('id,nom,departement,ville').single();
+    data = r.data;
+  }
+  cafe = data; $('app').hidden = false;
+  if (new URLSearchParams(location.search).has('nouveau-mdp')) $('pwd').style.display = 'block';
+  afficher();
+})();
+function afficher() {
+  $('cafe').textContent = cafe?.nom || 'Mon café';
+  $('lieu').textContent = cafe ? [cafe.ville, cafe.departement].filter(Boolean).join(' · ') : 'Complétez la fiche de votre café ci-dessous.';
+  $('nom').value = cafe?.nom || ''; $('dep').value = cafe?.departement || ''; $('ville').value = cafe?.ville || '';
+}
+$('fc').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const v = { nom: $('nom').value.trim(), departement: $('dep').value, ville: $('ville').value.trim() || null };
+  if (v.nom.length < 2 || !v.departement) return message('Indiquez le nom et le département du café.');
+  const q = cafe ? tn.from('cafes').update(v).eq('id', cafe.id) : tn.from('cafes').insert(v);
+  const { data, error } = await q.select('id,nom,departement,ville').single();
+  if (error) return message(traduire(error));
+  cafe = data; afficher(); message('Enregistré.', 'ok');
+});
+$('fp').addEventListener('submit', async (e) => {
+  e.preventDefault(); const p = $('np').value;
+  if (p.length < 10) return message('Le mot de passe doit faire au moins 10 caractères.');
+  const { error } = await tn.auth.updateUser({ password: p });
+  if (error) return message(traduire(error));
+  $('pwd').style.display = 'none'; message('Mot de passe changé.', 'ok');
+});
+$('out').addEventListener('click', async () => { await tn.auth.signOut(); location.href = '/'; });
+$('del').addEventListener('click', async () => {
+  if (!cafe || !confirm('Supprimer définitivement votre café, vos factures et vos prix ? Cette action est irréversible.')) return;
+  const { error } = await tn.from('cafes').delete().eq('id', cafe.id);
+  if (error) return message(traduire(error));
+  await tn.auth.signOut(); location.href = '/?supprime=1';
+});
+</script></body></html>
