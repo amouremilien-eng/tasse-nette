@@ -1,0 +1,36 @@
+// Tasse Nette · consentement + Google Tag Manager (mode « basique » : GTM n'est chargé qu'après « Accepter »).
+// Renseigner l'identifiant du conteneur GTM ci-dessous (ex. 'GTM-ABC1234'). Vide = aucune bannière, aucun traceur.
+const TN_GTM_ID = '';
+(function () {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+  // Événements métier, utilisables dans GTM (déclencheur « Événement personnalisé »). Rien ne part sans consentement.
+  window.tnEvent = (name, params = {}) => dataLayer.push({ event: name, ...params });
+  if (!TN_GTM_ID) return;
+  const CLE = 'tn-consentement', DUREE = 182 * 86400e3; // 6 mois, recommandation CNIL
+  const lire = () => { try { const v = JSON.parse(localStorage.getItem(CLE)); return v && Date.now() - v.t < DUREE ? v.choix : null; } catch (e) { return null; } };
+  const ecrire = (choix) => { try { localStorage.setItem(CLE, JSON.stringify({ choix, t: Date.now() })); } catch (e) {} };
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+  let charge = false;
+  function chargerGTM() {
+    if (charge) return; charge = true;
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(TN_GTM_ID);
+    document.head.appendChild(s);
+  }
+  function banniere() {
+    if (document.getElementById('tn-cookies')) return;
+    const b = document.createElement('div'); b.id = 'tn-cookies'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookies de mesure d’audience');
+    b.innerHTML = '<p><b>Un cookie pour améliorer le site ?</b> Avec votre accord, nous mesurons les visites avec Google Analytics pour savoir quelles pages sont utiles. Aucune publicité, et vos données de café ne sont jamais concernées. <a href="/confidentialite/#cookies">En savoir plus</a></p><div><button type="button" data-c="refus">Refuser</button><button type="button" data-c="ok">Accepter</button></div>';
+    const st = document.createElement('style');
+    st.textContent = '#tn-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fffaf1;color:#3a281d;border-radius:20px;box-shadow:0 18px 50px -20px rgba(58,40,29,.55);padding:18px 20px;font:14.5px/1.5 Inter,system-ui,sans-serif}#tn-cookies p{margin:0 0 14px}#tn-cookies a{color:#6b4226}#tn-cookies div{display:flex;gap:10px}#tn-cookies button{flex:1;border-radius:999px;padding:11px 14px;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #6b4226;background:#fffaf1;color:#6b4226}#tn-cookies button[data-c=ok]{background:#6b4226;color:#fff8ee}';
+    document.head.appendChild(st); document.body.appendChild(b);
+    b.addEventListener('click', (e) => { const c = e.target.dataset && e.target.dataset.c; if (!c) return; ecrire(c); b.remove(); if (c === 'ok') chargerGTM(); });
+  }
+  // Lien « Gérer les cookies » : n'importe quel élément avec data-tn-cookies rouvre la bannière.
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-tn-cookies]')) { e.preventDefault(); try { localStorage.removeItem(CLE); } catch (x) {} if (charge) location.reload(); else banniere(); } });
+  const choix = lire();
+  if (choix === 'ok') chargerGTM();
+  else if (choix !== 'refus') (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', banniere) : banniere());
+})();

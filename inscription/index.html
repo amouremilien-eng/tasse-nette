@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="/assets/compte.css"><link rel="icon" href="/favicon.svg">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="/assets/compte.js"></script>
+<script src="/assets/suivi.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <title>Créer mon compte gratuit · Tasse Nette</title>
@@ -41,6 +42,7 @@ $('f').addEventListener('submit', async (e) => {
   const { data, error } = await tn.auth.signUp({ email, password: mdp, options: { emailRedirectTo: location.origin + '/espace/', data: { cafe_nom: nom, cafe_departement: dep, cafe_ville: ville } } });
   $('go').disabled = false;
   if (error) return message(traduire(error));
+  tnEvent('sign_up', { method: 'email', departement: dep });
   if (data.session) return location.href = '/espace/';
   $('f').querySelectorAll('input,select,button').forEach((x) => x.disabled = true);
   message('Presque fini : un e-mail de confirmation vient de partir à ' + email + '. Cliquez sur le lien pour ouvrir votre espace.', 'ok');

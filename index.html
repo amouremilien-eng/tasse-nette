@@ -23,6 +23,7 @@
 {"@type":"Question","name":"Mes prix d'achat sont-ils visibles par d'autres cafés ?","acceptedAnswer":{"@type":"Answer","text":"Non. Vos prix servent seulement à calculer des médianes d'au moins 5 cafés. Aucun prix individuel n'est jamais montré."}}
 ]}]}
 </script>
+<script src="/assets/suivi.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -126,7 +127,7 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
 </section>
 
 <div class="final"><h2>Vos marges, chaque semaine,<br>sans y penser.</h2><a class="btn" href="/inscription/">Créer mon compte gratuit</a></div>
-<footer><a href="/guides/cout-de-revient-cappuccino/">Coût de revient d'un cappuccino</a><a href="/guides/prix-cafe-en-grains-professionnel/">Prix du café en grains</a><a href="/carte/">Carte des prix</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a></footer>
+<footer><a href="/guides/cout-de-revient-cappuccino/">Coût de revient d'un cappuccino</a><a href="/guides/prix-cafe-en-grains-professionnel/">Prix du café en grains</a><a href="/carte/">Carte des prix</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="#" data-tn-cookies>Gérer les cookies</a></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id),eur=(x,d=2)=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d});
@@ -142,6 +143,8 @@ function achat(){const [lo,hi,lbl]=B[$('type').value],p=+$('pa').value||0,min=lo
 ['pc','pl','pg','bv','pv'].forEach(i=>$(i).addEventListener('input',cout));['type','pa'].forEach(i=>$(i).addEventListener('input',achat));
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('t-cout').hidden=b.dataset.t!=='cout';$('t-achat').hidden=b.dataset.t!=='achat'}));
 cout();achat();
+let tnCalc=false;document.getElementById('calc').addEventListener('input',()=>{if(!tnCalc){tnCalc=true;tnEvent('calculateur_utilise')}});
+document.querySelectorAll('a[href="/inscription/"]').forEach(a=>a.addEventListener('click',()=>tnEvent('clic_inscription',{emplacement:a.closest('.hero')?'haut':a.closest('.final')?'bas':'calculateur'})));
 try{if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))){$('nav-compte').textContent='Mon espace';$('nav-compte').href='/espace/'}}catch(e){}
 </script>
 </body></html>
