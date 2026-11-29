@@ -55,7 +55,10 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
 @media (max-width:860px){.hero,.two{grid-template-columns:1fr}.hero h1{font-size:30px}.steps{grid-template-columns:1fr}
  .row{grid-template-columns:1fr auto;grid-template-areas:"p y" "s s" "g e"}.row.head{display:none}
  .row>.p{grid-area:p}.row>.you{grid-area:y;text-align:right}.row>.scale{grid-area:s}.row>.gap{grid-area:g}.row>.eur{grid-area:e}}
-</style><script src="/assets/suivi.js"></script>
+.msg{display:none;padding:9px 12px;border-radius:10px}.msg.on{display:block}.msg.err{background:#f8e3da;color:#a2482a}.msg.ok{background:#e5ecdc;color:#4d6b3f}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script src="/assets/compte.js"></script>
+<script src="/assets/suivi.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -64,12 +67,12 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
 <div class="top">
   <div class="brand">Tasse Nette</div>
   <nav class="tabs" aria-label="Onglets"><a href="../caisse/">Ma caisse</a><a href="../energie/">Énergie</a><a href="../marche/">Le marché</a><a href="../mes-prix/" class="on" aria-current="page">Mes prix</a><a href="../carte/">La carte</a></nav>
-  <span class="demo">Exemple · chiffres fictifs</span>
+  <a class="demo" id="etat" href="/inscription/">Exemple · créer mon compte</a>
 </div>
 
 <section class="hero">
   <div>
-    <span class="hand">Centre-Val de Loire · novembre</span>
+    <span class="hand" id="lieu">Centre-Val de Loire · exemple</span>
     <h1>Ce que vous payez, <em>comparé aux cafés de votre région</em></h1>
     <p>On lit vos factures et on compare chaque prix à celui que paient les autres cafés de la région. Vous voyez tout de suite où vous êtes bien placé, et où il faut renégocier.</p>
   </div>
@@ -87,11 +90,17 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
 </div>
 
 <div class="two">
-  <div class="box">
-    <h2>Ajouter une facture</h2>
-    <div style="font-size:13.5px;color:var(--soft)">Une photo suffit. On lit les produits et les prix, vous vérifiez en un coup d'œil.</div>
-    <label class="drop" for="file"><input id="file" type="file" accept="image/*,application/pdf" multiple><span><b>Prendre en photo ou déposer une facture</b><br>Lait, café, gobelets, sucre… tous vos fournisseurs</span></label>
-    <div class="recu" id="recu" hidden></div>
+  <div class="box" id="saisie">
+    <h2>Ajouter un prix</h2>
+    <div style="font-size:13.5px;color:var(--soft)" id="saisie-info">Recopiez une ligne de facture : le prix hors taxe ramené à l'unité, et ce que vous en achetez par mois.</div>
+    <form id="fprix" novalidate style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px">
+      <label style="font-size:13px;font-weight:600">Produit<select id="sp" style="width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1.5px solid rgba(107,66,38,.18);font:15px Inter,sans-serif"></select></label>
+      <label style="font-size:13px;font-weight:600"><span id="su">Prix HT</span><input id="sx" type="number" inputmode="decimal" step="0.01" min="0" style="width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1.5px solid rgba(107,66,38,.18);font:15px Inter,sans-serif"></label>
+      <label style="font-size:13px;font-weight:600"><span id="sq">Quantité par mois</span><input id="sm" type="number" inputmode="decimal" step="0.1" min="0" style="width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1.5px solid rgba(107,66,38,.18);font:15px Inter,sans-serif"></label>
+      <button style="align-self:end;border:0;border-radius:999px;background:var(--coffee,#6b4226);color:#fff8ee;font:600 15px Inter,sans-serif;padding:12px 18px;cursor:pointer">Enregistrer</button>
+    </form>
+    <div id="msg" class="msg" role="status" style="margin-top:10px;font-size:14px"></div>
+    <div style="font-size:12.5px;color:var(--soft);margin-top:10px">Bientôt : il suffira de prendre la facture en photo.</div>
   </div>
 </div>
 
@@ -102,7 +111,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
   <div class="step"><span class="hand">la règle</span><h3>Personne n'est nommé</h3><p>Aucun prix d'un café en particulier n'est jamais montré. Une médiane n'apparaît qu'à partir de 5 cafés.</p></div>
 </div>
 
-<div class="foot">Exemple de démonstration : café, prix et nombre de cafés fictifs. Prix hors taxe. Une fois branché, les quantités viennent de vos factures et de votre caisse.</div>
+<div class="foot" id="foot">Exemple de démonstration : café, prix et nombre de cafés fictifs. Prix hors taxe. <a href="/inscription/">Créez votre compte gratuit</a> pour voir vos vrais prix.</div>
 </div>
 
 <script>
@@ -116,30 +125,50 @@ const P=[
  {k:'chocolat_poudre',n:'Chocolat en poudre',s:'sac 1 kg',u:'€/kg',d:2,you:10.9,med:11.4,p25:9.8,p75:13.2,cafes:12,mois:9,f:'votre grossiste'},
  {k:'sucre_buchettes',n:'Sucre en bûchettes',s:'carton',u:'€/kg',d:2,you:4.2,med:3.6,p25:3.1,p75:4.4,cafes:20,mois:6,f:'votre grossiste'},
 ];
-const $=id=>document.getElementById(id);
-const SB='https://dbwqlvbkvjamxixkwegq.supabase.co/rest/v1/rpc/medianes',KEY='sb_publishable_jcYvCiPOoIRaX6n7nlKv0Q_gnPJpnb-',REGION='Centre-Val de Loire';
+const SB='https://dbwqlvbkvjamxixkwegq.supabase.co/rest/v1/rpc/medianes',KEY='sb_publishable_jcYvCiPOoIRaX6n7nlKv0Q_gnPJpnb-';let REGION='Centre-Val de Loire',MOI=null;
 function render(){document.querySelectorAll('#list .row:not(.head)').forEach(e=>e.remove());
 const fmt=(x,d)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pc=x=>(x>0?'+':x<0?'−':'')+fmt(Math.abs(x*100),0)+' %';
-P.forEach(p=>{p.gap=p.you/p.med-1;p.eur=(p.you-p.med)*p.mois;p.st=p.gap<=-.03?'good':p.gap<.04?'mid':'bad'});
+P.forEach(p=>{const ok=p.you!=null&&p.med;p.gap=ok?p.you/p.med-1:0;p.eur=ok?(p.you-p.med)*(p.mois||0):0;p.st=!ok?'mid':p.gap<=-.03?'good':p.gap<.04?'mid':'bad'});
 const LB={good:'Bien placé',mid:'Dans la moyenne',bad:'Au-dessus'},COL={good:'var(--good)',mid:'var(--soft)',bad:'var(--bad)'};
-$('list').insertAdjacentHTML('beforeend',P.map(p=>{
+$('list').insertAdjacentHTML('beforeend',P.filter(p=>p.med||p.you!=null).map(p=>{
+ if(p.you==null) return `<div class="row"><div class="p"><h3>${p.n}</h3><div class="sub">${p.s}${p.cafes?' · '+p.cafes+' cafés':''}</div></div><div class="you r"><b class="num" style="color:var(--soft)">—</b><span>${p.u}</span></div><div style="font-size:13.5px;color:var(--soft)">Médiane de la région : <b class="num">${p.med?fmt(p.med,p.d)+' '+p.u:'pas encore 5 cafés'}</b></div><div class="gap"><a href="#saisie" class="pill mid" data-k="${p.k}">Ajouter mon prix</a></div><div class="eur r"></div></div>`;
+ if(!p.med) return `<div class="row"><div class="p"><h3>${p.n}</h3><div class="sub">${p.s}</div></div><div class="you r"><b class="num">${fmt(p.you,p.d)}</b><span>${p.u}</span></div><div style="font-size:13.5px;color:var(--soft)">Pas encore 5 cafés dans votre région pour comparer.</div><div class="gap"></div><div class="eur r"></div></div>`;
  const lo=Math.min(p.p25,p.you)*.92,hi=Math.max(p.p75,p.you)*1.06,x=v=>((v-lo)/(hi-lo)*100).toFixed(1)+'%';
  return `<div class="row"><div class="p"><h3>${p.n}</h3><div class="sub">${p.s} · ${p.cafes} cafés</div></div>
  <div class="you r"><b class="num">${fmt(p.you,p.d)}</b><span>${p.u}</span></div>
  <div class="scale" role="img" aria-label="Votre prix ${fmt(p.you,p.d)}, médiane ${fmt(p.med,p.d)} ${p.u}"><div class="band" style="left:${x(p.p25)};width:calc(${x(p.p75)} - ${x(p.p25)})"></div><div class="med" style="left:${x(p.med)}"></div><span class="lbl num" style="left:${x(p.med)}">médiane ${fmt(p.med,p.d)}</span><div class="dot" style="left:${x(p.you)};color:${COL[p.st]}"></div></div>
  <div class="gap"><span class="pill ${p.st}">${LB[p.st]}</span><b class="num" style="color:${COL[p.st]}">${pc(p.gap)}</b></div>
  <div class="eur r num" style="color:${COL[p.st]}">${p.eur>0.5?'+':p.eur<-.5?'−':''}${fmt(Math.abs(p.eur),0)} €</div></div>`}).join(''));
-const over=P.filter(p=>p.eur>0),tot=over.reduce((a,p)=>a+p.eur,0);
+const over=P.filter(p=>p.eur>0),tot=over.reduce((a,p)=>a+p.eur,0),mine=P.filter(p=>p.you!=null&&p.med);
+if(MOI&&!mine.length){$('vBig').textContent='À vous de jouer';$('vSub').textContent='Ajoutez vos premiers prix pour vous comparer aux cafés de votre région.';$('vWhy').innerHTML='';$('meta').textContent='';return}
 $('vBig').textContent=fmt(tot,0)+' € / mois';
 $('vSub').textContent='payés en plus que la médiane de la région, soit '+fmt(tot*12,0)+' € par an';
-const w=[...P].sort((a,b)=>b.eur-a.eur);
-$('vWhy').innerHTML=`Surtout sur le <b>${w[0].n.toLowerCase()}</b> (${pc(w[0].gap)}) et le <b>${w[1].n.toLowerCase()}</b> (${pc(w[1].gap)}). Bonne nouvelle : vous êtes bien placé sur ${P.filter(p=>p.st=='good').map(p=>p.n.toLowerCase()).join(' et ')}.`;
-$('meta').textContent=`Médianes calculées sur ${Math.min(...P.map(p=>p.cafes))} à ${Math.max(...P.map(p=>p.cafes))} cafés`;
+const w=mine.filter(p=>p.eur>0).sort((a,b)=>b.eur-a.eur),g=mine.filter(p=>p.st=='good');
+$('vWhy').innerHTML=(w.length?'Surtout sur '+w.slice(0,2).map(p=>`le <b>${p.n.toLowerCase()}</b> (${pc(p.gap)})`).join(' et ')+'. ':'')+(g.length?'Bien placé sur '+g.map(p=>p.n.toLowerCase()).join(', ')+'.':'');
+const cs=P.filter(p=>p.cafes).map(p=>p.cafes);$('meta').textContent=cs.length?`Médianes calculées sur ${Math.min(...cs)} à ${Math.max(...cs)} cafés`:'';
 }
 render();
-(async()=>{try{const r=await Promise.all(P.map(p=>fetch(`${SB}?p_niveau=region&p_produit=${p.k}`,{headers:{apikey:KEY}}).then(x=>x.json())));
- r.forEach((rows,i)=>{const z=rows.find(x=>x.zone===REGION);if(z)Object.assign(P[i],{med:+z.mediane,p25:+z.p25,p75:+z.p75,cafes:z.nb_cafes})});render()}catch(e){}})();
-$('file').addEventListener('change',e=>{const n=e.target.files.length;if(!n)return;$('recu').hidden=false;$('recu').textContent=`${n} facture${n>1?'s':''} reçue${n>1?'s':''}. Dans la version finale, les prix apparaissent ici en quelques secondes.`});
+async function medianes(){try{const r=await Promise.all(P.map(p=>fetch(`${SB}?p_niveau=region&p_produit=${p.k}`,{headers:{apikey:KEY}}).then(x=>x.json())));
+ r.forEach((rows,i)=>{const z=rows.find(x=>x.zone===REGION);Object.assign(P[i],z?{med:+z.mediane,p25:+z.p25,p75:+z.p75,cafes:z.nb_cafes}:{med:null,p25:null,p75:null,cafes:0})})}catch(e){}}
+$('sp').innerHTML=P.map(p=>`<option value="${p.k}">${p.n}</option>`).join('');
+const majUnite=()=>{const p=P.find(x=>x.k===$('sp').value);$('su').textContent='Prix HT ('+p.u+')';$('sq').textContent='Quantité par mois ('+p.u.split('/')[1]+')'};$('sp').addEventListener('change',majUnite);majUnite();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-k]');if(a&&a.closest('#list')){$('sp').value=a.dataset.k;majUnite();setTimeout(()=>$('sx').focus(),300)}});
+(async()=>{
+ const {data:{session}}=await tn.auth.getSession();
+ if(!session){await medianes();render();$('fprix').addEventListener('submit',e=>{e.preventDefault();location.href='/inscription/'});$('saisie-info').innerHTML='<a href="/inscription/">Créez votre compte gratuit</a> pour enregistrer vos prix et vous comparer à votre région.';return}
+ const {data:c}=await tn.from('cafes').select('id,nom,departement,departements(region)').maybeSingle();
+ if(!c){location.replace('/espace/');return}
+ MOI=c;REGION=c.departements?.region||REGION;
+ $('lieu').textContent=c.nom+' · '+REGION;$('etat').textContent='Mon espace';$('etat').href='/espace/';$('foot').textContent='Prix hors taxe. Médianes calculées sur les cafés de votre région (au moins 5), sans jamais montrer le prix d’un café en particulier. Tant que la région compte peu de cafés inscrits, les médianes incluent des données de démonstration.';
+ const {data:L}=await tn.from('lignes').select('produit,prix_ht,quantite,date_achat,id').eq('cafe_id',c.id).order('date_achat',{ascending:false}).order('id',{ascending:false});
+ P.forEach(p=>{const l=(L||[]).find(x=>x.produit===p.k);p.you=l?+l.prix_ht:null;p.mois=l&&l.quantite?+l.quantite:0});
+ await medianes();render();
+ $('fprix').addEventListener('submit',async e=>{e.preventDefault();const k=$('sp').value,v=+$('sx').value,q=+$('sm').value||null;
+  if(!(v>0))return message('Indiquez un prix hors taxe supérieur à 0.');
+  const {error}=await tn.from('lignes').insert({cafe_id:c.id,produit:k,prix_ht:v,quantite:q});
+  if(error)return message(traduire(error));
+  const p=P.find(x=>x.k===k);p.you=v;p.mois=q||0;await medianes();render();$('sx').value='';$('sm').value='';message('Prix enregistré.','ok');if(window.tnEvent)tnEvent('prix_ajoute',{libelle:k})});
+})();
 </script>
 </body></html>
