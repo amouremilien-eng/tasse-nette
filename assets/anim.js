@@ -35,7 +35,7 @@ summary{transition:color .2s}summary:hover{color:var(--coffee)}
     '.cards > a', '.steps > li', '.kpis > *', '.drinks > *', '.notes > *', '.guides > li', 'details', '.bottom > *', '.two > *', '.card', '.box'].join(',');
   const els = [...document.querySelectorAll(sel)].filter(e => e.getBoundingClientRect().top > innerHeight * .92);
   if ('IntersectionObserver' in window && els.length) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('tn-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('tn-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     els.forEach(e => {
       const frere = e.parentElement ? [...e.parentElement.children].filter(x => els.includes(x)).indexOf(e) : 0;
       e.style.setProperty('--d', Math.min(frere, 5) * 0.08 + 's');
