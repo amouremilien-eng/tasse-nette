@@ -6,10 +6,10 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Tasse Nette">
 <meta property="og:title" content="Cours du café arabica et robusta en direct · Tasse Nette"><meta property="og:description" content="Cours de l&#x27;arabica, du robusta, du lait et du sucre mis à jour chaque jour, et leur effet sur le coût de vos boissons. Gratuit pour les coffee shops."><meta property="og:url" content="https://tasse-nette.vercel.app/marche/"><meta property="og:image" content="https://tasse-nette.vercel.app/assets/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"></noscript>
 <style>
 /* Même univers que le tableau caisse : papier, encre café, notes manuscrites. Résumé en haut, détail ensuite. */
-:root{--bg:#f4ebdd;--paper:#fffaf1;--ink:#3a281d;--soft:#8c7563;--line:#eadcc8;--coffee:#6b4226;--crema:#d39a5c;--milk:#efdcc1;--sage:#6f8c5f;--terra:#c4643f;--kraft:#e8d3b0}
+:root{--bg:#f4ebdd;--paper:#fffaf1;--ink:#3a281d;--soft:#7b6757;--line:#eadcc8;--coffee:#6b4226;--crema:#d39a5c;--crema-t:#ba7932;--milk:#efdcc1;--sage:#6a865b;--terra:#a75333;--kraft:#e8d3b0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;background-image:radial-gradient(circle at 12% 8%,#f9e9cf 0,transparent 35%),radial-gradient(circle at 90% 60%,#efe0c9 0,transparent 40%)}
 .wrap{max-width:1060px;margin:0 auto;padding-block:26px 44px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -23,7 +23,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
 .demo{font-size:12px;background:var(--kraft);color:var(--coffee);border-radius:99px;padding:4px 12px}
 
 .hero{background:var(--paper);border-radius:28px;padding:28px 32px;display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;box-shadow:0 10px 30px -18px #6b422666;margin-bottom:24px}
-.hero h1{font-size:40px;letter-spacing:-.5px;line-height:1.1}.hero h1 em{font-style:italic;color:var(--crema);font-weight:500}
+.hero h1{font-size:40px;letter-spacing:-.5px;line-height:1.1}.hero h1 em{font-style:italic;color:var(--crema-t);font-weight:500}
 .hero p{color:var(--soft);margin:10px 0 0;max-width:56ch}
 .verdict{background:var(--milk);border-radius:6px 22px 22px 22px;padding:18px 20px;position:relative;transform:rotate(-.6deg);box-shadow:0 8px 18px -12px #6b4226aa}
 .verdict .hand{font-size:26px}
@@ -40,7 +40,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
 .c .v{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.c .v .pill{margin-left:auto}.c .v span{white-space:nowrap}
 .c .v b{font-family:Fraunces,serif;font-size:25px;color:var(--coffee)}.c .v span{font-size:12px;color:var(--soft)}
 .pill{font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap}
-.down{background:#e3ecd9;color:#4d6b3f}.up{background:#f6dccf;color:#a2482a}.flat{background:var(--line);color:var(--soft)}
+.down{background:#e3ecd9;color:#4d6b3f}.up{background:#f6dccf;color:#a2482a}.flat{background:var(--line);color:#715f50}
 .c svg{width:100%;height:46px;display:block}
 .c .eff{border-top:1px dashed var(--line);padding-top:7px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
 .c .eff b{font-weight:600}
@@ -131,8 +131,6 @@ td .d{font-family:Fraunces,serif;font-weight:500}
 <div class="foot">
   <div><b>Sources :</b> café arabica, cacao et sucre : contrats à terme des bourses de New York (ICE), relevés chaque jour. Euro-dollar : Banque centrale européenne, chaque jour. Robusta : Banque mondiale, mensuel. Lait : prix à la consommation en France, Eurostat, mensuel. Gobelets : prix de production du papier-carton en France, Eurostat, mensuel. Écarts régionaux : Insee, comparaison spatiale des prix 2022 (alimentation : +7,2 % en région parisienne, +14 % en Corse).</div>
   <div>Recettes et ventes : café d'exemple. Avec un vrai client, elles viennent de sa caisse. Les projections sont des estimations, pas une promesse de prix.</div>
-</div>
-</div>
 </div>
 </div>
 

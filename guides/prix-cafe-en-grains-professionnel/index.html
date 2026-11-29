@@ -1,16 +1,16 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/compte.css">
 <script src="/assets/suivi.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<title>Prix du café en grains professionnel au kilo (2026) · Tasse Nette</title>
-<meta name="description" content="Combien un coffee shop paie-t-il son café en grains ? Fourchettes de prix au kilo hors taxe en 2026, prix relevés en ligne chaque semaine, et conseils pour négocier avec son torréfacteur.">
+<title>Prix du café en grains professionnel au kilo (2026)</title>
+<meta name="description" content="Combien un coffee shop paie son café en grains ? Prix au kilo HT en 2026, relevés en ligne chaque semaine, et conseils pour négocier avec son torréfacteur.">
 <link rel="canonical" href="https://tasse-nette.vercel.app/guides/prix-cafe-en-grains-professionnel/">
 <meta property="og:type" content="article"><meta property="og:title" content="Prix du café en grains professionnel au kilo (2026)"><meta property="og:image" content="https://tasse-nette.vercel.app/assets/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Prix du café en grains professionnel au kilo (2026)","datePublished":"2026-11-29","dateModified":"2026-11-29","inLanguage":"fr-FR","author":{"@type":"Organization","name":"Tasse Nette"},"publisher":{"@type":"Organization","name":"Tasse Nette"},"mainEntityOfPage":"https://tasse-nette.vercel.app/guides/prix-cafe-en-grains-professionnel/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://tasse-nette.vercel.app/"},{"@type":"ListItem","position":2,"name":"Prix du café en grains professionnel"}]}]}</script>
-</head><body><header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="/#outils">Les outils</a><a href="/guides/cout-de-revient-cappuccino/">Guides</a><a href="/connexion/">Se connecter</a></nav></header>
+</head><body><header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="/#outils">Les outils</a><a href="/guides/">Guides</a><a href="/connexion/">Se connecter</a></nav></header>
 <article class="art">
 <p class="crumb"><a href="/">Accueil</a> › Guides</p>
 <span class="hand">Repères de prix</span>
@@ -40,11 +40,12 @@
 <li><b>Engagez-vous sur un volume</b> plutôt que sur une durée : le torréfacteur y gagne en visibilité, vous en prix.</li>
 <li><b>Demandez une indexation</b> sur les cours : quand la bourse baisse, votre prix doit baisser aussi.</li>
 </ul>
+<p>Le café n'est qu'une ligne du coût d'une boisson. Pour les autres, lisez notre <a href="/guides/cout-de-revient-cappuccino/">coût de revient d'un cappuccino</a>, nos repères sur le <a href="/guides/prix-lait-gobelets-professionnel/">prix du lait et des gobelets</a>, notre méthode pour <a href="/guides/prix-de-vente-cafe-coffee-shop/">fixer le prix de vente d'un café</a> et notre guide sur la <a href="/guides/consommation-electrique-machine-espresso/">consommation électrique d'une machine espresso</a>.</p>
 <div class="encart"><b>Faites le calcul avec vos propres prix.</b> Le <a href="/#calc">calculateur Tasse Nette</a> donne le coût et la marge de chaque boisson en 30 secondes. Avec un <a href="/inscription/">compte gratuit</a>, vous comparez aussi vos prix d’achat à ceux des cafés de votre département.</div>
 <div data-tn-question></div>
 </article>
 <script>
-fetch('https://dbwqlvbkvjamxixkwegq.supabase.co/rest/v1/derniers_prix_catalogue?select=site,url,produit,libelle,prix_unitaire_ht&produit=in.(cafe_grains,chocolat_poudre)',{headers:{apikey:'sb_publishable_jcYvCiPOoIRaX6n7nlKv0Q_gnPJpnb-'}}).then(r=>r.json()).then(L=>{
+fetch('https://dbwqlvbkvjamxixkwegq.supabase.co/rest/v1/derniers_prix_catalogue?select=site,url,produit,libelle,prix_unitaire_ht&produit=in.(cafe_grains,chocolat_poudre)',{headers:{apikey:'sb_publishable_jcYvCiPOoIRaX6n7nlKv0Q_gnPJpnb-'}}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(L=>{if(!Array.isArray(L))throw 0;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const t=document.getElementById('web');t.innerHTML=L.filter(x=>x.prix_unitaire_ht).map(x=>'<tr><td>'+esc(x.libelle)+'</td><td>'+esc(x.site)+'</td><td class="n">'+(+x.prix_unitaire_ht).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})+'/kg</td></tr>').join('')||'<tr><td colspan="3">Pas de relevé cette semaine.</td></tr>'}).catch(()=>{document.getElementById('web').innerHTML='<tr><td colspan="3">Relevé indisponible pour le moment.</td></tr>'});
 </script>

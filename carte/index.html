@@ -6,10 +6,10 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Tasse Nette">
 <meta property="og:title" content="Carte des prix du café en grains par région · Tasse Nette"><meta property="og:description" content="Comparez le prix du café en grains, du lait et des consommables payé par les coffee shops de votre région. Données à jour, accès gratuit."><meta property="og:url" content="https://tasse-nette.vercel.app/carte/"><meta property="og:image" content="https://tasse-nette.vercel.app/assets/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
 <style>
 /* Carte à gauche, fiche de la zone à droite. Teintes café : clair = moins cher, foncé = plus cher. */
-:root{--bg:#f4ebdd;--paper:#fffaf1;--ink:#3a281d;--soft:#8c7563;--line:#eadcc8;--coffee:#6b4226;--crema:#d39a5c;--milk:#efdcc1;--terra:#c4643f;--kraft:#e8d3b0;
+:root{--bg:#f4ebdd;--paper:#fffaf1;--ink:#3a281d;--soft:#7b6757;--line:#eadcc8;--coffee:#6b4226;--crema:#d39a5c;--crema-t:#ba7932;--milk:#efdcc1;--terra:#a75333;--kraft:#e8d3b0;
  --c1:#f3e2c7;--c2:#e2bf8f;--c3:#c4915c;--c4:#94603a;--c5:#5e3520;--none:#f9f5ef}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
@@ -20,7 +20,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
 .brand{font-family:Fraunces,serif;font-weight:700;font-size:18px;color:var(--coffee);text-decoration:none}
 .demo{font-size:12px;background:var(--kraft);color:var(--coffee);border-radius:99px;padding:4px 12px}
-.head{margin:0 4px 18px}.head h1{font-size:36px;line-height:1.1;letter-spacing:-.4px}.head h1 em{font-style:italic;color:var(--crema);font-weight:500}
+.head{margin:0 4px 18px}.head h1{font-size:36px;line-height:1.1;letter-spacing:-.4px}.head h1 em{font-style:italic;color:var(--crema-t);font-weight:500}
 .head p{color:var(--soft);margin:8px 0 0;max-width:62ch}
 .ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 4px 14px}
 .ctl select{font:500 15px Inter,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
@@ -50,7 +50,7 @@ svg.map path:hover{stroke:var(--ink);stroke-width:1.2}
 .range .lbl{position:absolute;top:22px;font-size:11px;color:var(--soft);transform:translateX(-50%);white-space:nowrap}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 .facts div{background:var(--bg);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--soft)}.facts b{display:block;font-size:16px;color:var(--ink)}
-.rank h3{font-size:18px;margin-bottom:8px}
+.rank h2{font-size:18px;margin-bottom:8px}
 .rank ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}
 .rank li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;padding:6px 8px;border-radius:10px;cursor:pointer;font-size:14px}
 .rank li:hover{background:var(--bg)}.rank li span:first-child{color:var(--soft)}
@@ -83,7 +83,7 @@ svg.map path:hover{stroke:var(--ink);stroke-width:1.2}
   <div class="side">
     <div class="card zone" id="zone"></div>
     <div class="card web" id="web" hidden></div>
-    <div class="card rank"><h3 id="rkT">Les écarts</h3><ol id="rk"></ol></div>
+    <div class="card rank"><h2 id="rkT">Les écarts</h2><ol id="rk"></ol></div>
   </div>
 </div>
 <div class="foot">Les prix sont hors taxe et ramenés à la même unité. Médiane : la moitié des cafés paient moins, l'autre moitié plus. La bande montre où se situe la moitié centrale des cafés. Les chiffres affichés aujourd'hui sont fictifs : ils servent à montrer la carte en attendant les factures des premiers cafés.</div>

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coût de revient d'un café et prix d'achat · Tasse Nette, gratuit</title>
-<meta name="description" content="Calculez gratuitement le coût de revient de vos espressos, cappuccinos et lattés, et vérifiez si vous payez votre café en grains trop cher. L'outil des coffee shops indépendants.">
+<title>Coût de revient d'un café et prix d'achat · Tasse Nette</title>
+<meta name="description" content="Calculez gratuitement le coût de revient de vos espressos et cappuccinos, et vérifiez si vous payez votre café en grains trop cher. Pour les coffee shops.">
 <link rel="canonical" href="https://tasse-nette.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Tasse Nette">
 <meta property="og:title" content="Combien vous coûte vraiment chaque tasse ?"><meta property="og:description" content="Coût de revient par boisson, prix d'achat comparés, cours du café : gratuit pour les coffee shops indépendants.">
@@ -10,7 +10,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/compte.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -30,7 +30,7 @@
 .wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:28px 0 56px}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px}}
-.hero h1{font-size:clamp(36px,6vw,60px);margin:8px 0 16px;letter-spacing:-.01em}.hero h1 em{color:var(--crema);font-weight:500}
+.hero h1{font-size:clamp(36px,6vw,60px);margin:8px 0 16px;letter-spacing:-.01em}.hero h1 em{color:var(--crema-t);font-weight:500}
 .hero p.lead{font-size:18px;color:var(--soft);max-width:44ch;margin:0 0 24px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .calc{background:var(--paper);border-radius:28px;padding:26px 26px 22px;box-shadow:0 18px 40px -28px rgba(58,40,29,.45)}
@@ -52,7 +52,7 @@ section.s h2{font-size:clamp(28px,4vw,38px);margin:6px 0 12px}section.s>p{color:
 .cards a{background:var(--paper);border-radius:20px;padding:20px;text-decoration:none;color:var(--ink)}.cards a:hover{outline:2px solid var(--crema)}
 .cards b{font-family:Fraunces,serif;font-size:20px;color:var(--coffee);display:block;margin-bottom:4px}.cards span{font-size:14px;color:var(--soft)}
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:24px;padding:0;list-style:none}
-.steps li{counter-increment:s;padding-left:46px;position:relative}.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;font-family:Fraunces,serif;font-size:30px;color:var(--crema)}
+.steps li{counter-increment:s;padding-left:46px;position:relative}.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;font-family:Fraunces,serif;font-size:30px;color:var(--crema-t)}
 .steps b{display:block;margin-bottom:2px}.steps span{color:var(--soft);font-size:14.5px}
 details{background:var(--paper);border-radius:16px;padding:16px 20px;margin-top:10px}summary{cursor:pointer;font-weight:600}details p{color:var(--soft);margin:10px 0 0}
 .final{background:var(--coffee);color:#fff3e3;border-radius:28px;padding:40px max(22px,4vw);margin:40px 0 64px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
@@ -60,7 +60,7 @@ details{background:var(--paper);border-radius:16px;padding:16px 20px;margin-top:
 footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--soft)}
 </style>
 </head><body>
-<header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="#outils">Les outils</a><a href="/guides/cout-de-revient-cappuccino/">Guides</a><a href="/connexion/" id="nav-compte">Se connecter</a></nav></header>
+<header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="#outils">Les outils</a><a href="/guides/">Guides</a><a href="/connexion/" id="nav-compte">Se connecter</a></nav></header>
 <main class="wrap">
 <div class="hero">
  <div>
@@ -120,7 +120,7 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
 <section class="s">
  <span class="hand">Vos questions</span>
  <h2>Questions fréquentes</h2>
- <details><summary>Combien coûte un espresso à produire ?</summary><p>Avec 18 g de café payé 20 € le kilo, la matière première d'un espresso coûte environ 0,36 € hors taxe. Ajoutez le gobelet si vous vendez à emporter, et le sucre. Le calculateur ci-dessus refait le calcul avec vos propres prix. Pour aller plus loin, lisez notre <a href="/guides/cout-de-revient-cappuccino/">guide du coût de revient d'un cappuccino</a>.</p></details>
+ <details><summary>Combien coûte un espresso à produire ?</summary><p>Avec 18 g de café payé 20 € le kilo, la matière première d'un espresso coûte environ 0,36 € hors taxe. Ajoutez le gobelet si vous vendez à emporter, et le sucre. Le calculateur ci-dessus refait le calcul avec vos propres prix. Pour aller plus loin, lisez notre <a href="/guides/cout-de-revient-cappuccino/">guide du coût de revient d'un cappuccino</a>. Pour fixer ensuite votre prix, voyez <a href="/guides/prix-de-vente-cafe-coffee-shop/">comment calculer le prix de vente d'un café</a>.</p></details>
  <details><summary>Quel prix pour le café en grains quand on est un coffee shop ?</summary><p>En France, un mélange pour cafés-restaurants se paie souvent entre 11 et 14 € le kilo hors taxe, un café de qualité entre 14 et 22 €, et un café de spécialité entre 22 et 65 €. Voir notre <a href="/guides/prix-cafe-en-grains-professionnel/">guide des prix du café en grains</a>.</p></details>
  <details><summary>Tasse Nette est-il vraiment gratuit ?</summary><p>Oui. Le compte est gratuit pour chaque commerçant, sans carte bancaire.</p></details>
  <details><summary>Mes prix d'achat sont-ils visibles par d'autres cafés ?</summary><p>Non. Vos prix servent seulement à calculer des médianes d'au moins 5 cafés. Aucun prix individuel n'est jamais montré, ni aux autres cafés ni aux fournisseurs.</p></details>
@@ -128,7 +128,7 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
 </section>
 
 <div class="final"><h2>Vos marges, chaque semaine,<br>sans y penser.</h2><a class="btn" href="/inscription/">Créer mon compte gratuit</a></div>
-<footer><a href="/guides/cout-de-revient-cappuccino/">Coût de revient d'un cappuccino</a><a href="/guides/prix-cafe-en-grains-professionnel/">Prix du café en grains</a><a href="/carte/">Carte des prix</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="#" data-tn-cookies>Gérer les cookies</a></footer>
+<footer><a href="/guides/cout-de-revient-cappuccino/">Coût de revient d'un cappuccino</a><a href="/guides/prix-cafe-en-grains-professionnel/">Prix du café en grains</a><a href="/guides/prix-de-vente-cafe-coffee-shop/">Prix de vente d'un café</a><a href="/guides/prix-lait-gobelets-professionnel/">Prix du lait et des gobelets</a><a href="/guides/consommation-electrique-machine-espresso/">Consommation d'une machine espresso</a><a href="/carte/">Carte des prix</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="#" data-tn-cookies>Gérer les cookies</a></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id),eur=(x,d=2)=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d});

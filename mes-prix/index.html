@@ -6,10 +6,10 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Tasse Nette">
 <meta property="og:title" content="Comparer mes prix d&#x27;achat de café · Tasse Nette"><meta property="og:description" content="Saisissez vos prix d&#x27;achat (café, lait, gobelets) et voyez s&#x27;ils sont au-dessus ou en dessous de la médiane de votre région. Gratuit pour les cafés."><meta property="og:url" content="https://tasse-nette.vercel.app/mes-prix/"><meta property="og:image" content="https://tasse-nette.vercel.app/assets/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
 <style>
 /* Même univers que les autres onglets : papier, encre café, notes manuscrites. Verdict d'abord, détail par produit ensuite. */
-:root{--bg:#f4ebdd;--paper:#fffaf1;--ink:#3a281d;--soft:#8c7563;--line:#eadcc8;--coffee:#6b4226;--crema:#d39a5c;--milk:#efdcc1;--sage:#6f8c5f;--terra:#c4643f;--kraft:#e8d3b0;--good:#4d6b3f;--bad:#a2482a}
+:root{--bg:#f4ebdd;--paper:#fffaf1;--ink:#3a281d;--soft:#7b6757;--line:#eadcc8;--coffee:#6b4226;--crema:#d39a5c;--crema-t:#ba7932;--milk:#efdcc1;--sage:#6f8c5f;--terra:#a75333;--kraft:#e8d3b0;--good:#4d6b3f;--bad:#a2482a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;background-image:radial-gradient(circle at 12% 8%,#f9e9cf 0,transparent 35%),radial-gradient(circle at 90% 60%,#efe0c9 0,transparent 40%)}
 .wrap{max-width:1060px;margin:0 auto;padding-block:26px 44px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -21,7 +21,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs a{padding:6px 14px;border-radius:99px;font-size:13px;color:var(--soft);background:#fffaf180;text-decoration:none}.tabs a:hover{color:var(--coffee)}.tabs a.on{background:var(--coffee);color:var(--paper)}
 .demo{font-size:12px;background:var(--kraft);color:var(--coffee);border-radius:99px;padding:4px 12px}
 .hero{background:var(--paper);border-radius:28px;padding:28px 32px;display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;box-shadow:0 10px 30px -18px #6b422666;margin-bottom:24px}
-.hero h1{font-size:38px;letter-spacing:-.5px;line-height:1.1}.hero h1 em{font-style:italic;color:var(--crema);font-weight:500}
+.hero h1{font-size:38px;letter-spacing:-.5px;line-height:1.1}.hero h1 em{font-style:italic;color:var(--crema-t);font-weight:500}
 .hero p{color:var(--soft);margin:10px 0 0;max-width:56ch}
 .verdict{background:var(--milk);border-radius:6px 22px 22px 22px;padding:18px 20px;transform:rotate(-.6deg);box-shadow:0 8px 18px -12px #6b4226aa}
 .verdict b.big{display:block;font-family:Fraunces,serif;font-size:40px;color:var(--terra);line-height:1.05;margin:4px 0}
@@ -41,13 +41,13 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
 .scale .dot{position:absolute;top:12px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2.5px solid var(--paper);box-shadow:0 0 0 1.5px currentColor;background:currentColor}
 .scale .lbl{position:absolute;top:28px;font-size:10.5px;color:var(--soft);transform:translateX(-50%);white-space:nowrap}
 .pill{font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap;display:inline-block}
-.good{background:#e3ecd9;color:var(--good)}.mid{background:var(--line);color:var(--soft)}.bad{background:#f6dccf;color:var(--bad)}
+.good{background:#e3ecd9;color:var(--good)}.mid{background:var(--line);color:#715f50}.bad{background:#f6dccf;color:var(--bad)}
 .gap b{display:block;font-size:15px}
 .two{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:26px}
 .box{background:var(--paper);border-radius:22px;padding:20px 22px;min-width:0}
 .box h2{font-size:21px;margin-bottom:8px}
 .script{background:var(--kraft);border-radius:6px 16px 16px 16px;padding:14px 16px;font-size:14.5px;margin-top:10px;position:relative}
-.script .hand{font-size:20px;display:block;margin-bottom:4px}
+.script .hand{font-size:20px;display:block;margin-bottom:4px;color:#90482c}
 .copy{margin-top:10px;font:600 13px Inter,sans-serif;color:var(--paper);background:var(--coffee);border:0;border-radius:99px;padding:8px 14px;cursor:pointer}
 .copy:focus-visible,.drop:focus-within{outline:2px solid var(--crema);outline-offset:2px}
 .drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--kraft);border-radius:18px;padding:22px 16px;color:var(--soft);font-size:13.5px;cursor:pointer;margin-top:6px}
