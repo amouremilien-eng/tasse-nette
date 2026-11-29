@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rideau Levé</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sites, tableaux de bord et publicité pour les cafés et commerces indépendants.">
+<style>
+@font-face{font-family:"Foam";src:url(data:font/otf;base64,T1RUTwAJAIAAAwAQQ0ZGIKFMEOMAAAJYAAAeJU9TLzJHvmZbAAABAAAAAGBjbWFwArQj7wAAAbgAAACAaGVhZC8H7KMAAACcAAAANmhoZWEGawLCAAAA1AAAACRobXR4mtAFtAAAIIAAAAEkbWF4cABJUAAAAAD4AAAABm5hbWVSRUt0AAABYAAAAFdwb3N0AAMAAAAAAjgAAAAgAAEAAAABAADJtUuPXw889QADA+gAAAAA5l3UwgAAAADmXdTCAAD/gwM1ArwAAAADAAIAAAAAAAAAAQAAAyD/OAAAA1QAFP/sAzQAAQAAAAAAAAAAAAAAAAAAAEkAAFAAAEkAAAADAh8BkAAFAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAACAAAAAAAAAAA/Pz8/AAAAICCsAyD/OAAAAyAAyAAAAAAAAAAAAfQCvAAAACAAAAAAAAQANgABAAAAAAABAAQAAAABAAAAAAACAAcABAADAAEECQABAAgACwADAAEECQACAA4AE0ZvYW1SZWd1bGFyAEYAbwBhAG0AUgBlAGcAdQBsAGEAcgAAAAACAAAAAwAAABQAAwABAAAAFAAEAGwAAAAUABAAAwAEACEAJwAvADkAOgA/AFoAeiCs//8AAAAgACcALAAwADoAPwBBAGEgrP//AAAAIAAAAAYACgAH/8H/u9+XAAEAFAAAABQAAAAAAAAAAAAAAAAAAAABAEUAQQBCAEAASAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAEAgABAQEFRm9hbQABAQESi/sR+cn5UAW5D44cHiIS3hEAAQEBBUV1cm8AAAEAAQAAIhkAQhkAEQkADwAADQEBhwAAGwAAAgAAIAAAaAAAEAAASQIAAQAEAAcAdwEKAWYB0AJFArYDCwN6A8QECQSIBN4FYQXVBjAGowcUB6cIFwiOCPcJXQnvCnUK1wtJC+4MeAzNDV8N2g5hDyUPkw/9EH8Q/BFKEd4SThKnEzYTvRQeFIMVDxV8FdcWZBbeF0kXuRgNGD4YiRj0GTMZfxnQGfEafhrQGvMbGhtLG/McNhyHHPAdIR05+IgO944O+VD4JPfwFZqacuZmhwhqiG87nXgI5YsFjfvXFWurbaNraghnZJKNUosITIv7H4KR0win9xrF90qs9xQIp/ca53L3AI4I4Y3SiqYwCKcuoy2lLQiYXZddl10IknKMWHyACGNtKJJ0iwhZi2eIfJwIDvk79573chWaj9l9k6EIk6RzlHSICH6Ld4t+iwh9i4iNi4AIi2sFjIkFxfdkFVGLBYthBciLBZCLj4yQjgiQjY6Ri5MIi5SIkYWOCIWOhYyHiwj3disV9wH7j/scO/uKnQhOi0WLUIsIaI53gIKjCIjDjfg3i+YIjKOQjq+LCLuM9orQjAj3Ypf3CDlO+28IjIMFDvlZ+C73vxWvpb55xYwIuYmqgpd0CLj7HvsL+wj7HIYI+/lfUveP1fexCNv3Tvg3ksD7bAikOkxzR4gIWYE5inuuCHGwhGqGbQiHdYj7HKumCJSWkKOXmwiQkAUO+Q733PeDFYq3jeGJuQiNmmuVg3oIgmmSRolhCIxsh4aSfQiUeqGSkpwIjI8F+7j4GRX3MoX3lsHz+y0IsU2LQYxECJ77j/suWvtrkAhPj/sEf2OZCH73GZf3XYf3HAiO0oKylp8IjowFDviy97f3ixWWZ/c6rqVkCKdig0KCXwiBb3CLV4sI+ymLBT6MQohLjwh0joWTiaAIid+L+AqN3wiLqKKPpYsI1Yz3ZIvgigi9jJVsilEIk/sBJaRFgghZhYuAtoQIsYPOk6RwCLJbeTA8jghtiVmLc4AIiIkFDvip+In4+xWSYY9DfGEIf3JhjlSLCEyOM3vaewjWefcOxHz7FQiLZIlrc4IIV3o6o1p0CGtunUiFYQiMPlKbP4kIX4xniXqQCIKPg4+KlgiI1Yz4NIzVCJKvrnmxkAjfi/cgi+CLCLyJp5GVfAiOhgUO+TX5DPhsFWlK+z2ZXZQIUJOW+ymZZAinTY7eg6UIgMekr9aICMKIw5a3eAiwd4M/iEcIh/ub/F2EMPdaCEX3XKb3t/eikgj3Cpv3UF2V+xcIioMFDvkK9+D4fRWqzXbb9wGGCNGH5KaHNgiL+wKO+8aHNAiJc3x+c4gIXon7BHxnsQh5oouoh6YIiKty2XRHCHZDnTz7ApEI+xmMa3SV9zUIjvcPgfd6l+IIpbnMdcaQCNiOnmCWTwiRepVen5sIj5AFDvfG94KmFVptO4tbrQhiq4/HibsIi+WL9xGL5AiMt4m7pa4IsLfSjMF9CLGAo2yQYwiVP4U5jDsIi16LXotjCIk+kF5eaQiKiwUO+GauohV8l5K3i74IjLiMrZ2WCKubvYOesQil13T3Y5THCIySj5KSjwi+k+aFwI0I2pFlUpMtCJH74Z37P/wjsAiFjwUO+Rf3kq4VeHtejlqLCE6PWnqEwgiL7of3y5D3DwiZur150Y8Ivoy0hplxCKBmf1iNYwiLcI18mKoIpb+M6M+eCK6P9yibnmkIj2FeTXpfCHFWeWiObQiWR877CKdCCKdMdYhCigg+kihqb+MIfK+AzXioCHqTovskcWUIhoYFDviv9575BRWbOHT7WZtDCJd191Shn30In3uDeI1jCIlZkFKFYAiJhomHhooIYYb8FI1hjAiAjYuRipUIjNiJ+E2NxgiRm5eHoIwItIr3DpGxgwiPiQUO+Y/3d7IVYHL7M36J2QiO9y2F92af9y4IsMPlb8qRCN+PsFeYRAigN5n3CJmkCJ21q5u/jgjKh+Kku1wIpSN9+5GU+xsIlDhOgj+OCGSNaZR7pQhpyKj3DXfCCIiKh3uGcAiCX4VRfl4Ibi05hWrmCHbEh+15vwhxabP7R11dCIWGBQ75A/eArBV6f2WMYYoIVZBUeYPCCInljPfYjPIIi82+d9OQCPcukpF2qfsbCJJ1lWOPsAiS32rv9xWACLqKrpKveQilbHpjkEUIivsgjfthiUYIhkkjq1yDCCKDg8J14wh5ymz3KI/7QQiITppZc14IhYYFDvkX9+73chWLsov3F4uuCI6ebJuAdgiCT5Imik0IjnStjI+hCIyPBfeYXxVY+238IoYt9z8IdLWHvIm6CIv0ffcN29kI9w/3Cffcg8D7XQieMYj7AX8yCImABQ75Iffh+EIViIpIj4iGCIiJjXiKgQiLgJCNnIsIpo2jg5+WCJqXfqR7iwiHiwVE/CQVfn5jkFaKCE2QWnp2pwiH9xSO+BqMxwiSoJ6Eoo0I6Ij3MZPvgQj3WHiZ++X7PkoIXXQ8m2B5CGZ8pCN6cQiHhgUO+VP37fg6FYtuiSiOcQiJfKqAlJ0Ik6mE1I2uCJG7bJZ7bAiKhwX3KvuFFYaC1pi6ogiglKyajmgIkWaKLIdaCIE1JqU7hwj7IJH7QahD9xsIQfdemffK96+SCPdso/cq+xFv+2wIiTsucEppCIuJBQ75Bfff+EAVP4sFi2AF2osFj4uPjJCOCJCNjpGLkwiLlIiRhY4IhY6GjYeLCEb8KBV7fFqQUooISZBXdIrCCIrti/f+jN4IjJqNlJyOCLmQzoe/jAj3GYW/pfVYCO9Uk/syN0QIcnWRZppsCJ5SxzqKUwiEf2eNWosIRpJNcV+1CHinhMF8pwh7o5f7A3tuCIaFBQ75L/i5+AwVZINgplmNCGSPdYaWgwi+ctiJuGYI9kJn+0P7DWII+xVa+ymP+xSsCEutq+aO2AiX7MdP4HoIoYXMh4WUCG2l+xGXaboIQdOg9xzkvwjwyvclfvcLcwimhaeBmHMIn2aJ+wxnZAiFiAUO+QD44fj3FY50k/sxenAIamdBsmxnCIN9jnGKZwiLOYz7EYpfCImDiYGFhQhkfFWWXYgISoxjhoWgCIWdj7qKxwiJyJHshL4IhaNriXSMCHWMcIl4kwhzlY6tir0IjL6JvJCcCJqu1nLtkgj1hvdSm9h5CI2HBQ75ELz4/RWpl8WEs40ItIa+nJxkCJVNgvtSj0cIjXiLaaGMCJeTjZmNngiR2YH3RpXWCJmvtn/Ojgj3L5Nubo37HwiD+xOq+wZW+wIIM/ss+9OMNfcsCGXQkreK5AiR1nf3OqPDCJCPBQ75FPh0nRVQgPsIlEeICF6OZ358swh35jr373f3CQiLmZORoI0ItY/LibmLCPcAlXFGlzkIklSP+zWZbQig5Yf3Sp/jCJCowomtiwi6isyQtIIIm4aKf4l8CHI3UPwDW/sGCIaJBQ756Pf/rhVhbDSVVosIXo1rk4K3CHrqYve1fPQIiaOMoqOUCLeU9xaeq1UIpzhz+0igRQibv5H3ApXLCJO7hsS6owj3bNJW+3ap+xgImCGQpI73AgiS537tpsAIoarDh7KMCL2L045+RwiBOW/7V3r7Egh+LY5lSoUISYk3fVO0CG+igLV/mAhyoX80cn4IhIUFDvk89+74cBWjs4Xdx5sIs5P3LpulZAiTPTb7BZJECIxrl2abWAiXU7hBfFYIamj7IJdbmAhEqKf3B2S4CHNljj90YAhpUkmdSIcIY4tqjXuVCHmaj5uTqQiZuJ/CmrkItvB6wmbjCICzYMirqwinnfKJxYIItYSjaZVlCJJ5kGWZhQiOjAUO+RL3zvgLFZ/JevcGrsYIpaH3UYKmhgijenJzf18IXvstMPsnjvsvCItFXY9CjAj7SYOxo3v3JQht9wUx91lt9w8ImqSufb+PCLeLuoymiQivipZvjWkIklqNLZliCI2MBQ745/i4+GEVhHBWUmxiCGBTYmSiggi3etmorWYIm22DU41mCIluk2prhAhWh/tljvsVighRjWeDfpwIebeQ25yzCJimt7ymrgiYpOjYUJEIO5JNcJb3DQiPyHu1spUIzo73w4ncigjCjHT7DolsCImDBQ743ffd90AVi70Fi42Kj4mRCImRhY6AiwiBi4SIioUIiYWKh4uJCItZBYuJjIeNhQiMhZKHlYsIlouRj42RCI2RjI+LjQj3a/sbFWNr+wCXbKMIe5WEkHuFCGl7Z3Jdjwj7LYJm94f3EscIsp6+jbWRCPcEoftElWt5CHCFdIR7kQhZqpX3BMOdCPcYtPd3mL77KAiiQX8yjj4IilKVXntzCIaGBQ743PfW92wVi5+L0YuXCIuTipSCkghilJVrimIIi2yKco2CCI51p4eVowiLkAXf98cV9yGJmPsyhvsJCJT7JTD7FPsyvQhMpYx8N34IZIxNgXCpCHasmryHsgiL6Yj3uYzaCIy5y3qwjwini6yMpYgI3oxX+1ecdQiQgqDCspwIn5WhkKGMCJaLBQ744PfZ94wVnpayiruHCMWIsoaOWAiM+zP7VFz7FqkI+zijcfdIo/ccCKL3M/dbrfcWYwjWfez7AFVKCGRx+wh8VKcIaJ2JMKOECJWKlJSTjwiSjwUO+Ob3xvdsFYufi9GLlwiLk4qUgZIIY5SVa4liCIxsinKMggiPdaeHlKMIjJAF94xOFY09nUr7CpMIVopej36lCIKWi6KBkwh5fmZQXokI+yZuT/cmlPcbCIfzqvch9w2TCKmProSnggiwfpSZjq8IjaGJqo+gCInM9z9wrowImoiThY18CI9FiPu6jPsBCIuDBQ74w/ed998Vi24FtYsFi6gFi5mEkn2LCH2LhISLfQig91YV84z3CFqe+wcIk1KQVl6GCGmIaY1oighniU+VeHMIg32Xe5eMCJaLmpakjwivju+NrHYIp29vU2xnCDc5+yuIJbsIIMF79yKc9wAImfcJ9wTM9wKICJiLBQ74IPgF+SkVknSAVop0CIh9g4l+iQh8i3aDiYEIioSZhp2LCKuLloaHZgiLcYtoi3EIjHCMf3qJCHGEYJ+RZAiKSI37YIl4CGx+Y5ZhiAhqjFKHdpAIg7GS91eJvAiKo46Ve4wIfox8i4qcCIyqh+uRnQiXlpuKlJoIk/c69z6R9xBmCI+HBQ746/fR95UVi+cFi42Kj4mRCIqRhI6BiwiAi4WIiYUIiYWKh4uJCIsvBYuJjIeNhQiNhJGIlosIlYuSjoySCI2RjI+LjQj3jPcvFYpXjvsojFMIlvsKZfsX+xt4CDt8PI4/kwhrkWWGeKQIf5uVt426CI+1iq6YlAidmr9zto0Iroi+kKSeCJ2bbYR1iQhQh0KQWbAINdCP9z/Q3gjAwPcqk7RBCKFwg8KckgiVk56MpYoIwInPk5p+CJyBfleNcQiLgwUO+Of4JfiZFfdCdGT7UZH7IgiJZpNWd24IfXlpiWGKCFaOXoBzsAhw0bP3FmLGCHKHjlaJTgiK+w2fUPsYlQhekDx2iMMIieqJ+AKM6giNmY6Wl5IIrZf3GI+tdgixaXhEkl0IkDy89dOGCJaLBQ73p/eIoxVmiSuNYIoIc458goOZCIq0jPgGi8YIi5aOjJ+MCMaH5JbCfwiOgov8GIg0CIiKBftz+JYViqWMyIumCIuWk4ahjAi4i/cWjJ2KCJZ+gVOPcQiKco2Gf4wIcYv7KYpijAiKjgUO+Ar2+K4ViqWLyIymCIuWk4ahjAi4i/cVjJ6KCJZ+gVOOcQiLco2Gf4wIcYv7KYpijAiKjgVA/R4Vf6WUwZahCJaenZGZmQijqImri6cIjNOJ96eOsQiQmZmHnIwIsovZi7KLCMKNdHSQWwiF+zWe+yRy+xQIbvsP+yxuIaIIhpAFDvjS94u1FXFwLpNUjgh+jXuOg5gIe++a992G9xQIjJ2KnZqVCLqf34XBgwifhZd/kXcIm0d6+ymTfAiViJCtkpkInOHXj9uGCLCKpoiQegiQSkE3jk8Ih0XgKohDCHJpMpxgiAhzjm2Pe58IbqmMz3SmCICJmSl0bwiFhQUO9/f3yfctFZpyljlweghCb/sSlmTPCGnHj8yKzgiL5Iv3GoveCJDCc6bHiwi+itmQvIQIkYqOiI2GCJFqhvtvjfsJCIpEiH2waQiPhAUO+cL5GvicFfcodXv7K477MAiIVpdEXWoIXm8liXLFCHyujbCKsgiPwXP3MXj7IgiDUphGdVUIcFH7B4dlwAhutZz3An7GCIiifq6BYwhxQ7X7D01WCEVo+xuNkfcGCIjojfcGi+MIicOrucOPCKiPrH2ifginfZN7qJkIpZmto6yOCMmWwVWmhwi8h7DBv4oIlosFDvjW+Av4oBX3S4t6+0KK+y8IiFuYSHZiCH13YoxYiwhYi2KKfp8IadC69ypgwwhggKP7JIVdCI9BfHQvjwj7Doh5j5L3CwiK6ozViuAIisCGwsCUCLSSwI6udQimeI5vlIsIl4qvyL+SCKKPBZaMBQ742vfX93AVi6OMxIqmCIybbJWCeQiFf498imYIjGaHfJF/CJZ5oJOSnAiLkAX3dmoVgiQtSSaGCPuSb0T3PLD3ZQib9zf3fK73IU4I9whcifstgiYIiYAFDvj899b3ahWLn4vQi5gIj6BtnH52CIR6jzCLfAiPdaeIlKMIjJAF+673tBWiofcli6ZyCJZ/kHaOfAiNhI2Ij40Ilo+nwbiYCKqVrY2rggj3LWWC+/D7ADoIY2tTg1qQCG2OdYyCbQiDc49idn0If4J5iHSLCEqPSnpupgh915f3j4joCJDXe6ybwwiPkAUO+QL36PdqFYufi9CLmAiLk4qUgZIIY5SVa4liCIxsiXKNgQiPdaaIlaMIjJAFvve0Faeg9xOKpncIqG56XY5mCIcsmfu4fDEIc3NnmFaHCGWMaYl4lQhWsbLqfb4IiJKCd3h1CGxlUIJclwj7M6iH+Cf3IsEIxKjcgLlmCKN8jZWZmgiQjwUO+Ir4LPihFdWOaFCKPgiDU5Fje3IIcoVwmHCFCDl9lFmLNAiHS5xpYYoIW4/7AnxmngiB2JT3WIjiCJKtaOfPiQi8ivCYj10IlmyNUJOSCJKQl8GmpAijpq6aqY0IlYsFDvjA+GL30xWBf/skvYxwCLR1xoqybgjjVnz7JC1kCCJe+yGS+wCpCFalndiSxQia3MlM0YQIqYeejYqQCHKgLJZurghLwpj3BdS2COC/9xCC73oInoaihZZ7CKRuiSdsaAiGiAUO+Bv39PdmFY98mvsshnwIe3p0j3GHCCmA+wSsfPcBCIDCkdKJwQiIrl1ukbYIjbKG2pGcCJGWnYWXlgiYloumkpYIkpeZiKSPCL2P25SjjQiYi4yAi3MIi3mKeJOFCJSBo5GVhQiThop+i3YIimGPS4V9CId9bJV/fwh/dotFn3gIloCcipGJCI+JBQ742fiqpBVtdPsDjm6nCHyVgq+BiwhEKPtAgmP3Ggh015XnifcCCIrggLr3BoMI9IyukIP7BgiQXHb7FrSBCLTIYvcbpdQIoK2xgL6OCLSLr4ydgQief419jXAIjFeKRotZCIQ5ojB1RAiGhgUO+O34T5wVWoMvkU6JCFuRXnV6swh50Dn324LACImgq4fKjAjYhMWlmlsImUmG+wqfUQiXkov3Wp+/CKSirICvjgi0isWPrIQIqH1lSH47CHArc/sua0QIh4kFDvm49+6vFWVuN5BTkAh4j3SQf50IZdyD9y906wiHtXa2qagIu6D3BpGzYAitXHkwnVsIm52MzJSqCJbJsbC3igjqj4z7KaBJCI6FjpGNnAiSu4LNorkIqL/3AX66hAi7gINrgUoIeTJ2+yx2OgiCbnt9bIUIVYNJh1ijCFmkgct6hQh1eYhoc3kIhIQFDvjy98z4DRWYqYHJq6IIqZ73LYisfwiefHlphXMIX/sPdnG++xEIlGWsVn1qCHR3+y+RapQIWqGf3HaxCH15jlaEcAiAUmSUQYkI+wOMZX2z8giZu6jXja0Ijql0xn23CISoc7WYpQilovcRf7KLCMqHfTaeZQiMjQUO+OH4BCMVd4RRjkWLCEyLV4eDngiDwdTpgLcIefEs90R59wEIjpysjL+LCMCKxI+mgQivfYZkkGcIkmGHNp5xCJ/JavcFr8YIpqT3O4GthgiYh42DiX8IdDr7DvwHbSwIh4CGfYGGCIaJBQ74kvho+AYVgnJobGRhCGVhcXOnhgixgsafp2sImHOFYo1tCIlxkHZ+eghPePtVmzqGCFSNaIR/mgh6rZDGmK4ImqvGwa+0CNXb+1I7leIIirKJyJGgCJ+ttXXQkQjdivcHjtWICLaHey+IbgiIgwUO+Jz4dPfyFYv3VST3MfsTiwj7E4sk+zGL+1UIi/tV8vsx9xOLCPcTi/L3MYv3VQj7KosVi/sCZzFfiwhfi2fli/cCCIv3Aq/lt4sIt4uvMYv7AggO+CT3PosV5YsFoYudnYuhCIv5AAWLoXmddYsIMYsFdYt5eYt1CIv9AAWLdZ15oYsIDvicn4sV+GCLBYv3PgX7rIsF96z3ZgWL9zQFi+Mp0/sOiwj7Dov7CkOLMwj3PosFi7elVbeLCLeLkcGLXwiL+wIF+7b7jgWL+0gFDvicn/c+FffeiwXTi8XCi1kIi81A9wFUiwgniwXviwXCi9a3i/cXCIvTUfL7QIsI+3qLBYv7PgX3eosFsougrYtkCIs6otdqiwgniwWL++gF74sFrIt0sotfCIun2vcdZIsI+96LBYv7PgUO+Jz31IsV9z6LBYv3jgWBiwWL9z4FlYsFi/esBfs+iwX7wPusBYv7PgX3wIsFi/uOBfui+DgV96KLBYv3ZgUO+JyfixX33osF04vF04vyCIvuOvcS+ymLCE+LBYv3FgX3tosFi/c+BfxgiwWL+/IF93qLBcKLkPsBi0kIi6ffal+LCPveiwWL+z4FDvicn/d6FYv7E/Ik9xOLCPcTi/Lyi/cTCIv3EyTy+xOLCE+LBYv3hAX7PosFi/xqBffeixWLQ15RVIsIVItexYvTCIvTuMXCiwjCi7hRi0MIDvicn/lQFfhgiwX7rP1QBfs+iwX4OPimBfxCiwWL9z4FDvic+Fb4phWL6THX+wKLCPsCizE/iy0Iiy3lP/cCiwj3Aovl14vpCPsWixWLX2xnZIsIZItsr4u3CIu3qq+yiwiyi6pni18I9yr76BWL9Cng+w6LCPsOiyk2iyIIiyLtNvcOiwj3Dovt4Iv0CPsgixWLV2dgX4sIX4tntou/CIu/r7a3iwi3i69gi1cIDvic+HT4ahWL9xMk8vsTiwj7E4skJIv7EwiL+xPyJPcTiwjHiwWL+4QF9z6LBYv4agX7FosVi0NeUVSLCFSLXsWL0wiL07jFwosIwou4UYtDCA73rPdw2xWLt2evX4sIX4tnZ4tfCItfr2e3iwi3i6+vi7cIDves91z3IBWLt3tzX4sIX4tno4tfCItfuiuEOwjHiwWN27G3i+sIDvfox/esFfdciwWhi52di6EIi8cFi6F5nXWLCPtciwV1i3l5i3UIi08Fi3WdeaGLCA74nPh09wwVT70FRYsF+ymLgLWL9x4Ii/celrX3KYsI0YsFx70Fi/cMBftIiwX7L4v7Efsxi/tVCIv7VfcR+zH3L4sI90iLBYv3DAX8avc0FfesiwWRi4+Pi5EIi7MFi5GHj4WLCPusiwWFi4eHi4UIi2MFi4WPh5GLCIvvFfesiwWRi4+Pi5EIi7MFi5GHj4WLCPusiwWFi4eHi4UIi2MFi4WPh5GLCA73rPdm2xWLsmyqZIsIZItsbItkCItkqmyyiwiyi6qqi7IIi/gGFYuybKpkiwhki2xsi2QIi2SqbLKLCLKLqqqLsggO96z3a9sVi7RprWKLCGKLaWmLYgiLYq1ptIsItIutrYu0CCL3PhXHiwWhi52di6EIi/gGBYuheZ11iwhPiwV1i3l5i3UIi/wGBYt1nXmhiwgO+HT3xdsVi7RprWKLCGKLaWmLYgiLYq1ptIsItIutrYu0CPsl9z4V9yCLBYv3FgXvs8fbi8cIi9gtyvsIiwj7CIv7BkyLPgj3PosFi7KbRreLCLeLh9CLZAiLT8dPWXcI+yBjBYv7FgUO9yDH+IgVn4sFoYudnYuhCIv3DAWLoXmddYsId4sFdYt5eYt1CIv7DAWLdZ15oYsIDvgQi4sV9z6LBfdm+VAF+z6LBftm/VAFDviIFAAAAAH0ABQA+gAUArwAFAKnABQCxQAUAnoAFAIeABQCFQAUAqEAFAJ2ABQBMgAUAdIAFAKDABQCGwAUAvsAFAJvABQCgwAUAo0AFAK/ABQCcQAUApsAFAJsABQCfAAUAoAAFANUABQCqAAUAn4AFAJTABQCSQAUAkgAFAJMABQCUgAUAi8AFAGMABQCVwAUAlMAFAETABQBdgAUAj4AFAFjABQDLgAUAkIAFAJGABQCaAAUAm4AFAH2ABQCLAAUAYcAFAJFABQCWQAUAyQAFAJeABQCTQAUAf4AFAIIABQBkAAUAggAFAIIABQCCAAUAggAFAIIABQCCAAUAggAFAIIABQBGAAUARgAFAFUABQCCAAUARgAFAEYABQB4AAUAIwAFAF8ABQ=) format("opentype");font-display:swap}
+/* Charte Caforia : blocs de couleur pleins, grains en pastilles, Foam pour les titres, Helvetica pour le texte. Mise en page en rails à faire glisser. */
+:root{
+  --espresso:#3D2C2E; --brun:#7B4B3A; --terra:#C97C5D; --sauge:#758C69; --beige:#E7C6A1;
+  --creme:#FDF0DF; --blanc:#FFFFFF; --muted:#8C7162; --bord:#E3CBAE;
+  --f-titre:"Foam","Arial Black","Helvetica Neue",sans-serif;
+  --f-texte:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --r:28px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--creme);color:var(--espresso);font:400 1.0625rem/1.55 var(--f-texte);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-titre);font-weight:400;line-height:.98;margin:0;text-wrap:balance;letter-spacing:.005em}
+h2{font-size:clamp(2.3rem,6.2vw,4rem)}
+h3{font-size:1.55rem}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:8px}
+.kicker{display:inline-flex;align-items:center;gap:.5rem;font:700 .78rem/1 var(--f-texte);letter-spacing:.14em;text-transform:uppercase}
+.kicker svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:700 1rem/1 var(--f-texte);padding:1rem 1.4rem;border-radius:999px;border:0;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-beige{background:var(--beige);color:var(--espresso)}
+.btn-beige:hover{background:var(--creme)}
+.btn-esp{background:var(--espresso);color:var(--creme)}
+.btn-esp:hover{background:var(--brun)}
+.btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn-line:hover{background:rgba(255,255,255,.08)}
+section{padding-block:clamp(3.5rem,8vw,6rem)}
+
+/* Pastille grain */
+.bean{display:inline-grid;place-items:center;border-radius:50%;flex:none}
+.bean svg{width:62%;height:62%}
+
+/* En-tête */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--espresso)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--espresso);color:var(--beige)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.7rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:400 1.45rem/1 var(--f-titre);color:var(--beige)}
+.logo .bean{width:38px;height:38px;background:var(--beige);color:var(--espresso)}
+.nav{display:flex;gap:.3rem}
+.nav a{text-decoration:none;font-weight:700;font-size:.95rem;padding:.55rem .9rem;border-radius:999px;color:var(--beige)}
+.nav a:hover,.nav a.on{background:rgba(231,198,161,.14)}
+.top .btn{padding:.7rem 1.1rem;font-size:.92rem}
+@media (max-width:860px){.nav{display:none}}
+
+/* Hero */
+.hero{background:var(--espresso);color:var(--beige);border-radius:0 0 40px 40px;padding-block:clamp(2.5rem,6vw,4.5rem) clamp(2.5rem,6vw,4rem);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.hero .txt{min-width:0}
+.hero h1{font-size:clamp(3rem,8.6vw,6.4rem);color:var(--beige)}
+.hero h1 span{color:var(--terra)}
+.hero .lead{margin-top:1.3rem;font-size:1.18rem;max-width:36ch;color:#F0DCC6}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.hero .beans{display:flex;gap:.55rem;margin-top:2.2rem}
+.hero .beans .bean{width:42px;height:42px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+/* Téléphone de démonstration */
+.phone{justify-self:center;width:min(310px,100%);background:#2A1E20;border-radius:44px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px #4b3a3c;transform:rotate(3deg);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(3deg) translateY(-10px)}}
+.screen{background:var(--creme);color:var(--espresso);border-radius:34px;padding:1.3rem 1.1rem 1.2rem;display:grid;gap:.8rem}
+.screen .bar{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.8rem;color:var(--muted)}
+.screen .t{font:400 1.35rem/1 var(--f-titre)}
+.kpi{background:var(--blanc);border-radius:20px;padding:.9rem 1rem;display:grid;gap:.5rem}
+.kpi .row{display:flex;justify-content:space-between;align-items:baseline;font-size:.82rem;color:var(--muted)}
+.kpi .big{font:400 1.9rem/1 var(--f-titre);color:var(--espresso)}
+.kpi .ok{color:var(--sauge);font-weight:700}
+.stack{display:flex;height:12px;border-radius:99px;overflow:hidden}
+.stack i{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem .7rem;font-size:.7rem;color:var(--muted)}
+.legend b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.3rem}
+.alert{background:var(--terra);color:var(--blanc);border-radius:18px;padding:.75rem .9rem;font-size:.8rem;font-weight:700;display:flex;gap:.6rem;align-items:center}
+.alert .bean{width:28px;height:28px;background:var(--creme);color:var(--terra)}
+
+/* Métiers */
+.chips{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding-block:1.4rem .2rem}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:700 .92rem/1 var(--f-texte);padding:.75rem 1.1rem;border-radius:999px;border:0;cursor:pointer;background:var(--blanc);color:var(--espresso);box-shadow:inset 0 0 0 1.5px var(--bord)}
+.chip[aria-pressed="true"]{background:var(--espresso);color:var(--beige);box-shadow:none}
+.chip small{font-weight:400;opacity:.7;margin-left:.3rem}
+
+/* Rails à faire glisser */
+.rail-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap}
+.rail-head p{max-width:40ch;color:var(--muted);margin-top:.9rem}
+.ctrl{display:flex;align-items:center;gap:.6rem}
+.arrow{width:48px;height:48px;border-radius:50%;border:0;background:var(--espresso);color:var(--beige);cursor:pointer;display:grid;place-items:center;transition:opacity .2s,transform .15s}
+.arrow:active{transform:scale(.92)}
+.arrow:disabled{opacity:.25;cursor:default}
+.arrow svg{width:20px;height:20px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(80%,330px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
+  padding-inline:max(16px,calc((100% - 1160px)/2 + 16px));scroll-padding-inline:max(16px,calc((100% - 1160px)/2 + 16px));padding-block:1.8rem 1rem}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start;min-width:0}
+.progress{height:4px;background:var(--bord);border-radius:99px;overflow:hidden;max-width:220px}
+.progress i{display:block;height:100%;width:20%;background:var(--espresso);border-radius:99px;transition:transform .2s, width .2s}
+
+/* Cartes services */
+.card{border-radius:var(--r);padding:1.6rem 1.4rem 1.4rem;display:flex;flex-direction:column;gap:.9rem;min-height:360px;transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.card .bean{width:58px;height:58px}
+.card p{font-size:.98rem;opacity:.9}
+.card .price{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding-top:1rem;border-top:1.5px solid currentColor;border-color:rgba(127,127,127,.3)}
+.card .price strong{font:400 1.3rem/1 var(--f-titre)}
+.card .price span{font-size:.8rem;opacity:.8;text-align:right}
+.card .soon{align-self:flex-start;font:700 .7rem/1 var(--f-texte);letter-spacing:.12em;text-transform:uppercase;padding:.45rem .65rem;border-radius:99px;background:rgba(255,255,255,.22)}
+.t-esp{background:var(--espresso);color:var(--beige)}
+.t-brun{background:var(--brun);color:var(--creme)}
+.t-terra{background:var(--terra);color:var(--blanc)}
+.t-sauge{background:var(--sauge);color:var(--blanc)}
+.t-beige{background:var(--beige);color:var(--espresso)}
+.t-blanc{background:var(--blanc);color:var(--espresso);box-shadow:inset 0 0 0 1.5px var(--bord)}
+
+/* Mouture */
+.mouture{background:var(--beige);border-radius:40px;margin-inline:max(0px,env(safe-area-inset-left,0px))}
+.mouture .wrap{display:grid;grid-template-columns:1fr minmax(0,440px);gap:clamp(2rem,6vw,5rem);align-items:center}
+.mouture .txt p{margin-top:1.1rem;max-width:44ch}
+.points{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:.7rem}
+.points li{display:flex;gap:.8rem;align-items:center;background:rgba(255,255,255,.45);border-radius:18px;padding:.8rem 1rem;font-weight:700;font-size:.95rem}
+.points .bean{width:34px;height:34px}
+.calc{background:var(--blanc);border-radius:var(--r);padding:1.5rem;display:grid;gap:1rem;box-shadow:0 20px 40px rgba(61,44,46,.14);font-variant-numeric:tabular-nums}
+.calc .h{display:flex;justify-content:space-between;align-items:center}
+.calc .h strong{font:400 1.5rem/1 var(--f-titre)}
+.calc .h span{font-size:.75rem;color:var(--muted)}
+.seg{display:flex;height:18px;border-radius:99px;overflow:hidden;gap:2px}
+.seg i{display:block;height:100%}
+.lines{display:grid;gap:.55rem;font-size:.95rem}
+.lines div{display:flex;justify-content:space-between;gap:1rem}
+.lines small{display:block;color:var(--muted);font-size:.78rem}
+.lines b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.5rem}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.res div{border-radius:18px;padding:.9rem 1rem;display:grid;gap:.3rem;font-size:.8rem}
+.res strong{font:400 1.7rem/1 var(--f-titre)}
+.slider{display:grid;gap:.4rem;font-size:.85rem;font-weight:700}
+.slider input{width:100%;accent-color:var(--terra)}
+@media (max-width:860px){.mouture .wrap{grid-template-columns:1fr}}
+
+/* Étapes */
+.step{border-radius:var(--r);padding:1.6rem 1.4rem;display:grid;gap:.8rem;align-content:start;min-height:250px}
+.step .n{font:400 3.4rem/1 var(--f-titre)}
+.step p{opacity:.9}
+.step .when{justify-self:start;font-weight:700;font-size:.8rem;padding:.45rem .7rem;border-radius:99px;background:rgba(255,255,255,.25)}
+
+/* Tarifs */
+.tarif{border-radius:var(--r);padding:1.6rem 1.4rem;display:grid;gap:.6rem;align-content:start;min-height:250px}
+.tarif .p{font:400 2.6rem/1 var(--f-titre)}
+.tarif .u{font-size:.9rem;opacity:.85}
+.tarif ul{margin:.6rem 0 0;padding:0;list-style:none;display:grid;gap:.4rem;font-size:.92rem}
+.tarif li::before{content:"·";font-weight:700;margin-right:.5rem}
+.note{color:var(--muted);font-size:.85rem;margin-top:.4rem}
+
+/* Nous */
+.us{background:var(--sauge);color:var(--blanc);border-radius:40px}
+.us .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(2rem,6vw,4rem);align-items:center}
+.us .duo{display:flex}
+.us .duo .bean{width:clamp(110px,16vw,150px);height:clamp(110px,16vw,150px)}
+.us .duo .bean+.bean{margin-left:-28px}
+.us p{margin-top:1rem;max-width:56ch}
+@media (max-width:760px){.us .wrap{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{background:var(--terra);color:var(--blanc);border-radius:40px 40px 0 0;margin-top:clamp(3rem,7vw,5rem)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,4rem)}
+.contact .txt p{margin-top:1rem;max-width:40ch}
+.mail{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.4rem;background:rgba(255,255,255,.18);border-radius:999px;padding:.4rem .4rem .4rem 1rem;font-weight:700}
+.mail span{user-select:all}
+.mail button{border:0;border-radius:999px;padding:.55rem .9rem;background:var(--blanc);color:var(--terra);font-weight:700;cursor:pointer}
+form{background:var(--creme);color:var(--espresso);border-radius:var(--r);padding:1.4rem;display:grid;gap:.9rem;min-width:0}
+label{font-weight:700;font-size:.88rem;display:grid;gap:.35rem}
+input,select,textarea{font:inherit;font-weight:400;color:var(--espresso);background:var(--blanc);border:1.5px solid var(--bord);border-radius:14px;padding:.8rem .9rem;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--terra)}
+textarea{min-height:100px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.form-ok{font-weight:700;font-size:.92rem;color:var(--sauge)}
+@media (max-width:760px){.contact .wrap,.two{grid-template-columns:1fr}}
+
+footer{background:var(--terra);color:var(--blanc)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.8rem 2rem;justify-content:space-between;padding-block:1.4rem 2rem;font-size:.88rem;border-top:1px solid rgba(255,255,255,.3)}
+footer button{font:inherit;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+
+/* Cookies */
+.cookie{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));pointer-events:none;animation:up .4s ease-out both}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.cookie .box{pointer-events:auto;max-width:560px;margin:0 auto;background:var(--espresso);color:var(--beige);border-radius:24px;padding:1.1rem 1.2rem;display:grid;gap:.9rem;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.cookie p{font-size:.9rem;color:#F0DCC6}
+.cookie strong{color:var(--beige)}
+.cookie .acts{display:flex;gap:.6rem}
+.cookie .btn{flex:1;padding:.85rem 1rem;font-size:.95rem}
+/* Chiffres : les chiffres de Foam sont trop stylisés, on garde Helvetica en gras */
+.kpi .big,.card .price strong,.tarif .p,.res strong{font-family:var(--f-texte);font-weight:800;letter-spacing:-.02em}
+.step .n{font-family:var(--f-texte);font-weight:800}
+/* Accents dessinés : Foam n'a pas de lettres accentuées */
+.acc{position:relative;display:inline-block}
+.acc::before,.acc::after{content:"";position:absolute;left:50%;width:.13em;height:.3em;margin-left:-.065em;background:currentColor;border-radius:.07em;top:var(--at,.02em)}
+.acc.up{--at:-.36em}
+.acc.aigu::before,.acc.grave::before{display:none}
+.acc.aigu::after{transform:translateX(.04em) rotate(42deg)}
+.acc.grave::after{transform:translateX(-.04em) rotate(-42deg)}
+.acc.circ::before{transform:translateX(-.07em) rotate(50deg);height:.24em}
+.acc.circ::after{transform:translateX(.07em) rotate(-50deg);height:.24em}
+/* Comparaison des prix */
+.compare{background:var(--espresso);color:var(--beige);border-radius:40px}
+.compare .wrap{display:grid;grid-template-columns:1fr minmax(0,480px);gap:clamp(2rem,6vw,5rem);align-items:center}
+.compare .txt p{margin-top:1.1rem;max-width:44ch;color:#F0DCC6}
+.compare h2 span{color:var(--terra)}
+.new{display:inline-block;font:700 .72rem/1 var(--f-texte);letter-spacing:.12em;text-transform:uppercase;background:var(--sauge);color:var(--blanc);padding:.45rem .7rem;border-radius:99px;margin-left:.4rem}
+.trust{display:flex;gap:.7rem;align-items:center;margin-top:1.4rem;background:rgba(231,198,161,.1);border-radius:18px;padding:.8rem 1rem;font-size:.9rem;color:#F0DCC6}
+.trust .bean{width:32px;height:32px;background:var(--beige);color:var(--espresso);--g2:var(--beige)}
+.cmp{background:var(--creme);color:var(--espresso);border-radius:var(--r);padding:1.4rem;display:grid;gap:1rem;font-variant-numeric:tabular-nums}
+.cmp .h{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.cmp .h strong{font:400 1.4rem/1 var(--f-titre)}
+.cmp .h span{font-size:.75rem;color:var(--muted)}
+.item{display:grid;gap:.4rem}
+.item .itop{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-weight:700;font-size:.95rem}
+.item .itop small{font-weight:400;color:var(--muted);font-size:.78rem;display:block}
+.pill{flex:none;font:800 .85rem/1 var(--f-texte);padding:.4rem .6rem;border-radius:99px}
+.pill.up{background:var(--terra);color:var(--blanc)}
+.pill.ok{background:var(--sauge);color:var(--blanc)}
+.bars{position:relative;height:12px;background:var(--bord);border-radius:99px}
+.bars i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.bars b{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--espresso)}
+.cmp .legend{display:flex;gap:1rem;font-size:.75rem;color:var(--muted)}
+.cmp .legend span{display:flex;align-items:center;gap:.35rem}
+.cmp .save{background:var(--beige);border-radius:18px;padding:.9rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.9rem;font-weight:700}
+.cmp .save strong{font:800 1.5rem/1 var(--f-texte);letter-spacing:-.02em}
+@media (max-width:860px){.compare .wrap{grid-template-columns:1fr}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="grain" viewBox="0 0 40 56"><ellipse cx="20" cy="28" rx="18" ry="26" fill="currentColor"/><path d="M21 3 C11 16 29 30 18 53" fill="none" stroke="var(--g2,#FDF0DF)" stroke-width="4.5" stroke-linecap="round"/></symbol>
+  <symbol id="grain-o" viewBox="0 0 40 56"><ellipse cx="20" cy="28" rx="17" ry="25" fill="none" stroke="currentColor" stroke-width="4"/><path d="M21 4 C11 16 29 30 18 52" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+</svg>
+
+<script>
+window.SITE = {
+  marque: "Rideau Levé",
+  gtmId: "GTM-XXXXXXX",            // à remplacer par votre identifiant Google Tag Manager
+  email: "bonjour@rideau-leve.fr"   // adresse provisoire
+};
+</script>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#haut"><span class="bean"><svg><use href="#grain-o"/></svg></span><span data-brand>Rideau Levé</span></a>
+    <nav class="nav" aria-label="Sections"><a href="#services">Services</a><a href="#mouture">Tasse Nette</a><a href="#tarifs">Tarifs</a><a href="#nous">Pourquoi nous</a></nav>
+    <a class="btn btn-beige" href="#contact" data-track="cta_entete">Nous écrire</a>
+  </div>
+</header>
+
+<main id="haut">
+<div class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <span class="kicker" style="color:var(--terra)"><svg><use href="#grain"/></svg>Pour les cafés indépendants</span>
+      <h1 style="margin-top:1rem">Plus de clients, <span>moins de pertes.</span></h1>
+      <p class="lead">Un site qui donne envie de pousser la porte, des pubs autour de chez vous, et le coût réel de chaque tasse.</p>
+      <div class="ctas">
+        <a class="btn btn-beige" href="#contact" data-track="cta_hero">Prendre un café avec nous</a>
+        <a class="btn btn-line" href="#services">Voir les services</a>
+      </div>
+      <div class="beans" aria-hidden="true" id="beans"></div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="bar"><span>Tasse Nette</span><span>Novembre</span></div>
+        <div class="t">Bonjour Julie</div>
+        <div class="kpi">
+          <div class="row"><span>Marge moyenne par tasse</span><span class="ok">+4 %</span></div>
+          <div class="big">3,21 €</div>
+          <div class="stack"><i style="width:60%;background:var(--brun)"></i><i style="width:26%;background:var(--beige)"></i><i style="width:12%;background:var(--sauge)"></i><i style="width:2%;background:var(--terra)"></i></div>
+          <div class="legend"><span><b style="background:var(--brun)"></b>café</span><span><b style="background:var(--beige)"></b>lait</span><span><b style="background:var(--sauge)"></b>gobelet</span><span><b style="background:var(--terra)"></b>électricité</span></div>
+        </div>
+        <div class="kpi">
+          <div class="row"><span>Électricité (Linky)</span><span>412 kWh</span></div>
+          <div class="row"><span>Tasses vendues</span><span>3 840</span></div>
+        </div>
+        <div class="alert"><span class="bean"><svg><use href="#grain"/></svg></span>Machine allumée sans client de 6 h 30 à 7 h 45</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="services" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="rail-head">
+      <div>
+        <span class="kicker" style="color:var(--terra)"><svg><use href="#grain"/></svg>Services</span>
+        <h2 style="margin-top:.8rem">Ce qu'on fait pour vous</h2>
+        <p>Choisissez un service ou plusieurs. Sans engagement, et chaque chiffre vous est expliqué de vive voix.</p>
+      </div>
+      <div class="ctrl" data-for="rail-svc"><button class="arrow" data-dir="-1" aria-label="Précédent"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4l-6 6 6 6"/></svg></button><button class="arrow" data-dir="1" aria-label="Suivant"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 4l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrer par métier"></div>
+  </div>
+  <div class="rail" id="rail-svc"></div>
+  <div class="wrap"><div class="progress" data-for="rail-svc"><i></i></div></div>
+</section>
+
+<section id="mouture">
+  <div class="mouture">
+    <div class="wrap" style="padding-block:clamp(2.5rem,6vw,4.5rem)">
+      <div class="txt">
+        <span class="kicker" style="color:var(--brun)"><svg><use href="#grain"/></svg>Tableau de bord Tasse Nette</span>
+        <h2 style="margin-top:.8rem">Votre cappuccino, combien il vous rapporte ?</h2>
+        <p>On additionne le café, le lait, le gobelet et l'électricité de la machine relevée sur votre compteur Linky. Vous voyez votre marge tasse par tasse.</p>
+        <ul class="points">
+          <li><span class="bean t-esp"><svg><use href="#grain"/></svg></span>Relevé Linky importé chaque mois, avec votre accord</li>
+          <li><span class="bean t-terra"><svg><use href="#grain"/></svg></span>Alerte quand une boisson passe sous votre marge</li>
+          <li><span class="bean t-sauge"><svg><use href="#grain"/></svg></span>Prix fournisseurs mis à jour quand ils changent</li>
+        </ul>
+      </div>
+      <div class="calc" aria-live="polite">
+        <div class="h"><strong>Cappuccino 25 cl</strong><span>exemple</span></div>
+        <div class="seg" id="seg"></div>
+        <div class="lines" id="lines"></div>
+        <label class="slider" for="prix-cafe">Prix de votre café : <span id="prix-cafe-v"></span>
+          <input type="range" id="prix-cafe" min="14" max="40" step="1" value="24">
+        </label>
+        <div class="res">
+          <div class="t-beige"><span>Coût de la tasse</span><strong id="cout"></strong></div>
+          <div class="t-sauge"><span>Marge sur 4,20 €</span><strong id="marge"></strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prix-region" style="padding-top:0">
+  <div class="compare">
+    <div class="wrap" style="padding-block:clamp(2.5rem,6vw,4.5rem)">
+      <div class="txt">
+        <span class="kicker" style="color:var(--terra)"><svg><use href="#grain"/></svg>Tasse Nette</span><span class="new">Nouveau</span>
+        <h2 style="margin-top:.8rem">Payez-vous votre lait <span>trop cher</span> ?</h2>
+        <p>À partir de vos factures, Tasse Nette compare ce que vous payez à ce que paient les autres cafés de votre région, produit par produit. Vous savez enfin quoi renégocier, et avec quel argument.</p>
+        <div class="trust"><span class="bean"><svg><use href="#grain"/></svg></span>Données anonymes : aucun nom de café ni de fournisseur n'est jamais montré.</div>
+      </div>
+      <div class="cmp">
+        <div class="h"><strong>Vos achats</strong><span>exemple · Tours, novembre</span></div>
+        <div class="legend"><span><i style="width:10px;height:10px;border-radius:50%;background:var(--terra);display:inline-block"></i>vous</span><span><i style="width:3px;height:12px;background:var(--espresso);display:inline-block"></i>médiane de la région</span></div>
+        <div id="cmp-items" style="display:grid;gap:1rem"></div>
+        <div class="save"><span>Économie possible en renégociant</span><strong>≈ 64 €/mois</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="methode" style="padding-top:0;padding-bottom:0">
+  <div class="wrap">
+    <div class="rail-head">
+      <div>
+        <span class="kicker" style="color:var(--terra)"><svg><use href="#grain"/></svg>Comment ça se passe</span>
+        <h2 style="margin-top:.8rem">En trois temps</h2>
+      </div>
+      <div class="ctrl" data-for="rail-steps"><button class="arrow" data-dir="-1" aria-label="Précédent"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4l-6 6 6 6"/></svg></button><button class="arrow" data-dir="1" aria-label="Suivant"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 4l6 6-6 6"/></svg></button></div>
+    </div>
+  </div>
+  <div class="rail" id="rail-steps">
+    <div class="step t-esp"><span class="n">1</span><h3>On se rencontre</h3><p>On passe vous voir 30 minutes. Vous nous dites ce qui vous fait perdre du temps ou de l'argent.</p><span class="when">Gratuit</span></div>
+    <div class="step t-brun"><span class="n">2</span><h3>Une maquette</h3><p>Vous recevez l'aperçu de votre site ou de votre tableau de bord, avec vos photos et vos prix.</p><span class="when">Sous une semaine</span></div>
+    <div class="step t-terra"><span class="n">3</span><h3>En ligne et suivi</h3><p>On met en ligne, on mesure les visites, et on fait le point avec vous chaque mois.</p><span class="when">Sans engagement</span></div>
+  </div>
+</section>
+
+<section id="tarifs" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="rail-head">
+      <div>
+        <span class="kicker" style="color:var(--terra)"><svg><use href="#grain"/></svg>Tarifs</span>
+        <h2 style="margin-top:.8rem">Des prix clairs</h2>
+        <p>Le budget publicitaire est payé directement par vous à Meta. On ne prend aucune commission dessus.</p>
+      </div>
+      <div class="ctrl" data-for="rail-prix"><button class="arrow" data-dir="-1" aria-label="Précédent"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4l-6 6 6 6"/></svg></button><button class="arrow" data-dir="1" aria-label="Suivant"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 4l6 6-6 6"/></svg></button></div>
+    </div>
+  </div>
+  <div class="rail" id="rail-prix"></div>
+  <div class="wrap"><p class="note">TVA non applicable, art. 293 B du CGI.</p></div>
+</section>
+
+<section id="nous">
+  <div class="us">
+    <div class="wrap" style="padding-block:clamp(2.5rem,6vw,4rem)">
+      <div class="duo" aria-hidden="true"><span class="bean t-esp"><svg><use href="#grain"/></svg></span><span class="bean t-beige" style="--g2:var(--sauge)"><svg><use href="#grain"/></svg></span></div>
+      <div>
+        <span class="kicker"><svg><use href="#grain"/></svg>Pourquoi nous</span>
+        <h2 style="margin-top:.8rem">On parle café, pas jargon</h2>
+        <p>On aime les cafés de quartier, et on en voit trop qui sont invisibles sur Google ou qui perdent de l'argent sans le savoir. Nos outils sont faits pour eux, pas pour les grandes chaînes.</p>
+        <p>On se déplace chez vous pour le premier rendez-vous, puis on suit vos chiffres à distance. Chaque mois, un point clair, sans engagement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <div class="wrap" style="padding-block:clamp(3rem,7vw,5rem)">
+    <div class="txt">
+      <span class="kicker"><svg><use href="#grain"/></svg>Contact</span>
+      <h2 style="margin-top:.8rem">On passe vous voir ?</h2>
+      <p>Dites-nous où vous êtes et ce qui vous intéresse. On répond sous 48 heures.</p>
+      <div class="mail"><span id="mail"></span><button type="button" id="copy">Copier</button></div>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <label for="f-nom">Votre nom<input id="f-nom" name="nom" autocomplete="name"></label>
+        <label for="f-com">Votre commerce<input id="f-com" name="commerce"></label>
+      </div>
+      <div class="two">
+        <label for="f-mail">E-mail<input id="f-mail" name="email" type="email" autocomplete="email"></label>
+        <label for="f-ville">Ville<input id="f-ville" name="ville" autocomplete="address-level2"></label>
+      </div>
+      <label for="f-sujet">Ce qui vous intéresse<select id="f-sujet" name="sujet"><option>Un site</option><option>Le tableau de bord Tasse Nette</option><option>La publicité Instagram et Facebook</option><option>Un peu de tout</option></select></label>
+      <label for="f-msg">Votre message<textarea id="f-msg" name="message" placeholder="Ex. : on a un Instagram mais pas de site."></textarea></label>
+      <button class="btn btn-esp" type="submit">Envoyer</button>
+      <p class="form-ok" id="form-ok" role="status" hidden></p>
+    </form>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 <span data-brand>Rideau Levé</span></span>
+    <span><a href="#mentions">Mentions légales</a> · <button type="button" id="cookie-open">Gérer les cookies</button></span>
+  </div>
+</footer>
+
+<div class="cookie" id="cookie" hidden>
+  <div class="box" role="dialog" aria-labelledby="cookie-t">
+    <p id="cookie-t"><strong>On mesure les visites, si vous êtes d'accord.</strong> Google Tag Manager et Google Analytics nous disent quelles pages vous intéressent. Rien n'est déposé si vous refusez.</p>
+    <div class="acts"><button class="btn btn-line" type="button" id="cookie-no">Tout refuser</button><button class="btn btn-beige" type="button" id="cookie-yes">Tout accepter</button></div>
+  </div>
+</div>
+
+<script>
+/* ===== Catalogue : ajouter un métier, un service ou un tarif ici ===== */
+const METIERS = [
+  {id:"cafe", nom:"Coffee shops", actif:true},
+  {id:"boulangerie", nom:"Boulangeries"},
+  {id:"fleuriste", nom:"Fleuristes"},
+  {id:"caviste", nom:"Cavistes"}
+];
+const TOUS = ["cafe","boulangerie","fleuriste","caviste"];
+const SERVICES = [
+  {titre:"Site vitrine", texte:"Votre carte, vos horaires, vos photos et l'itinéraire. Rapide sur téléphone et bien placé sur Google.", prix:"490 €", detail:"puis 29 €/mois", teinte:"esp", metiers:TOUS},
+  {titre:"Tableau de bord Tasse Nette", texte:"Le coût réel de chaque tasse, électricité Linky comprise, votre marge boisson par boisson, et vos prix d'achat comparés à ceux des cafés de votre région.", prix:"39 €/mois", detail:"1er mois offert", teinte:"terra", metiers:["cafe"]},
+  {titre:"Pub Instagram et Facebook", texte:"Des annonces autour de votre adresse, un bilan clair chaque mois, et on coupe ce qui ne marche pas.", prix:"150 €/mois", detail:"budget pub à part", teinte:"brun", metiers:TOUS},
+  {titre:"Suivi des visites", texte:"Google Tag Manager installé proprement : qui clique sur l'itinéraire, la carte ou le téléphone. Bandeau cookies conforme CNIL.", prix:"Inclus", detail:"avec le site", teinte:"sauge", metiers:TOUS},
+  {titre:"Fiche Google et avis", texte:"Une fiche d'établissement complète, et une méthode simple pour récolter des avis.", prix:"Bientôt", detail:"", teinte:"beige", bientot:true, metiers:TOUS},
+  {titre:"Click and collect", texte:"Vos clients commandent sur leur téléphone et passent récupérer sans faire la queue.", prix:"Bientôt", detail:"", teinte:"blanc", bientot:true, metiers:["cafe","boulangerie"]}
+];
+const TARIFS = [
+  {nom:"Site vitrine", p:"490 €", u:"une fois, puis 29 €/mois", l:["5 pages, mobile","Hébergement et mises à jour","Suivi des visites inclus"], teinte:"blanc"},
+  {nom:"Tasse Nette", p:"39 €", u:"par mois, 1er mois offert", l:["Coût par tasse","Électricité Linky","Comparaison des prix d'achat"], teinte:"beige"},
+  {nom:"Publicité", p:"150 €", u:"par mois, budget pub à part", l:["Instagram et Facebook","Ciblage autour de vous","Bilan mensuel"], teinte:"blanc"},
+  {nom:"Premier rendez-vous", p:"0 €", u:"30 minutes, chez vous", l:["Diagnostic de vos chiffres","Idées concrètes","Aucune obligation"], teinte:"sauge"}
+];
+
+/* ===== Rendu ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.querySelectorAll("[data-brand]").forEach(e => e.textContent = SITE.marque);
+$("#mail").textContent = SITE.email;
+
+const BEANS = [["esp","terra"],["brun","beige"],["terra","esp"],["sauge","beige"],["beige","esp"]];
+const HEX = {esp:"var(--espresso)",brun:"var(--brun)",terra:"var(--terra)",sauge:"var(--sauge)",beige:"var(--beige)",blanc:"var(--blanc)",creme:"var(--creme)"};
+$("#beans").innerHTML = BEANS.map(([bg,fg]) => `<span class="bean" style="background:${HEX[bg]};color:${HEX[fg]};--g2:${HEX[bg]}"><svg><use href="#grain"/></svg></span>`).join("");
+
+let metier = "cafe";
+function drawChips(){
+  $("#chips").innerHTML = METIERS.map(m => `<button class="chip" aria-pressed="${m.id===metier}" data-id="${m.id}">${esc(m.nom)}${m.actif?"":"<small>bientôt</small>"}</button>`).join("");
+}
+function iconFor(t){ const bg = {esp:"beige",brun:"beige",terra:"creme",sauge:"creme",beige:"esp",blanc:"esp"}[t];
+  return `<span class="bean" style="background:${HEX[bg]};color:${HEX[t==="blanc"?"terra":t]};--g2:${HEX[bg]}"><svg><use href="#grain"/></svg></span>`; }
+function drawSvc(){
+  $("#rail-svc").innerHTML = SERVICES.filter(s => s.metiers.includes(metier)).map(s => `
+    <article class="card t-${s.teinte}">
+      ${s.bientot?'<span class="soon">Bientôt</span>':''}
+      ${iconFor(s.teinte)}
+      <h3>${esc(s.titre)}</h3><p>${esc(s.texte)}</p>
+      <div class="price"><strong>${esc(s.prix)}</strong><span>${esc(s.detail)}</span></div>
+    </article>`).join("");
+  $("#rail-svc").scrollLeft = 0; sync($("#rail-svc")); if (window.accents) accents($("#rail-svc"));
+}
+$("#chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if(!b) return; metier = b.dataset.id; drawChips(); drawSvc(); track("filtre_metier",{metier}); });
+
+$("#rail-prix").innerHTML = TARIFS.map(t => `
+  <div class="tarif t-${t.teinte}"><span class="kicker">${esc(t.nom)}</span><span class="p">${esc(t.p)}</span><span class="u">${esc(t.u)}</span><ul>${t.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+
+/* Rails : flèches + barre de progression */
+function sync(rail){
+  const max = rail.scrollWidth - rail.clientWidth;
+  const ctrl = document.querySelector(`.ctrl[data-for="${rail.id}"]`);
+  if (ctrl){ ctrl.querySelector('[data-dir="-1"]').disabled = rail.scrollLeft < 4; ctrl.querySelector('[data-dir="1"]').disabled = rail.scrollLeft > max - 4; ctrl.style.visibility = max > 4 ? "visible" : "hidden"; }
+  const bar = document.querySelector(`.progress[data-for="${rail.id}"] i`);
+  if (bar){ const w = Math.max(.15, rail.clientWidth / rail.scrollWidth); bar.style.width = (w*100)+"%"; bar.style.transform = `translateX(${max>0 ? (rail.scrollLeft/max)*((1-w)/w)*100 : 0}%)`; }
+}
+document.querySelectorAll(".rail").forEach(r => { r.addEventListener("scroll", () => sync(r), {passive:true}); sync(r); });
+addEventListener("resize", () => document.querySelectorAll(".rail").forEach(sync));
+document.querySelectorAll(".ctrl").forEach(c => c.addEventListener("click", e => {
+  const b = e.target.closest(".arrow"); if(!b) return;
+  const r = document.getElementById(c.dataset.for), card = r.firstElementChild;
+  r.scrollBy({left: (card ? card.getBoundingClientRect().width + 14 : 300) * +b.dataset.dir, behavior:"smooth"});
+}));
+drawChips(); drawSvc();
+
+/* Calculateur Mouture */
+function fmt(n){ return n.toFixed(2).replace(".", ",") + " €"; }
+function calc(){
+  const kg = +$("#prix-cafe").value;
+  const parts = [["Café","18 g à "+kg+" €/kg",0.018*kg,"var(--brun)"],["Lait","16 cl à 1,20 €/L",0.192,"var(--beige)"],["Gobelet et couvercle","",0.09,"var(--sauge)"],["Électricité","0,04 kWh à 0,25 €/kWh",0.01,"var(--terra)"]];
+  const total = parts.reduce((a,p)=>a+p[2],0);
+  $("#prix-cafe-v").textContent = kg + " €/kg";
+  $("#seg").innerHTML = parts.map(p => `<i style="flex:${p[2]};background:${p[3]}"></i>`).join("");
+  $("#lines").innerHTML = parts.map(p => `<div><span><b style="background:${p[3]}"></b>${p[0]}${p[1]?`<small>${p[1]}</small>`:""}</span><span>${fmt(p[2])}</span></div>`).join("");
+  $("#cout").textContent = fmt(total); $("#marge").textContent = fmt(4.2-total);
+}
+$("#prix-cafe").addEventListener("input", calc); calc();
+
+/* Comparaison des prix (exemple) */
+const ACHATS = [
+  {nom:"Lait entier", unite:"le litre", vous:1.34, region:1.20},
+  {nom:"Café en grains", unite:"le kilo", vous:23.50, region:24.80},
+  {nom:"Gobelets 25 cl", unite:"les 100", vous:9.90, region:8.70},
+  {nom:"Sirop vanille", unite:"la bouteille", vous:6.40, region:6.50}
+];
+$("#cmp-items").innerHTML = ACHATS.map(a => { const d = Math.round((a.vous/a.region-1)*100), mx = Math.max(a.vous,a.region)*1.25;
+  return `<div class="item"><div class="itop"><span>${a.nom}<small>${fmt(a.vous)} ${a.unite} · région ${fmt(a.region)}</small></span><span class="pill ${d>2?"up":"ok"}">${d>0?"+":""}${d} %</span></div>
+  <div class="bars"><i style="width:${a.vous/mx*100}%;background:${d>2?"var(--terra)":"var(--sauge)"}"></i><b style="left:${a.region/mx*100}%"></b></div></div>`; }).join("");
+
+/* Copier l'adresse */
+$("#copy").addEventListener("click", e => {
+  const b = e.currentTarget;
+  navigator.clipboard.writeText(SITE.email).then(() => { b.textContent = "Copié"; setTimeout(()=>b.textContent="Copier",1500); })
+    .catch(() => { const r = document.createRange(); r.selectNodeContents($("#mail")); getSelection().removeAllRanges(); getSelection().addRange(r); });
+});
+
+/* Mesure d'audience : GTM chargé seulement après accord (CNIL) */
+window.dataLayer = window.dataLayer || [];
+function track(evt, data){ window.dataLayer.push(Object.assign({event:evt}, data||{})); }
+function loadGTM(){
+  if (window.__gtm || !/^GTM-[A-Z0-9]+$/.test(SITE.gtmId) || SITE.gtmId === "GTM-XXXXXXX") return;
+  window.__gtm = true; window.dataLayer.push({"gtm.start":Date.now(), event:"gtm.js"});
+  const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=" + SITE.gtmId; document.head.appendChild(s);
+}
+const KEY = "consentement-mesure", SIX_MOIS = 1000*60*60*24*182;
+function readConsent(){ try{ const v = JSON.parse(localStorage.getItem(KEY)); return v && Date.now()-v.t < SIX_MOIS ? v.ok : null; }catch(e){ return null; } }
+function choose(ok){ try{ localStorage.setItem(KEY, JSON.stringify({ok, t:Date.now()})); }catch(e){}
+  $("#cookie").hidden = true; if (ok){ loadGTM(); track("consentement_accepte"); } else if (window.__gtm) location.reload(); }
+$("#cookie-yes").onclick = () => choose(true);
+$("#cookie-no").onclick = () => choose(false);
+$("#cookie-open").onclick = () => { $("#cookie").hidden = false; };
+const c0 = readConsent(); if (c0 === true) loadGTM(); else if (c0 === null) $("#cookie").hidden = false;
+document.addEventListener("click", e => { const a = e.target.closest("[data-track]"); if (a) track("clic_cta",{emplacement:a.dataset.track}); });
+
+/* Menu : section active */
+const links = [...document.querySelectorAll(".nav a")];
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#"+en.target.id)); }), {rootMargin:"-45% 0px -50% 0px"});
+["services","mouture","tarifs","nous"].forEach(id => io.observe(document.getElementById(id)));
+
+/* Formulaire */
+$("#form").addEventListener("submit", e => {
+  e.preventDefault(); const f = e.target, ok = $("#form-ok"); ok.hidden = false;
+  if (!f.nom.value.trim() || !f.commerce.value.trim() || !/.+@.+\..+/.test(f.email.value)){ ok.style.color = "var(--terra)"; ok.textContent = "Il manque votre nom, votre commerce ou un e-mail valide."; return; }
+  track("demande_contact",{sujet:f.sujet.value}); ok.style.color = "";
+  ok.textContent = "Merci " + f.nom.value.trim() + ". Aperçu : le formulaire sera relié à votre boîte mail à la mise en ligne."; f.reset();
+});
+/* Accents dans les titres en Foam */
+window.accents=function(root){
+  const M={"é":["e","aigu"],"è":["e","grave"],"ê":["e","circ"],"à":["a","grave"],"â":["a","circ"],"ù":["u","grave"],"û":["u","circ"],"ô":["o","circ"],"É":["E","aigu up"],"È":["E","grave up"],"À":["A","grave up"],"ç":["c",""]};
+  const re=/[éèêàâùûôÉÈÀç]/;
+  (root||document).querySelectorAll("h1,h2,h3,.logo [data-brand]").forEach(el=>{
+    const orig=el.textContent.replace(/\s+/g," ").trim();
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); const nodes=[]; while(w.nextNode()) if(re.test(w.currentNode.nodeValue)) nodes.push(w.currentNode);
+    nodes.forEach(n=>{ const f=document.createDocumentFragment();
+      for(const ch of n.nodeValue){ const m=M[ch]; if(m&&m[1]){ const s=document.createElement("span"); s.className="acc "+m[1]; s.textContent=m[0]; f.appendChild(s);} else f.appendChild(document.createTextNode(m?m[0]:ch)); }
+      n.replaceWith(f); });
+    if(!el.getAttribute("aria-label") && el.tagName!=="SPAN") el.setAttribute("aria-label", orig);
+  });
+};
+accents();
+</script>
+
+</html>
