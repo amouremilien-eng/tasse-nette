@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tasse Nette</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4ebdd;--paper:#fffaf1;--ink:#3a281d;--soft:#8c7563;--coffee:#6b4226;--crema:#d39a5c;--terra:#c4643f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:Fraunces,Georgia,serif;font-size:44px;margin:0;line-height:1.05}h1 em{font-style:italic;color:var(--crema);font-weight:500}
+.hand{font-family:Caveat,cursive;color:var(--terra);font-size:24px}
+p{color:var(--soft);max-width:58ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:28px}
+a.c{display:block;background:var(--paper);border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+a.c:hover,a.c:focus-visible{outline:2px solid var(--crema)}
+a.c b{font-family:Fraunces,serif;font-size:20px;color:var(--coffee)}a.c span{display:block;font-size:13.5px;color:var(--soft);margin-top:4px}
+</style></head><body><div class="wrap">
+<span class="hand">Pour les coffee shops indépendants</span>
+<h1>Tasse Nette, <em>ce que coûte chaque tasse</em></h1>
+<p>Coût de revient par boisson, énergie, cours des matières premières et comparaison des prix d'achat avec les cafés de la région.</p>
+<div class="grid">
+<a class="c" href="caisse/"><b>Ma caisse</b><span>Ventes, coût et marge de chaque boisson</span></a>
+<a class="c" href="energie/"><b>Énergie</b><span>Consommation électrique lue sur le compteur Linky</span></a>
+<a class="c" href="marche/"><b>Le marché</b><span>Cours du café, du lait, du cacao, traduits en tasses</span></a>
+<a class="c" href="mes-prix/"><b>Mes prix</b><span>Vos prix d'achat comparés aux cafés de votre région</span></a>
+<a class="c" href="carte/"><b>La carte</b><span>Les prix médians, région par région et département par département</span></a>
+</div></div></body></html>

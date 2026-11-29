@@ -1,0 +1,129 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Démo Mouture</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{--acc:#c4643a;--bg:#f8efe4;--tint:#fbe3d3;--card:#fff;--ink:#1f1c18;--mut:#7a7168;--night:#c7cbe0;--d:'Fraunces',Georgia,serif;--b:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--b);font-size:14px}
+.wrap{max-width:1360px;margin:0 auto;padding:22px max(16px,2.5vw) 50px}
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}.logo{width:42px;height:42px;border-radius:12px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--d);font-size:20px}
+.bar input{font:700 16px var(--b);border:0;background:transparent;width:260px;color:var(--ink)}
+h1{font-family:var(--d);font-weight:500;font-size:32px;margin:0 0 4px}.hi{color:var(--mut);margin:0 0 18px;font-size:15px}
+.card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(60,40,20,.05)}
+.card h2{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 12px;font-weight:700}
+.load{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-bottom:18px}
+.drop{display:block;border:2px dashed #e0cdb8;border-radius:18px;padding:26px;text-align:center;cursor:pointer;transition:.2s}.drop:hover,.drop.on{background:var(--tint);border-color:var(--acc)}
+.drop b{display:block;font-size:17px;margin-bottom:6px}.drop span{color:var(--mut)}
+.btn{display:inline-block;border:0;background:var(--ink);color:#fff;padding:11px 18px;border-radius:30px;font:700 14px var(--b);cursor:pointer;margin-top:12px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.set label{font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.set input{font:600 15px var(--b);padding:9px 11px;border:1px solid #e6ddd0;border-radius:10px;background:#fdfaf6;width:100%}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.k{background:var(--card);border-radius:20px;padding:18px}.k small{color:var(--mut);font-size:12.5px}.k b{display:block;font-family:var(--d);font-weight:500;font-size:34px;margin:4px 0}.k span{font-size:12.5px;color:var(--mut)}
+.k.hl{background:var(--acc);color:#fff}.k.hl small,.k.hl span{color:#fff;opacity:.85}
+.g2{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.ax{fill:var(--mut);font:11px var(--b)}
+.note{background:#eef0f8;border-radius:14px;padding:12px 16px;margin-top:10px;color:#3d4366;font-size:14px}
+table{width:100%;border-collapse:collapse}th{font-size:12px;color:var(--mut);text-align:left;font-weight:600;padding:6px 4px}td{padding:6px 4px;border-top:1px solid #f1ebe2}
+td input{width:70px;font:600 14px var(--b);padding:6px 8px;border:1px solid #e6ddd0;border-radius:8px;background:#fdfaf6}td.n{font-variant-numeric:tabular-nums;font-weight:700}
+.pill{padding:3px 9px;border-radius:20px;font-weight:700;font-size:12.5px}.ok{background:#e5f2ea;color:#2f7a4f}.mid{background:#fbeedd;color:#a8590f}
+.err{color:#a8382a;font-weight:600;margin-top:10px}.hidden{display:none!important}
+.empty{text-align:center;color:var(--mut);padding:40px}
+@media(max-width:900px){.load,.g2{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+<div class="bar"><div class="logo" id="lg">C</div><div><input id="nom" value="Votre café" aria-label="Nom du café"><div style="color:var(--mut);font-size:12.5px">Démo Mouture · tout est calculé dans ce navigateur, rien n'est envoyé</div></div></div>
+<h1 id="hello">Bonjour 👋</h1><p class="hi">Chargez le relevé Linky du café pour voir ses vrais chiffres.</p>
+
+<div class="load"><div class="card"><h2>1. Le relevé Linky</h2>
+<label class="drop" id="drop"><input type="file" id="file" accept=".csv,.txt" hidden><b>Déposez ici le fichier téléchargé depuis l'espace client Enedis</b><span>Courbe de charge, pas de 30 min, format CSV</span></label>
+<button class="btn" id="demo">Ou essayer avec un relevé d'exemple</button><div class="err" id="err"></div></div>
+<div class="card"><h2>2. Les réglages du café</h2><div class="set">
+<label>Ouverture<input type="number" id="open" value="7" min="0" max="23"></label><label>Fermeture<input type="number" id="close" value="20" min="1" max="24"></label>
+<label>Prix du kWh (€ TTC)<input type="number" id="price" value="0.2516" step="0.001"></label><label>Puissance souscrite (kVA)<input type="number" id="kva" value="18"></label>
+<label>Tasses vendues par jour<input type="number" id="cups" value="180"></label><label>Couleur du café<input type="color" id="col" value="#c4643a" style="height:40px;padding:4px"></label></div></div></div>
+
+<div id="res" class="hidden">
+<div class="kpi"><div class="k"><small>Consommation moyenne</small><b id="k1"></b><span>par jour</span></div>
+<div class="k"><small>Électricité</small><b id="k2"></b><span>par mois</span></div>
+<div class="k"><small>Machine en chauffe café fermé</small><b id="k3"></b><span id="k3s"></span></div>
+<div class="k hl"><small>Économie possible</small><b id="k4"></b><span>par an, rien qu'avec la mise en veille</span></div></div>
+<div class="g2"><div class="card"><h2>Une journée type</h2><div id="chart"></div><div class="note" id="nt"></div><div class="note" id="pw"></div></div>
+<div class="card"><h2>Ce que coûte chaque boisson</h2><table><thead><tr><th>Boisson</th><th>Prix</th><th>Café</th><th>Lait</th><th>Gobelet</th><th>Coût</th><th>Marge</th></tr></thead><tbody id="tb"></tbody></table>
+<p style="color:var(--mut);font-size:12.5px;margin:10px 0 0">Les montants sont modifiables. L'électricité par tasse vient du relevé : <b id="epc"></b> par boisson. Marge calculée sur le prix hors TVA (10 %).</p></div></div>
+<p style="color:var(--mut);font-size:12.5px;margin-top:16px" id="src"></p></div>
+<div class="card empty" id="emp">Aucun relevé chargé pour l'instant.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fr=(v,d=2)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+let DATA=null, SRC='';
+let DR=[['Espresso',2.2,.19,0,.03],['Cappuccino',4,.19,.24,.08],['Flat white',4.5,.30,.21,.08],['Latte avoine',5,.19,.55,.12],['Filtre V60',4.5,.48,0,.08]];
+
+function parse(txt){
+  const pts=[];
+  for(const raw of txt.split(/\r?\n/)){
+    const line=raw.trim(); if(!line) continue;
+    const c=line.split(/[;,\t]/).map(s=>s.trim().replace(/^"|"$/g,''));
+    let d=null,val=null,nd=0;
+    for(let i=0;i<c.length;i++){
+      const s=c[i];
+      let m=s.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+      if(m){nd++;d=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]);continue}
+      m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}))?/);
+      if(m){nd++;d=new Date(+m[3],m[2]-1,+m[1],+(m[4]||0),+(m[5]||0));const t=(c[i+1]||'').match(/^(\d{2}):(\d{2})/);if(!m[4]&&t){d.setHours(+t[1],+t[2]);i++}continue}
+      if(d&&/^-?\d+([.,]\d+)?$/.test(s)) val=parseFloat(s.replace(',','.'));
+    }
+    if(nd===1&&d&&val!==null&&!isNaN(d)) pts.push([d,val]);
+  }
+  if(pts.length<48) throw new Error("Je n'ai pas trouvé de courbe de charge dans ce fichier (il faut au moins une journée au pas de 30 min).");
+  pts.sort((a,b)=>a[0]-b[0]);
+  const steps=[];for(let i=1;i<Math.min(pts.length,200);i++)steps.push((pts[i][0]-pts[i-1][0])/36e5);
+  steps.sort((a,b)=>a-b);const step=steps[steps.length>>1]||.5;
+  // Enedis : valeur = puissance moyenne en W sur l'intervalle, horodatée en fin d'intervalle
+  return pts.map(([d,w])=>({t:new Date(d-step*36e5),w,kwh:w*step/1000}));
+}
+function sample(){
+  const out=['Identifiant PRM;Type de donnees;Date de debut;Date de fin;Grandeur physique;Etat;Pas en minutes','00000000000000;Courbe de charge;01/11/2026;29/11/2026;Puissance active;Brute;30','Horodate;Valeur'];
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let day=1;day<=28;day++)for(let s=1;s<=48;s++){
+    const d=new Date(2026,10,day,0,0);d.setMinutes(s*30);const h=(s-1)/2;
+    const open=h>=7&&h<20, sun=d.getDay()===0;
+    let w=open&&!sun?3200+rnd()*2200+((h>=8&&h<10)||(h>=13&&h<14)?1800:0):430+rnd()*60;
+    const p=n=>String(n).padStart(2,'0');
+    out.push(`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00+01:00;${Math.round(w)}`);
+  }
+  return out.join('\n');
+}
+function render(){
+  if(!DATA)return;
+  const o=+$('open').value,c=+$('close').value,pr=+$('price').value,kva=+$('kva').value,cups=+$('cups').value||1,acc=$('col').value;
+  document.documentElement.style.setProperty('--acc',acc);document.documentElement.style.setProperty('--tint',acc+'26');
+  const nom=$('nom').value.trim()||'Votre café';$('lg').textContent=nom[0].toUpperCase();$('hello').textContent=`Bonjour l’équipe ${nom} 👋`;
+  const days=new Set(DATA.map(p=>p.t.toDateString())).size;
+  const hr=Array(24).fill(0);let tot=0,night=0,peak=0;
+  for(const p of DATA){const h=p.t.getHours();hr[h]+=p.kwh;tot+=p.kwh;if(h<o||h>=c)night+=p.kwh;peak=Math.max(peak,p.w)}
+  for(let h=0;h<24;h++)hr[h]/=days;
+  const perDay=tot/days, nightDay=night/days;
+  // veille : on considère qu'une machine en veille consomme ~15 % de sa consommation de maintien en chauffe
+  const saveMonth=nightDay*.85*pr*30;
+  $('k1').textContent=fr(perDay,1)+' kWh';$('k2').textContent=fr(perDay*pr*30,0)+' €';
+  $('k3').textContent=fr(nightDay*pr*30,0)+' €';$('k3s').textContent=`par mois · ${fr(nightDay,1)} kWh chaque nuit`;
+  $('k4').textContent=fr(saveMonth*12,0)+' €';
+  const W=640,H=200,B=160,bw=W/24,mx=Math.max(...hr)*1.1||1;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  s+=`<rect x="0" y="10" width="${o*bw}" height="${B-10}" rx="10" fill="#eef0f8"/><rect x="${c*bw}" y="10" width="${(24-c)*bw}" height="${B-10}" rx="10" fill="#eef0f8"/>`;
+  hr.forEach((v,h)=>{const hh=v/mx*(B-20),cl=h<o||h>=c;s+=`<rect x="${h*bw+3}" y="${B-hh}" width="${bw-6}" height="${hh}" rx="5" fill="${cl?'var(--night)':'var(--acc)'}"><title>${h} h : ${fr(v,2)} kWh</title></rect>`;if(h%3==0)s+=`<text x="${h*bw+bw/2}" y="${B+20}" text-anchor="middle" class="ax">${h} h</text>`});
+  $('chart').innerHTML=s+'</svg>';
+  $('nt').innerHTML=`🌙 Café fermé de ${c} h à ${o} h, mais la machine consomme encore <b>${fr(nightDay,1)} kWh</b> par nuit. Programmer sa mise en veille ferait gagner environ <b>${fr(saveMonth,0)} € par mois</b>.`;
+  const pk=peak/1000;
+  $('pw').innerHTML=`⚡ Puissance moyenne la plus haute sur 30 min : <b>${fr(pk,1)} kW</b> pour ${kva} kVA souscrits. Les pics réels sont plus courts et plus hauts : vérifiez la « puissance maximale atteinte » dans l'espace Enedis. Si elle reste bien en dessous de ${kva} kVA, l'abonnement peut baisser d'un cran.`;
+  const epc=(perDay-nightDay)*pr/cups;$('epc').textContent=fr(epc,2)+' €';
+  $('tb').innerHTML=DR.map((d,i)=>{const cost=d[2]+d[3]+d[4]+epc,ht=d[1]/1.1,m=(ht-cost)/ht*100;
+    return `<tr><td>${d[0]}</td>${[1,2,3,4].map(j=>`<td><input type="number" step="0.01" value="${d[j]}" data-i="${i}" data-j="${j}"></td>`).join('')}<td class="n">${fr(cost)} €</td><td><span class="pill ${m>=80?'ok':'mid'}">${fr(m,0)} %</span></td></tr>`}).join('');
+  $('src').textContent=`Source : ${SRC} · ${days} jours de mesures · ${DATA.length} relevés.`;
+  $('res').classList.remove('hidden');$('emp').classList.add('hidden');
+}
+function load(txt,src){try{DATA=parse(txt);SRC=src;$('err').textContent='';render()}catch(e){$('err').textContent=e.message}}
+$('file').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>load(t,f.name))};
+const dp=$('drop');dp.ondragover=e=>{e.preventDefault();dp.classList.add('on')};dp.ondragleave=()=>dp.classList.remove('on');
+dp.ondrop=e=>{e.preventDefault();dp.classList.remove('on');const f=e.dataTransfer.files[0];if(f)f.text().then(t=>load(t,f.name))};
+$('demo').onclick=()=>load(sample(),"relevé d'exemple (fictif)");
+['open','close','price','kva','cups','col','nom'].forEach(id=>$(id).oninput=render);
+$('tb').oninput=e=>{const t=e.target;if(t.dataset.i){DR[+t.dataset.i][+t.dataset.j]=parseFloat(t.value)||0;clearTimeout(window._r);window._r=setTimeout(()=>{const a=document.activeElement,k=a&&a.dataset.i+'-'+a.dataset.j;render();if(k){const n=document.querySelector(`[data-i="${a.dataset.i}"][data-j="${a.dataset.j}"]`);n&&n.focus()}},600)}};
+</script></body></html>
