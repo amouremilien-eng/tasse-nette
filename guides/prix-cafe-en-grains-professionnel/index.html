@@ -41,10 +41,12 @@
 <li><b>Demandez une indexation</b> sur les cours : quand la bourse baisse, votre prix doit baisser aussi.</li>
 </ul>
 <div class="encart"><b>Faites le calcul avec vos propres prix.</b> Le <a href="/#calc">calculateur Tasse Nette</a> donne le coût et la marge de chaque boisson en 30 secondes. Avec un <a href="/inscription/">compte gratuit</a>, vous comparez aussi vos prix d’achat à ceux des cafés de votre département.</div>
+<div data-tn-question></div>
 </article>
 <script>
 fetch('https://dbwqlvbkvjamxixkwegq.supabase.co/rest/v1/derniers_prix_catalogue?select=site,url,produit,libelle,prix_unitaire_ht&produit=in.(cafe_grains,chocolat_poudre)',{headers:{apikey:'sb_publishable_jcYvCiPOoIRaX6n7nlKv0Q_gnPJpnb-'}}).then(r=>r.json()).then(L=>{
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const t=document.getElementById('web');t.innerHTML=L.filter(x=>x.prix_unitaire_ht).map(x=>'<tr><td>'+esc(x.libelle)+'</td><td>'+esc(x.site)+'</td><td class="n">'+(+x.prix_unitaire_ht).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})+'/kg</td></tr>').join('')||'<tr><td colspan="3">Pas de relevé cette semaine.</td></tr>'}).catch(()=>{document.getElementById('web').innerHTML='<tr><td colspan="3">Relevé indisponible pour le moment.</td></tr>'});
 </script>
+<script src="/assets/question.js" defer></script>
 </body></html>

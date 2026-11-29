@@ -124,6 +124,7 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
  <details><summary>Quel prix pour le café en grains quand on est un coffee shop ?</summary><p>En France, un mélange pour cafés-restaurants se paie souvent entre 11 et 14 € le kilo hors taxe, un café de qualité entre 14 et 22 €, et un café de spécialité entre 22 et 65 €. Voir notre <a href="/guides/prix-cafe-en-grains-professionnel/">guide des prix du café en grains</a>.</p></details>
  <details><summary>Tasse Nette est-il vraiment gratuit ?</summary><p>Oui. Le compte est gratuit pour chaque commerçant, sans carte bancaire.</p></details>
  <details><summary>Mes prix d'achat sont-ils visibles par d'autres cafés ?</summary><p>Non. Vos prix servent seulement à calculer des médianes d'au moins 5 cafés. Aucun prix individuel n'est jamais montré, ni aux autres cafés ni aux fournisseurs.</p></details>
+<div data-tn-question></div>
 </section>
 
 <div class="final"><h2>Vos marges, chaque semaine,<br>sans y penser.</h2><a class="btn" href="/inscription/">Créer mon compte gratuit</a></div>
@@ -147,4 +148,5 @@ let tnCalc=false;document.getElementById('calc').addEventListener('input',()=>{i
 document.querySelectorAll('a[href="/inscription/"]').forEach(a=>a.addEventListener('click',()=>tnEvent('clic_inscription',{emplacement:a.closest('.hero')?'haut':a.closest('.final')?'bas':'calculateur'})));
 try{if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))){$('nav-compte').textContent='Mon espace';$('nav-compte').href='/espace/'}}catch(e){}
 </script>
+<script src="/assets/question.js" defer></script>
 </body></html>
