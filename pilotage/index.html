@@ -110,6 +110,7 @@ footer{color:var(--soft);font-size:12.5px;text-align:center;margin-top:8px}
   </section>
 
   <div class="kpis" id="kpis"></div>
+  <div class="note" id="vercel" hidden></div>
 
   <div class="sec"><h2>Le parcours</h2><span class="hand">où l’on perd du monde</span></div>
   <div class="card"><div class="fun" id="fun"></div><div class="conseil" id="conseil"></div></div>
@@ -298,6 +299,20 @@ $('#csv').addEventListener('click', () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeffDate;E-mail;Type;Nom;Lieu;Confirmé;Arrivé par;1re page\n' + l.join('\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'contacts-tasse-nette.csv'; a.click();
 });
 
+
+// ---------- Toutes les visites (sans cookie, Vercel) ----------
+async function chargerVercel() {
+  const el = $('#vercel');
+  let r; try { r = await fetch('/api/vercel?jours=' + jours, { headers: { 'x-cle': lireCle() } }); } catch (e) { return; }
+  if (!r.ok) { el.hidden = true; return; }
+  const t = (await r.json()).totaux || {};
+  const k = (re) => Object.keys(t).find((x) => re.test(x));
+  const vis = k(/visitor|device|session/i), pv = k(/page|view|total|count/i);
+  const ga = D ? D.totaux.visiteurs : 0, tous = vis ? t[vis] : 0;
+  el.hidden = !(vis || pv);
+  el.innerHTML = `<b>Tous les visiteurs, cookies refusés compris :</b> ${vis ? fmt(tous) + ' visiteurs' : ''}${vis && pv ? ' · ' : ''}${pv ? fmt(t[pv]) + ' pages vues' : ''} (compteur sans cookie).` + (tous && ga ? ` Google Analytics en voit ${pct(Math.min(1, ga / tous), 0)}.` : '');
+}
+
 // ---------- Chargement ----------
 const lireCle = () => { try { return localStorage.getItem('tn-pilotage') || ''; } catch (e) { return ''; } };
 let jours = 28;
@@ -306,7 +321,7 @@ async function charger() {
   try { r = await fetch('/api/ga4?jours=' + jours, { headers: { 'x-cle': lireCle() } }); } catch (e) { r = { status: 0 }; }
   if (r.status === 401) { $('#app').hidden = true; $('#porte').hidden = false; if (lireCle()) $('#err').textContent = 'Mot de passe incorrect.'; return; }
   $('#porte').hidden = true; $('#app').hidden = false; if (!window.__ct) { window.__ct = 1; chargerContacts(); }
-  if (r.ok) return rendre(await r.json());
+  if (r.ok) { rendre(await r.json()); return chargerVercel(); }
   if (r.status === 503 || r.status === 404 || r.status === 0) return rendre(exemple(jours));
   const j = await r.json().catch(() => ({}));
   rendre(exemple(jours)); $('#demo').hidden = false; $('#demo').textContent = 'Google Analytics a répondu une erreur : ' + (j.erreur || r.status) + '. Données d’exemple affichées en attendant.';

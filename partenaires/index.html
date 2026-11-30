@@ -78,7 +78,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const soc=v('pt-soc'),m
 if(soc.length<2){r.className='msg ko';r.textContent='Indiquez le nom de votre maison.';return}
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){r.className='msg ko';r.textContent='Vérifiez votre adresse e-mail.';return}
 const b=f.querySelector('button');b.disabled=true;r.className='msg';r.textContent='Envoi…';
-try{const res=await fetch('https://dbwqlvbkvjamxixkwegq.supabase.co/rest/v1/demandes_partenaires',{method:'POST',headers:{apikey:'sb_publishable_jcYvCiPOoIRaX6n7nlKv0Q_gnPJpnb-','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({societe:soc,email:mail,ville:v('pt-ville')||null,message:v('pt-msg')||null})});
+try{const res=await fetch('https://dbwqlvbkvjamxixkwegq.supabase.co/rest/v1/demandes_partenaires',{method:'POST',headers:{apikey:'sb_publishable_jcYvCiPOoIRaX6n7nlKv0Q_gnPJpnb-','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(Object.assign({societe:soc,email:mail,ville:v('pt-ville')||null,message:v('pt-msg')||null},window.tnOrigine?tnOrigine():{}))});
 if(!res.ok)throw 0;f.reset();r.className='msg ok';r.textContent='Merci, votre demande est bien arrivée. Nous vous répondons très vite.';window.tnEvent&&tnEvent('demande_partenaire',{});}
 catch(_){r.className='msg ko';r.textContent="L'envoi n'a pas marché. Réessayez dans un instant.";}
 b.disabled=false;});})();

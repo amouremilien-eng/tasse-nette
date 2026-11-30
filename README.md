@@ -35,6 +35,7 @@ Tableau de bord GA4 réservé à l'équipe (trafic + parcours visite → outil �
 - `GA4_PROPERTY_ID` : numéro de la propriété GA4 (Admin › Détails de la propriété).
 - `GA4_SERVICE_ACCOUNT` : contenu complet du fichier JSON du compte de service (lecteur sur la propriété).
 - `PILOTAGE_CLE` : mot de passe demandé par la page.
+- `VERCEL_TOKEN` : jeton Vercel en lecture, pour les visites comptées sans cookie (`api/vercel.js`).
 - `SUPABASE_SECRET_KEY` : clé secrète Supabase, pour la liste des contacts (`api/contacts.js` : inscriptions cafés + demandes partenaires).
 
 Sans ces variables, la page affiche des données d'exemple. Ouvrir `/pilotage/` marque le navigateur comme interne : `assets/suivi.js` n'y charge plus GTM.
