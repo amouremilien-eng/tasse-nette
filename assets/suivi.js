@@ -17,7 +17,10 @@ const TN_GTM_ID = 'GTM-WHS7TCMX';
   window.tnOrigine = () => { try { return JSON.parse(sessionStorage.getItem('tn-origine')) || {}; } catch (e) { return {}; } };
   // Navigateurs de l'équipe (ouverture de /pilotage/) : jamais mesurés, pour ne pas fausser les chiffres.
   let interne = false; try { interne = localStorage.getItem('tn-interne') === '1'; } catch (e) {}
-  if (!TN_GTM_ID || interne) return;
+  // Mesure sans cookie (Vercel Web Analytics) : compte toutes les visites, même sans « Accepter ». Production uniquement.
+  if (location.hostname === 'www.tassenette.fr' && !interne) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; const v = document.createElement('script'); v.defer = true; v.src = '/_vercel/insights/script.js'; document.head.appendChild(v); }
+  // GA4 uniquement sur le vrai site : les aperçus Vercel et l'ancienne adresse ne faussent plus les chiffres.
+  if (!TN_GTM_ID || interne || location.hostname !== 'www.tassenette.fr') return;
 
   const CLE = 'tn-consentement', DUREE = 182 * 86400e3; // 6 mois, recommandation CNIL
   const lire = () => { try { const v = JSON.parse(localStorage.getItem(CLE)); return v && Date.now() - v.t < DUREE ? v.choix : null; } catch (e) { return null; } };
