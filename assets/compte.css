@@ -47,7 +47,7 @@ header.top.tn-colle{box-shadow:0 8px 24px -18px #6b4226aa;padding-top:9px;paddin
 .top nav a:last-child:hover{background:#56341d;color:#fff8ee}.top nav a:last-child:hover::after{right:10px}
 .top nav a:focus-visible,.crumb a:focus-visible{outline:2px solid var(--crema);outline-offset:2px}
 @media(max-width:600px){header.top{gap:10px}.top nav{gap:2px;padding:3px}.top nav a{padding:7px 10px;font-size:13px}.top nav a:last-child{padding-right:24px}.top nav a:last-child::after{right:10px;width:6px;height:6px}}
-@media(max-width:380px){.top nav a[href="#outils"],.top nav a[href="/#outils"]{display:none}}
+@media(max-width:520px){.top nav a[href="#outils"],.top nav a[href="/#outils"]{display:none}}
 /* Fil d'Ariane en pastilles */
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13.5px;color:var(--soft);margin:6px 0 18px}
 .crumb a{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--coffee);text-decoration:none;font-weight:500;transition:background-color .2s,transform .2s,box-shadow .2s}

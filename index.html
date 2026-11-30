@@ -72,6 +72,56 @@ details{background:var(--paper);border-radius:16px;padding:16px 20px;margin-top:
 .colle.on{transform:none;visibility:visible}.colle span{font-size:13px;line-height:1.3;color:var(--soft)}.colle .btn{padding:10px 16px;font-size:14.5px;white-space:nowrap}
 @media(max-width:860px){.colle{display:flex}}
 footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--soft)}
+.benefs{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px;max-width:46ch}
+.benefs li{position:relative;padding-left:34px;color:var(--soft);font-size:15.5px;line-height:1.45}
+.benefs li b{display:block;color:var(--ink,#3a281d);font-size:16.5px;font-weight:600}
+.benefs li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--coffee,#6b4226) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff3e3' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.vers-essai{font-size:15px;font-weight:600;color:var(--coffee);text-decoration:underline;text-decoration-color:#d39a5c;text-underline-offset:4px}
+.ticket{margin:0;justify-self:center;width:100%;max-width:360px;background:#fffdf8;border-radius:18px 18px 0 0;padding:26px 26px 30px;box-shadow:0 26px 50px -30px rgba(58,40,29,.55);transform:rotate(1.5deg);position:relative;font-variant-numeric:tabular-nums;--dent:radial-gradient(circle at 10px 0,transparent 9px,#fffdf8 10px)}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:#fffdf8;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.t-haut{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px dashed #e3cfb4;padding-bottom:14px;margin-bottom:12px}
+.t-haut span{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:700;color:var(--coffee)}
+.t-haut small{color:var(--soft);font-size:13px}
+.ticket ul{list-style:none;padding:0;margin:0}
+.ticket li,.t-tot,.t-marge{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;font-size:15.5px}
+.ticket li span{color:var(--soft)}
+.t-tot{border-top:1.5px dashed #e3cfb4;margin-top:8px;padding-top:12px;font-weight:600}
+.t-marge{background:#f3e6d3;border-radius:12px;padding:12px 14px;margin-top:12px}
+.t-marge span{font-weight:600}
+.t-marge b{font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--coffee);margin-left:auto;margin-right:10px}
+.t-marge i{font-style:normal;font-weight:600;font-size:13px;background:var(--coffee);color:#fff8ee;border-radius:999px;padding:3px 9px}
+.ticket figcaption{margin-top:14px;font-family:Caveat,cursive;font-size:19px;color:#a0663a;text-align:center}
+.essai{text-align:center}.essai>p{margin-left:auto;margin-right:auto}
+.essai .calc{max-width:660px;margin:22px auto 0;text-align:left}
+@media(max-width:860px){.ticket{transform:none;max-width:420px}}
+@media (prefers-reduced-motion:no-preference){
+.hero>div:first-child>*{opacity:0;animation:tn-monte .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero>div:first-child>.hand{animation-delay:.05s}.hero h1{animation-delay:.15s!important}.hero .lead{animation-delay:.3s!important}
+.hero .benefs{opacity:1!important;animation:none!important}
+.benefs li{opacity:0;animation:tn-glisse .7s cubic-bezier(.2,.7,.2,1) forwards}
+.benefs li:nth-child(1){animation-delay:.45s}.benefs li:nth-child(2){animation-delay:.58s}.benefs li:nth-child(3){animation-delay:.71s}
+.benefs li::before{transform:scale(0);animation:tn-coche .45s cubic-bezier(.3,1.6,.5,1) forwards}
+.benefs li:nth-child(1)::before{animation-delay:.6s}.benefs li:nth-child(2)::before{animation-delay:.73s}.benefs li:nth-child(3)::before{animation-delay:.86s}
+.hero .cta{animation-delay:.9s!important}.hero .rassure{animation-delay:1s!important}
+.ticket{animation:tn-imprime 1.1s .35s cubic-bezier(.2,.8,.2,1) both}
+.ticket li,.t-tot,.t-marge,.ticket figcaption{opacity:0;animation:tn-monte .5s cubic-bezier(.2,.7,.2,1) forwards}
+.ticket li:nth-child(1){animation-delay:1.05s}.ticket li:nth-child(2){animation-delay:1.2s}.ticket li:nth-child(3){animation-delay:1.35s}
+.t-tot{animation-delay:1.55s!important}.t-marge{animation-delay:1.75s!important}.ticket figcaption{animation-delay:2.1s!important}
+.t-marge i{animation:tn-pastille .6s 2s cubic-bezier(.3,1.6,.5,1) both}
+.ticket{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.ticket.tn-penche{transition:transform .12s linear}
+.btn[data-tn-emplacement="haut"]{animation:tn-monte .8s .9s cubic-bezier(.2,.7,.2,1) both,tn-souffle 3.2s 2.4s ease-in-out infinite}
+}
+@keyframes tn-monte{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes tn-glisse{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes tn-coche{to{transform:scale(1)}}
+@keyframes tn-imprime{from{clip-path:inset(0 0 100% 0);transform:translateY(-24px) rotate(0deg)}to{clip-path:inset(0 0 -20px 0);transform:translateY(0) rotate(1.5deg)}}
+@keyframes tn-pastille{from{transform:scale(0)}}
+@keyframes tn-souffle{0%,100%{box-shadow:0 0 0 0 #6b422633}50%{box-shadow:0 0 0 8px #6b422600}}
+.t-vapeur{position:absolute;right:26px;top:-34px;width:34px;height:34px;color:#c9a27a}
+.t-vapeur path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:0;animation:tn-vap 3.2s ease-in-out infinite}
+.t-vapeur path:nth-child(2){animation-delay:1s}.t-vapeur path:nth-child(3){animation-delay:2s}
+@media(max-width:860px){@keyframes tn-imprime{from{clip-path:inset(0 0 100% 0);transform:translateY(-24px)}to{clip-path:inset(0 0 -20px 0);transform:none}}}
 </style>
 <script src="/assets/anim.js" defer></script></head><body>
 <header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="#outils">Les outils</a><a href="/guides/">Guides</a><a href="/connexion/" id="nav-compte">Se connecter</a></nav></header>
@@ -79,11 +129,33 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
 <div class="hero">
  <div>
   <span class="hand">Pour les coffee shops indépendants</span>
-  <h1>Combien vous coûte <em>vraiment</em> chaque tasse&nbsp;?</h1>
-  <p class="lead">Tapez vos prix d'achat : en 30 secondes, vous voyez le coût de revient de chaque boisson, votre marge, et si vous payez votre café trop cher.</p>
-  <div class="cta"><a class="btn" href="/inscription/" data-tn-emplacement="haut">Créer mon compte gratuit</a><span class="free">Gratuit · sans carte · 2 minutes</span><a class="vers-calc" href="#calc">ou essayez d'abord le calculateur ↓</a></div>
-  <p class="rassure">Vos prix ne sont montrés à aucun autre café, ni à vos fournisseurs. Données hébergées en France.</p>
+  <h1>Sachez ce que vous rapporte <em>vraiment</em> chaque tasse</h1>
+  <p class="lead">Tasse Nette est un tableau de bord gratuit : il calcule le coût et la marge de chaque boisson, et compare vos prix d'achat à ceux des cafés de votre région.</p>
+  <ul class="benefs">
+   <li><b>Le coût réel de chaque boisson</b>Café, lait, gobelet : votre marge, boisson par boisson, sans tableur.</li>
+   <li><b>Vos achats au bon prix</b>Vos prix face à ceux des cafés de votre région, pour savoir si vous payez trop cher.</li>
+   <li><b>Les hausses vues à l'avance</b>Le cours du café et votre compteur Linky, traduits en centimes par tasse.</li>
+  </ul>
+  <div class="cta"><a class="btn" href="/inscription/" data-tn-emplacement="haut">Créer mon compte gratuit</a><a class="vers-essai" href="#calc">Essayer le calculateur</a></div>
+  <p class="rassure">Gratuit, sans carte bancaire. Vos prix ne sont montrés à aucun autre café, ni à vos fournisseurs. Données hébergées en France.</p>
  </div>
+ <figure class="ticket" aria-label="Exemple : coût d'un cappuccino vendu 4,20 €">
+  <svg class="t-vapeur" viewBox="0 0 34 34" aria-hidden="true"><path d="M9 30c-3-5 3-7 0-12"/><path d="M17 30c-3-5 3-7 0-12"/><path d="M25 30c-3-5 3-7 0-12"/></svg><div class="t-haut"><span>Cappuccino</span><small>vendu 4,20 € TTC</small></div>
+  <ul>
+   <li><span>Café · 18 g</span><b>0,34 €</b></li>
+   <li><span>Lait · 15 cl</span><b>0,16 €</b></li>
+   <li><span>Gobelet</span><b>0,06 €</b></li>
+  </ul>
+  <div class="t-tot"><span>Coût de la tasse</span><b>0,56 €</b></div>
+  <div class="t-marge"><span>Marge</span><b>3,26 €</b><i>85 %</i></div>
+  <figcaption>Exemple, prix d'achat moyens HT</figcaption>
+ </figure>
+</div>
+
+<section class="s essai" id="essai">
+ <span class="hand">Essayez tout de suite</span>
+ <h2>Faites le calcul avec vos prix</h2>
+ <p>Trente secondes, sans compte : changez les prix et voyez votre marge.</p>
  <div class="calc" id="calc">
   <h2>Le calculateur</h2><p>Prix hors taxe, tels qu'ils figurent sur vos factures.</p>
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="cout">Coût par boisson</button><button role="tab" aria-selected="false" data-t="achat">Mon prix du café</button></div>
@@ -113,7 +185,7 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
    <small>Compte gratuit, sans carte bancaire. Vos prix restent privés.</small>
   </div>
  </div>
-</div>
+</section>
 
 <section class="s" id="outils">
  <span class="hand">Tout est gratuit</span>
@@ -199,4 +271,14 @@ if(matchMedia('(max-width:860px)').matches){const colle=$('colle'),cta=document.
 try{if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))){$('nav-compte').textContent='Mon espace';$('nav-compte').href='/espace/'}}catch(e){}
 </script>
 <script src="/assets/question.js" defer></script>
-</body></html>
+<script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var t=document.querySelector('.ticket');if(!t||!matchMedia('(hover:hover)').matches)return;
+var box=t.parentElement;t.addEventListener('animationend',function(e){if(e.target===t)t.style.animation='none';});
+box.addEventListener('mousemove',function(e){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+t.classList.add('tn-penche');t.style.transform='perspective(900px) rotateY('+(x*8).toFixed(2)+'deg) rotateX('+(-y*6).toFixed(2)+'deg) rotate(1.5deg)';});
+box.addEventListener('mouseleave',function(){t.classList.remove('tn-penche');t.style.transform='';});
+// la marge « tombe » en comptant quand le ticket est imprimé
+var b=t.querySelector('.t-marge b'),fin=3.26;setTimeout(function(){var t0=performance.now();(function pas(n){var p=Math.min(1,(n-t0)/900),v=fin*(1-Math.pow(1-p,3));b.textContent=v.toFixed(2).replace('.',',')+' €';if(p<1)requestAnimationFrame(pas)})(t0)},1750);
+})();
+</script></body></html>
