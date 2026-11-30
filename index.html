@@ -49,6 +49,30 @@
 .bar{position:relative;height:12px;border-radius:999px;background:linear-gradient(90deg,#cfdcc0,#efe0c4 45%,#f0cdb9);margin:18px 0 26px}
 .bar i{position:absolute;top:-5px;width:4px;height:22px;border-radius:2px;background:var(--coffee);transform:translateX(-50%)}
 .bar small{position:absolute;top:18px;font-size:11.5px;color:var(--soft);transform:translateX(-50%);white-space:nowrap}
+.va{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center;margin-top:26px}@media(max-width:900px){.va{grid-template-columns:1fr}}
+.va-liste{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.va-liste li{display:grid;grid-template-columns:40px 1fr;gap:4px 14px}
+.va-liste .ic{grid-row:span 2;width:40px;height:40px;border-radius:12px;background:var(--paper);display:grid;place-items:center;color:var(--coffee);box-shadow:0 1px 0 var(--line)}
+.va-liste .ic svg{width:20px;height:20px}.va-liste b{font-size:16.5px}.va-liste span{color:var(--soft);font-size:15px;line-height:1.45}
+.perso{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.perso input{flex:1 1 180px;max-width:260px;padding:9px 12px;font-size:15px}
+.teintes{display:flex;gap:8px;flex:none}@media(max-width:480px){.perso input{max-width:none;flex-basis:100%}}.teintes button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0;background:var(--t)}
+.teintes button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.tdb{--m:#6b4226;--m2:#d39a5c;background:#fffdf8;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(58,40,29,.6),0 1px 0 var(--line);font-variant-numeric:tabular-nums;transition:--m .4s}
+.tdb-haut{background:var(--m);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px;transition:background .45s}
+.tdb-logo{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--m);display:grid;place-items:center;font:700 16px Fraunces,Georgia,serif;transition:color .45s;flex:none}
+.tdb-haut b{font:700 19px Fraunces,Georgia,serif;display:block;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tdb-haut small{opacity:.8;font-size:12.5px;white-space:nowrap}@media(max-width:480px){.tdb-haut .live{display:none}}
+.tdb-haut .live{margin-left:auto;font-size:11.5px;background:#ffffff26;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.tdb-corps{padding:16px 18px 18px;display:grid;gap:12px}
+.tdb-k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:520px){.tdb-k{grid-template-columns:1fr 1fr}}
+.tdb-k div{background:#f6ede0;border-radius:12px;padding:10px}.tdb-k b{display:block;font:700 19px Fraunces,Georgia,serif;color:var(--m);transition:color .45s}.tdb-k span{font-size:11.5px;color:var(--soft)}
+.tdb-bas{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}@media(max-width:520px){.tdb-bas{grid-template-columns:1fr}}
+.tdb-carte{border:1px solid #efdfc8;border-radius:14px;padding:12px 14px}.tdb-carte h4{margin:0 0 10px;font:600 13px Inter,sans-serif;color:var(--soft)}
+.tdb-barres{display:flex;align-items:flex-end;gap:7px;height:86px}.tdb-barres i{flex:1;border-radius:6px 6px 2px 2px;background:var(--m2);opacity:.85;transition:background .45s,height .6s cubic-bezier(.2,.7,.2,1)}.tdb-barres i:last-child{background:var(--m);opacity:1}
+.jours{display:flex;gap:7px;margin-top:5px}.jours span{flex:1;text-align:center;font-size:10.5px;color:var(--soft)}
+.tdb-top{list-style:none;margin:0;padding:0;font-size:13.5px}.tdb-top li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #eadac4}.tdb-top li:last-child{border:0}.tdb-top em{font-style:normal;color:var(--terra);font-size:12px}
+.va-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.va-note{font-size:12.5px;color:var(--soft);margin:10px 0 0}
 section.s{padding:56px 0;border-top:1px solid var(--line)}
 section.s h2{font-size:clamp(28px,4vw,38px);margin:6px 0 12px}section.s>p{color:var(--soft);max-width:62ch}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:24px}
@@ -190,6 +214,40 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
  </div>
 </section>
 
+<section class="s" id="valeur">
+ <span class="hand">Ce que nous faisons pour vous</span>
+ <h2>Vos chiffres, sans y passer vos soirées</h2>
+ <p>Un logiciel de caisse vous dit ce que vous vendez. Tasse Nette vous dit ce que chaque vente vous rapporte, une fois payés le café, le lait, le gobelet et l'électricité.</p>
+ <div class="va">
+  <ul class="va-liste">
+   <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><b>Nous faisons le calcul à votre place</b><span>Envoyez-nous votre carte : nous lisons vos recettes et vos prix d'achat, et vous recevez votre fiche sous 48 h.</span></li>
+   <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span><b>Vos ventes, à jour tout seuls</b><span>Relié à votre caisse SumUp et à votre compteur Linky : marge du jour, boissons les plus rentables, électricité réelle de la machine.</span></li>
+   <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Les hausses vues à l'avance</b><span>Quand le café ou le lait augmentent, nous vous montrons ce que ça change sur chaque tasse, et à partir de quel prix réagir.</span></li>
+   <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><b>Un tableau de bord à votre image</b><span>Votre nom, votre logo, vos couleurs : un outil qui ressemble à votre café, à ouvrir sur le téléphone derrière le comptoir.</span></li>
+  </ul>
+  <div>
+   <div class="perso"><input id="tdb-nom" maxlength="40" placeholder="Le nom de votre café" aria-label="Le nom de votre café"><div class="teintes" role="group" aria-label="Couleur du tableau de bord">
+    <button type="button" style="--t:#6b4226" data-m="#6b4226" data-m2="#d39a5c" aria-pressed="true" aria-label="Brun espresso"></button>
+    <button type="button" style="--t:#3f5a46" data-m="#3f5a46" data-m2="#9db59a" aria-pressed="false" aria-label="Vert sauge"></button>
+    <button type="button" style="--t:#24364f" data-m="#24364f" data-m2="#8fa6c4" aria-pressed="false" aria-label="Bleu nuit"></button>
+    <button type="button" style="--t:#b4553a" data-m="#b4553a" data-m2="#ebb196" aria-pressed="false" aria-label="Terracotta"></button>
+   </div></div>
+   <div class="tdb" id="tdb" aria-label="Exemple de tableau de bord personnalisé">
+    <div class="tdb-haut"><span class="tdb-logo" id="tdb-logo">VC</span><div style="min-width:0"><b id="tdb-titre">Votre café</b><small>Aujourd'hui · mis à jour à 16 h 42</small></div><span class="live">● En direct</span></div>
+    <div class="tdb-corps">
+     <div class="tdb-k"><div><b>412 €</b><span>marge du jour</span></div><div><b>168</b><span>boissons vendues</span></div><div><b>0,57 €</b><span>coût moyen / tasse</span></div><div><b>1,4 c</b><span>électricité / tasse</span></div></div>
+     <div class="tdb-bas">
+      <div class="tdb-carte"><h4>Marge des 7 derniers jours</h4><div class="tdb-barres"><i style="height:58%"></i><i style="height:66%"></i><i style="height:49%"></i><i style="height:72%"></i><i style="height:88%"></i><i style="height:96%"></i><i style="height:80%"></i></div><div class="jours"><span>mar</span><span>mer</span><span>jeu</span><span>ven</span><span>sam</span><span>dim</span><span>auj</span></div></div>
+      <div class="tdb-carte"><h4>À surveiller</h4><ul class="tdb-top"><li><span>Mocha</span><em>marge 81 %</em></li><li><span>Chai latte</span><em>marge 83 %</em></li><li><span>Café en grains</span><em>+4 % ce mois</em></li></ul></div>
+     </div>
+    </div>
+   </div>
+   <p class="va-note">Exemple avec des chiffres fictifs. Tapez le nom de votre café et choisissez une couleur.</p>
+  </div>
+ </div>
+ <div class="va-cta"><a class="btn" href="/ma-fiche/" data-tn-emplacement="valeur">Commencer par ma fiche gratuite</a><a class="vers-essai" href="mailto:amouremilien@gmail.com?subject=Mon%20tableau%20de%20bord%20Tasse%20Nette&amp;body=Bonjour%2C%0A%0ANom%20du%20caf%C3%A9%20%3A%20%0AVille%20%3A%20%0A" data-tn-emplacement="valeur_tdb">Demander mon tableau de bord personnalisé</a></div>
+</section>
+
 <section class="s" id="outils">
  <span class="hand">Tout est gratuit</span>
  <h2>Les outils de votre compte</h2>
@@ -272,6 +330,14 @@ if(matchMedia('(max-width:860px)').matches){const colle=$('colle'),cta=document.
  const maj=()=>{tic=0;const h=innerHeight,f=document.activeElement;colle.classList.toggle('on',cta.getBoundingClientRect().bottom<0&&$('calc').getBoundingClientRect().bottom<0&&fin.getBoundingClientRect().top>h&&!document.getElementById('tn-cookies')&&!(f&&/INPUT|SELECT|TEXTAREA/.test(f.tagName)))};
  addEventListener('scroll',()=>{if(!tic)tic=requestAnimationFrame(maj)},{passive:true})}
 try{if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))){$('nav-compte').textContent='Mon espace';$('nav-compte').href='/espace/'}}catch(e){}
+</script>
+<script>
+(function(){var nom=document.getElementById('tdb-nom'),t=document.getElementById('tdb-titre'),l=document.getElementById('tdb-logo'),d=document.getElementById('tdb');if(!nom)return;
+function ini(v){var m=v.replace(/^(le|la|les|l'|café|cafe|coffee)\s+/i,'').split(/\s+/).filter(Boolean);return ((m[0]||'V')[0]+((m[1]||m[0]||'C')[m[1]?0:1]||'')).toUpperCase()}
+nom.addEventListener('input',function(){var v=nom.value.trim();t.textContent=v||'Votre café';l.textContent=v?ini(v):'VC'});
+nom.addEventListener('change',function(){if(nom.value.trim())tnEvent('tdb_perso',{type:'nom'})});
+document.querySelectorAll('.teintes button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.teintes button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});d.style.setProperty('--m',b.dataset.m);d.style.setProperty('--m2',b.dataset.m2);tnEvent('tdb_perso',{type:'couleur'})})});
+})();
 </script>
 <script src="/assets/question.js" defer></script>
 <script>
