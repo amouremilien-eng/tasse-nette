@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche de rentabilité de votre carte, gratuite · Tasse Nette</title>
+<meta name="description" content="Coffee shops indépendants : entrez vos boissons et vos prix de vente, obtenez en 5 minutes le coût et la marge de chacune, les 3 moins rentables avec un prix conseillé, et le coût en électricité d'une tasse. Gratuit.">
+<link rel="canonical" href="https://www.tassenette.fr/ma-fiche/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Tasse Nette">
+<meta property="og:title" content="La fiche de rentabilité de votre carte, en 5 minutes"><meta property="og:description" content="Coût et marge de chaque boisson, les 3 moins rentables avec un prix conseillé, l'électricité par tasse. Gratuit.">
+<meta property="og:url" content="https://www.tassenette.fr/ma-fiche/"><meta property="og:image" content="https://www.tassenette.fr/assets/og.png">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/compte.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script src="/assets/compte.js"></script>
+<script src="/assets/suivi.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.intro{max-width:720px;padding:18px 0 30px}
+.intro h1{font-size:clamp(34px,5.4vw,54px);margin:8px 0 14px;letter-spacing:-.01em}.intro h1 em{color:var(--crema-t);font-weight:500}
+.intro p{font-size:18px;color:var(--soft);margin:0;max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;color:var(--soft)}
+.chips b{color:var(--coffee)}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:28px;align-items:start;padding-bottom:64px}
+@media(max-width:940px){.plan{grid-template-columns:1fr}}
+.etape{background:var(--paper);border-radius:24px;padding:22px 22px 20px;margin-bottom:18px;box-shadow:0 1px 0 var(--line)}
+.etape>header{display:flex;gap:14px;align-items:baseline;margin-bottom:4px}
+.etape .no{font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1;color:var(--crema-t);min-width:22px}
+.etape h2{font-size:22px;margin:0}.etape .sous{margin:2px 0 14px 36px;font-size:14px;color:var(--soft)}
+.nomcafe{margin:0 0 14px}.nomcafe label{margin-top:0}
+.ligne{display:grid;grid-template-columns:auto minmax(0,1fr) 104px 34px;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.ligne:first-of-type{border-top:0}
+.ligne .nm{font-weight:500;font-size:15px;line-height:1.25}.ligne .nm small{display:block;font-weight:400;font-size:12.5px;color:var(--soft)}
+.ligne input.nom{padding:8px 10px;font-size:15px}
+.ligne.off .nm,.ligne.off .px{opacity:.42}
+.px{position:relative}.px input{padding:9px 26px 9px 10px;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.px::after{content:"€";position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--soft);font-size:14px;pointer-events:none}
+.tg{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:999px;background:#e6d6bf;position:relative;cursor:pointer;margin:0;padding:0;border:0;transition:background .25s}
+.tg::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.tg:checked{background:var(--coffee)}.tg:checked::after{transform:translateX(18px)}
+.tg:focus-visible{outline:2px solid var(--crema);outline-offset:2px}
+.rec{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--coffee);display:grid;place-items:center;padding:0}
+.rec[aria-expanded=true]{background:#efe3cf}
+.rec svg{width:16px;height:16px}
+.detail{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#f6ede0;border-radius:14px;padding:4px 12px 12px}
+.detail label{font-size:12px;margin:8px 0 4px}.detail input{padding:8px 10px;font-size:14.5px}
+.ajout{margin-top:10px;border:1.5px dashed var(--line);background:none;border-radius:14px;width:100%;padding:11px;font:600 14.5px Inter,sans-serif;color:var(--coffee);cursor:pointer}
+.ajout:hover{border-color:var(--crema);background:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:480px){.g3{grid-template-columns:1fr 1fr}.ligne{grid-template-columns:auto minmax(0,1fr) 92px 34px;gap:8px}}
+.etape label{font-size:12.5px;margin:12px 0 5px}.etape select,.etape .g2 input,.etape .g3 input{padding:10px 12px;font-size:15px}
+.note-h{font-size:12.5px;color:var(--soft);margin:12px 0 0;line-height:1.45}
+.colonne-fiche{position:sticky;top:86px}
+@media(max-width:940px){.colonne-fiche{position:static}}
+.fiche{background:#fffdf8;border-radius:6px;padding:28px 28px 24px;box-shadow:0 30px 60px -36px rgba(58,40,29,.6),0 1px 0 var(--line);position:relative;font-variant-numeric:tabular-nums}
+.fiche::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,var(--coffee) 0 18px,var(--crema) 18px 36px);opacity:.9}
+.f-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:1.5px dashed #e3cfb4;padding-bottom:14px}
+.f-tete .hand{font-size:21px}.f-tete h2{font-size:26px;margin:2px 0 0;color:var(--coffee)}
+.f-tete small{color:var(--soft);font-size:12.5px;text-align:right;white-space:nowrap}
+.tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 18px}
+.tuiles div{background:#f6ede0;border-radius:14px;padding:11px 8px;text-align:center}
+.tuiles b{display:block;font-family:Fraunces,Georgia,serif;font-size:24px;color:var(--coffee)}.tuiles span{font-size:11.5px;color:var(--soft);line-height:1.3;display:block}
+.f-titre{font-family:Fraunces,Georgia,serif;font-size:18px;margin:0 0 8px;color:var(--ink)}
+.prio{display:grid;gap:8px;margin:0 0 20px;padding:0;counter-reset:p}
+.prio li{list-style:none;counter-increment:p;display:grid;grid-template-columns:30px 1fr auto;gap:4px 10px;align-items:center;background:#fff;border:1px solid #efdfc8;border-radius:14px;padding:11px 14px}
+.prio li::before{content:counter(p);font-family:Fraunces,Georgia,serif;font-size:22px;color:var(--terra);grid-row:span 2}
+.prio .n{font-weight:600}.prio .q{font-size:12.5px;color:var(--soft);grid-column:2}
+.prio .cons{grid-column:3;grid-row:1/span 2;text-align:right;font-size:13px;color:var(--soft);line-height:1.35}
+.prio .cons s{color:var(--soft)}.prio .cons b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--coffee)}
+.prio .cons em{font-style:normal;color:var(--ok);font-weight:600}
+.prio .ok{font-style:normal;color:var(--ok);font-weight:600;font-size:13px}
+.tab{width:100%;border-collapse:collapse;font-size:14px}
+.tab th{font-weight:600;font-size:12px;color:var(--soft);text-align:right;padding:0 6px 6px;border-bottom:1px solid var(--line)}.tab th:first-child{text-align:left;padding-left:0}
+.tab td{padding:8px 6px;text-align:right;border-bottom:1px dashed #eadac4}.tab td:first-child{text-align:left;padding-left:0;font-weight:500}
+.tab tr.bas td:first-child{color:var(--terra)}
+.jauge{display:inline-block;width:46px;height:6px;border-radius:999px;background:#efe3cf;vertical-align:middle;margin-left:6px;overflow:hidden}
+.jauge i{display:block;height:100%;border-radius:999px;background:var(--coffee);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+tr.bas .jauge i{background:var(--terra)}
+.hyp{margin:14px 0 0;font-size:11.5px;color:var(--soft);line-height:1.5}
+.vide{color:var(--soft);font-size:14px;padding:14px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.garder{background:var(--coffee);color:#fff3e3;border-radius:24px;padding:22px 22px 20px;margin-top:18px}
+.garder .hand{color:#f2c79a;font-size:22px}.garder h3{color:#fff3e3;font-size:22px;margin:2px 0 6px}.garder>p{margin:0 0 6px;font-size:14px;color:#ecd9c2}
+.garder label{color:#fff3e3;font-size:12.5px;margin:12px 0 5px}.garder input,.garder select{padding:10px 12px;font-size:15px;border-color:transparent}
+.garder .check{color:#ecd9c2;font-size:12.5px;margin-top:12px}.garder .check a{color:#fff3e3}
+.garder .btn{background:#fff3e3;color:var(--coffee);margin-top:14px;width:100%}
+.garder .msg{margin-top:12px}
+.compte-ok{display:none;background:#e5ecdc;color:var(--ok);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:14px}.compte-ok.on{display:block}
+.preparer{margin-top:14px;font-size:14px;color:var(--soft);text-align:center}
+footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){
+.intro>*{opacity:0;animation:tn-monte .8s cubic-bezier(.2,.7,.2,1) forwards}.intro>:nth-child(2){animation-delay:.12s}.intro>:nth-child(3){animation-delay:.24s}.intro>:nth-child(4){animation-delay:.36s}
+.fiche{animation:tn-imprime 1s .3s cubic-bezier(.2,.8,.2,1) both}
+.prio li{animation:tn-monte .5s cubic-bezier(.2,.7,.2,1) both}.prio li:nth-child(2){animation-delay:.08s}.prio li:nth-child(3){animation-delay:.16s}
+.detail{animation:tn-ouvre .35s cubic-bezier(.2,.7,.2,1)}
+}
+@keyframes tn-monte{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes tn-imprime{from{clip-path:inset(0 0 100% 0);transform:translateY(-18px)}to{clip-path:inset(0 0 -40px 0);transform:none}}
+@keyframes tn-ouvre{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media print{
+@page{margin:14mm}
+body{background:#fff}header.top,.intro,.colonne-saisie,.actions,.garder,.preparer,footer,.compte-ok,#tn-cookies{display:none!important}
+.plan{display:block;padding:0}.colonne-fiche{position:static}
+.fiche{box-shadow:none;animation:none!important;padding:0}.fiche::before{display:none}.prio li{animation:none!important;break-inside:avoid}
+.tuiles div,.prio li{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<script src="/assets/anim.js" defer></script></head><body>
+<header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="/#outils">Les outils</a><a href="/guides/">Guides</a><a href="/connexion/" id="nav-compte">Se connecter</a></nav></header>
+<main class="wrap">
+<div class="intro">
+ <span class="hand">Gratuit, sans compte, 5 minutes</span>
+ <h1>La fiche de rentabilité de <em>votre carte</em></h1>
+ <p>Cochez vos boissons, entrez vos prix de vente : la fiche se remplit à mesure. Café, lait, gobelet et électricité de la machine sont estimés d'après les prix moyens du marché, et vous pouvez mettre les vôtres.</p>
+ <div class="chips"><span><b>1.</b> Coût et marge de chaque boisson</span><span><b>2.</b> Les 3 moins rentables, avec un prix conseillé</span><span><b>3.</b> L'électricité d'une tasse</span></div>
+</div>
+
+<div class="plan">
+<div class="colonne-saisie">
+ <section class="etape" aria-labelledby="e1">
+  <header><span class="no">1</span><h2 id="e1">Votre carte</h2></header>
+  <p class="sous">Les prix affichés sont des exemples : remplacez-les par les vôtres, toutes taxes comprises.</p>
+  <div class="nomcafe"><label for="cafe">Nom de votre café <span style="font-weight:400;color:var(--soft)">(facultatif)</span></label><input id="cafe" maxlength="120" autocomplete="organization" placeholder="Par exemple : Le Comptoir"></div>
+  <div id="liste"></div>
+  <button type="button" class="ajout" id="ajout">+ Ajouter une boisson de votre carte</button>
+ </section>
+
+ <section class="etape" aria-labelledby="e2">
+  <header><span class="no">2</span><h2 id="e2">Vos prix d'achat</h2></header>
+  <p class="sous">Facultatif. Sans réponse, nous prenons les prix moyens de nos guides, hors taxe.</p>
+  <div class="g3">
+   <div><label for="pc">Café (€/kg)</label><input id="pc" type="number" inputmode="decimal" step="0.1" min="0" value="19"></div>
+   <div><label for="pl">Lait (€/L)</label><input id="pl" type="number" inputmode="decimal" step="0.01" min="0" value="1.05"></div>
+   <div><label for="pg">Gobelet + couvercle</label><input id="pg" type="number" inputmode="decimal" step="0.01" min="0" value="0.06"></div>
+  </div>
+  <label for="emp">Vos clients boivent…</label>
+  <select id="emp"><option value="1">Surtout à emporter</option><option value="0.5" selected>Moitié sur place, moitié à emporter</option><option value="0.1">Surtout sur place</option></select>
+ </section>
+
+ <section class="etape" aria-labelledby="e3">
+  <header><span class="no">3</span><h2 id="e3">Votre machine</h2></header>
+  <p class="sous">Pour l'électricité. Une machine consomme surtout pour rester chaude, servie ou non.</p>
+  <div class="g2">
+   <div><label for="mach">Machine espresso</label><select id="mach"><option value="7">1 groupe</option><option value="13.1" selected>2 groupes</option><option value="18">3 groupes</option></select></div>
+   <div><label for="tj">Boissons servies par jour</label><input id="tj" type="number" inputmode="numeric" step="10" min="1" value="150"></div>
+  </div>
+  <label for="kwh">Prix du kWh (€ HT)</label><input id="kwh" type="number" inputmode="decimal" step="0.001" min="0" value="0.1624">
+  <p class="note-h">Par défaut : 13,1 kWh par jour pour une deux groupes (mesures de terrain) et le tarif réglementé pro de 2026. Votre prix exact est sur votre facture. <a href="/guides/consommation-electrique-machine-espresso/">D'où viennent ces chiffres</a></p>
+ </section>
+</div>
+
+<div class="colonne-fiche">
+ <article class="fiche" id="fiche" aria-live="polite">
+  <div class="f-tete"><div><span class="hand">Fiche de rentabilité</span><h2 id="f-nom">Votre café</h2></div><small id="f-date"></small></div>
+  <div class="tuiles">
+   <div><b id="t-marge">–</b><span>marge moyenne par boisson</span></div>
+   <div><b id="t-taux">–</b><span>du prix HT vous reste, en moyenne</span></div>
+   <div><b id="t-elec">–</b><span>d'électricité par tasse</span></div>
+  </div>
+  <h3 class="f-titre">À revoir en priorité</h3>
+  <ol class="prio" id="prio"></ol>
+  <h3 class="f-titre">Toute votre carte</h3>
+  <div class="tablewrap"><table class="tab"><thead><tr><th>Boisson</th><th>Prix TTC</th><th>Coût</th><th>Marge</th><th>Marge %</th></tr></thead><tbody id="tab"></tbody></table></div>
+  <p class="hyp" id="hyp"></p>
+ </article>
+ <div class="actions"><button type="button" class="btn light" id="pdf">Enregistrer en PDF</button><span class="free">Rien n'est envoyé tant que vous ne le demandez pas</span></div>
+ <div class="compte-ok" id="compte-ok"></div>
+
+ <form class="garder" id="f" novalidate>
+  <span class="hand">Pour la garder</span>
+  <h3>Recevez votre fiche par e-mail</h3>
+  <p>Vous recevez un lien qui rouvre votre fiche, enregistrée dans un compte Tasse Nette gratuit. Pas de mot de passe, pas de publicité.</p>
+  <div class="g2">
+   <div><label for="g-nom">Nom du café</label><input id="g-nom" required minlength="2" maxlength="120" autocomplete="organization"></div>
+   <div><label for="dep">Département</label><select id="dep" required></select></div>
+  </div>
+  <label for="email">E-mail</label><input id="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false">
+  <input id="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <label class="check"><input id="ok" type="checkbox" required> <span>J'accepte que Tasse Nette conserve ma fiche et les données de mon café. Mes prix ne sont montrés à personne : <a href="/confidentialite/">confidentialité</a>.</span></label>
+  <button class="btn" id="go">Recevoir ma fiche</button>
+  <div id="msg" class="msg" role="status"></div>
+ </form>
+ <p class="preparer">Pas le temps ? <a href="mailto:amouremilien@gmail.com?subject=Ma%20fiche%20de%20rentabilit%C3%A9&amp;body=Bonjour%2C%0A%0AVoici%20le%20lien%20de%20notre%20carte%20%3A%20%0A">Envoyez-nous le lien de votre carte</a> : nous vous renvoyons la fiche sous 48 h.</p>
+</div>
+</div>
+
+<footer><a href="/">Accueil</a><a href="/cout-de-revient/">Coût de revient par boisson</a><a href="/guides/prix-de-vente-cafe-coffee-shop/">Prix de vente d'un café</a><a href="/guides/consommation-electrique-machine-espresso/">Consommation d'une machine espresso</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="#" data-tn-cookies>Gérer les cookies</a></footer>
+</main>
+<script>
+// Recettes : grammes de café, ml de lait, autres ingrédients en € HT (chocolat, concentré, thé…). Repères : /cout-de-revient/.
+const DEF = [
+ { id: 'esp', nom: 'Espresso', g: 9, ml: 0, autre: 0, prix: 2.1, on: true },
+ { id: 'all', nom: 'Café allongé / americano', g: 18, ml: 0, autre: 0, prix: 3, on: true },
+ { id: 'cor', nom: 'Cortado / noisette', g: 18, ml: 40, autre: 0, prix: 3.4, on: false },
+ { id: 'flat', nom: 'Flat white', g: 18, ml: 110, autre: 0, prix: 4, on: true },
+ { id: 'cap', nom: 'Cappuccino', g: 18, ml: 150, autre: 0, prix: 4.2, on: true },
+ { id: 'lat', nom: 'Latte', g: 18, ml: 250, autre: 0, prix: 4.5, on: true },
+ { id: 'ice', nom: 'Iced latte', g: 18, ml: 180, autre: 0, prix: 4.8, on: false },
+ { id: 'moc', nom: 'Mocha', g: 18, ml: 200, autre: 0.28, prix: 5, on: true },
+ { id: 'cho', nom: 'Chocolat chaud', g: 0, ml: 200, autre: 0.39, prix: 4.2, on: true },
+ { id: 'chai', nom: 'Chai latte', g: 0, ml: 220, autre: 0.45, prix: 4.8, on: true },
+ { id: 'mat', nom: 'Matcha latte', g: 0, ml: 220, autre: 0.3, prix: 5.2, on: false },
+ { id: 'the', nom: 'Thé', g: 0, ml: 0, autre: 0.18, prix: 3.5, on: false },
+ { id: 'cold', nom: 'Cold brew', g: 20, ml: 0, autre: 0.09, prix: 4.5, on: false }
+];
+const CLE = 'tn-fiche', TVA = 1.1, num = (v) => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) && n >= 0 ? n : 0; };
+const eur = (x) => x.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' }), pct = (x) => Math.round(x * 100) + ' %';
+const H = ['pc', 'pl', 'pg', 'emp', 'mach', 'tj', 'kwh'];
+let B = DEF.map((b) => ({ ...b })), compteur = 0, session = null, majLe = 0;
+
+function lire() { try { return JSON.parse(localStorage.getItem(CLE)); } catch (e) { return null; } }
+function etat() { const h = {}; H.forEach((k) => h[k] = $(k).value); return { v: 1, cafe: $('cafe').value.trim(), boissons: B, h, le: majLe || Date.now() }; }
+function appliquer(s) { if (!s || !Array.isArray(s.boissons)) return; B = s.boissons.slice(0, 40).map((b) => ({ id: String(b.id).slice(0, 20), nom: String(b.nom || '').slice(0, 60), g: num(b.g), ml: num(b.ml), autre: num(b.autre), prix: num(b.prix), on: !!b.on, perso: !!b.perso }));
+ $('cafe').value = s.cafe || ''; H.forEach((k) => { if (s.h && s.h[k] != null) $(k).value = s.h[k]; }); majLe = s.le || 0; }
+function sauver() { majLe = Date.now(); try { localStorage.setItem(CLE, JSON.stringify(etat())); } catch (e) {} }
+
+const ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+function recette(b) { const p = []; if (b.g) p.push(b.g + ' g de café'); if (b.ml) p.push(b.ml + ' ml de lait'); if (b.autre) p.push('autres ' + eur(b.autre)); return p.join(' · ') || 'recette à préciser'; }
+function dessiner() {
+ $('liste').innerHTML = B.map((b, i) => `<div class="ligne${b.on ? '' : ' off'}" data-i="${i}">
+  <input type="checkbox" class="tg" data-k="on" ${b.on ? 'checked' : ''} aria-label="${esc(b.nom || 'Boisson')} est à la carte">
+  <div class="nm">${b.perso ? `<input class="nom" data-k="nom" value="${esc(b.nom)}" placeholder="Nom de la boisson" maxlength="60" aria-label="Nom de la boisson">` : esc(b.nom)}<small>${esc(recette(b))}</small></div>
+  <div class="px"><input type="number" inputmode="decimal" step="0.1" min="0" data-k="prix" value="${b.prix || ''}" aria-label="Prix de vente TTC de ${esc(b.nom || 'la boisson')}"></div>
+  <button type="button" class="rec" aria-expanded="false" aria-label="Modifier la recette de ${esc(b.nom || 'la boisson')}" title="Modifier la recette">${ICO}</button>
+ </div>`).join('');
+}
+function detail(ligne) { const i = +ligne.dataset.i, b = B[i], ouvert = ligne.nextElementSibling && ligne.nextElementSibling.classList.contains('detail');
+ document.querySelectorAll('.detail').forEach((d) => d.remove()); document.querySelectorAll('.rec').forEach((r) => r.setAttribute('aria-expanded', 'false'));
+ if (ouvert) return;
+ const d = document.createElement('div'); d.className = 'detail'; d.dataset.i = i;
+ d.innerHTML = `<div><label>Café (g)</label><input type="number" inputmode="decimal" min="0" step="1" data-k="g" value="${b.g}"></div><div><label>Lait (ml)</label><input type="number" inputmode="decimal" min="0" step="10" data-k="ml" value="${b.ml}"></div><div><label>Autres (€ HT)</label><input type="number" inputmode="decimal" min="0" step="0.01" data-k="autre" value="${b.autre}"></div>`;
+ ligne.after(d); ligne.querySelector('.rec').setAttribute('aria-expanded', 'true'); d.querySelector('input').focus(); }
+
+function calculer() {
+ const pc = num($('pc').value), pl = num($('pl').value), pg = num($('pg').value), emp = num($('emp').value), tj = Math.max(1, num($('tj').value) || 1);
+ const elec = num($('mach').value) * num($('kwh').value) / tj;
+ const L = B.filter((b) => b.on && b.prix > 0).map((b) => { const mat = b.g * pc / 1000 + b.ml * pl / 1000 + b.autre + pg * emp, cout = mat + elec, ht = b.prix / TVA, marge = ht - cout;
+  return { ...b, cout, ht, marge, taux: ht ? marge / ht : 0, ratio: ht ? cout / ht : 1 }; });
+ $('f-nom').textContent = $('cafe').value.trim() || 'Votre café';
+ $('t-elec').textContent = (elec * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' c';
+ if (!L.length) { $('t-marge').textContent = '–'; $('t-taux').textContent = '–'; $('prio').innerHTML = '<li class="vide" style="display:block;border:0;background:none">Cochez au moins une boisson et indiquez son prix.</li>'; $('tab').innerHTML = ''; return hyp(pc, pl, pg, emp, elec); }
+ const moy = (a, f) => a.reduce((s, x) => s + f(x), 0) / a.length;
+ bump('t-marge', eur(moy(L, (x) => x.marge))); bump('t-taux', pct(moy(L, (x) => x.taux)));
+ const tri = [...L].sort((a, b) => a.taux - b.taux), bas = tri.slice(0, Math.min(3, L.length)), reste = tri.slice(bas.length);
+ const cible = Math.min(0.2, reste.length ? moy(reste, (x) => x.ratio) : 0.2);
+ $('prio').innerHTML = bas.map((x) => { const conseil = Math.min(Math.ceil(x.cout / cible * TVA * 10 - 1e-9) / 10, Math.round((x.prix + 0.5) * 10) / 10), gain = conseil / TVA - x.ht;
+  const droite = conseil > x.prix + 0.04 ? `<s>${eur(x.prix)}</s> → conseillé<b>${eur(conseil)}</b><em>+${eur(gain)} par tasse</em>` : '<i class="ok">Prix cohérent<br>avec votre carte</i>';
+  return `<li><span class="n">${esc(x.nom || 'Boisson')}</span><span class="cons">${droite}</span><span class="q">coût ${eur(x.cout)} · marge ${pct(x.taux)}</span></li>`; }).join('');
+ const ids = new Set(bas.map((x) => x.id));
+ $('tab').innerHTML = tri.slice().reverse().map((x) => `<tr class="${ids.has(x.id) && L.length > 3 ? 'bas' : ''}"><td>${esc(x.nom || 'Boisson')}</td><td>${eur(x.prix)}</td><td>${eur(x.cout)}</td><td>${eur(x.marge)}</td><td>${pct(x.taux)}<span class="jauge"><i style="width:${Math.max(0, Math.min(100, x.taux * 100))}%"></i></span></td></tr>`).join('');
+ hyp(pc, pl, pg, emp, elec, cible);
+}
+function hyp(pc, pl, pg, emp, elec, cible) {
+ $('hyp').textContent = `Hypothèses : café ${eur(pc)}/kg, lait ${eur(pl)}/L, gobelet ${eur(pg)} sur ${Math.round(emp * 100)} % des ventes, électricité ${(elec * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} c par tasse (${$('mach').selectedOptions[0].text.toLowerCase()}, ${num($('tj').value)} boissons par jour). Marges calculées sur le prix hors TVA (10 %), hors loyer et main-d'œuvre.` + (cible ? ` Prix conseillé : celui qui aligne la boisson sur la marge du reste de votre carte (coût au plus ${pct(cible)} du prix HT), arrondi aux 10 centimes et limité à 50 centimes de hausse à la fois.` : '');
+}
+const vus = {};
+function bump(id, txt) { const e = $(id); if (e.textContent !== txt) { e.textContent = txt; if (vus[id]) { e.classList.remove('tn-bump'); void e.offsetWidth; e.classList.add('tn-bump'); } vus[id] = 1; } }
+
+let premier = false, tSave = 0;
+function change() { calculer(); clearTimeout(tSave); tSave = setTimeout(() => { sauver(); if (session) synchro(); }, 600);
+ if (!premier) { premier = true; tnEvent('fiche_commencee'); } }
+$('liste').addEventListener('input', (e) => { const k = e.target.dataset.k, box = e.target.closest('[data-i]'); if (!k || !box) return; const b = B[+box.dataset.i];
+ if (k === 'on') { b.on = e.target.checked; box.classList.toggle('off', !b.on); }
+ else if (k === 'nom') b.nom = e.target.value.slice(0, 60);
+ else { b[k] = num(e.target.value); const l = box.classList.contains('detail') ? box.previousElementSibling : null; if (l) l.querySelector('small').textContent = recette(b); }
+ change(); });
+$('liste').addEventListener('click', (e) => { const r = e.target.closest('.rec'); if (r) detail(r.closest('.ligne')); });
+$('ajout').addEventListener('click', () => { B.push({ id: 'p' + Date.now().toString(36), nom: '', g: 18, ml: 0, autre: 0, prix: 4, on: true, perso: true }); dessiner(); change();
+ const l = $('liste').lastElementChild; l.querySelector('.nom').focus(); detail(l); l.querySelector('.nom').focus(); });
+['cafe', ...H].forEach((k) => $(k).addEventListener('input', change));
+$('cafe').addEventListener('change', () => { if (!$('g-nom').value) $('g-nom').value = $('cafe').value.trim(); });
+$('pdf').addEventListener('click', () => { tnEvent('fiche_pdf'); print(); });
+
+// Compte : lien magique (pas de mot de passe). La fiche voyage dans les métadonnées du compte.
+async function synchro() { if (!session) return; const { error } = await tn.auth.updateUser({ data: { fiche: etat() } }); if (error) console.warn(error.message); }
+$('f').addEventListener('submit', async (e) => {
+ e.preventDefault(); if ($('site').value) return;
+ const nom = $('g-nom').value.trim() || $('cafe').value.trim(), dep = $('dep').value, email = $('email').value.trim();
+ if (nom.length < 2) return message('Indiquez le nom de votre café.');
+ if (!dep) return message('Choisissez votre département.');
+ if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return message('Cette adresse e-mail ne semble pas valide.');
+ if (!$('ok').checked) return message('Cochez la case pour que nous puissions garder votre fiche.');
+ if (!$('cafe').value.trim()) { $('cafe').value = nom; calculer(); }
+ sauver(); $('go').disabled = true; $('go').textContent = 'Envoi…';
+ const { error } = await tn.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + '/ma-fiche/', data: Object.assign({ cafe_nom: nom, cafe_departement: dep, source: 'fiche', fiche: etat() }, window.tnOrigine ? tnOrigine() : {}) } });
+ $('go').disabled = false; $('go').textContent = 'Recevoir ma fiche';
+ if (error) return message(traduire(error));
+ tnEvent('fiche_enregistree', { departement: dep });
+ $('f').querySelectorAll('input,select,button').forEach((x) => x.disabled = true);
+ message('C\'est envoyé : ouvrez l\'e-mail reçu à ' + email + ' et cliquez sur le lien pour retrouver votre fiche. Rien reçu dans 5 minutes ? Regardez dans les indésirables.', 'ok');
+});
+
+// Démarrage : fiche locale, puis celle du compte si elle est plus récente.
+appliquer(lire()); dessiner();
+$('f-date').textContent = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+calculer(); departements($('dep'));
+(async () => {
+ const r = await tn.auth.getSession(); session = r.data.session; if (!session) return;
+ const m = session.user.user_metadata || {}, loc = lire();
+ if (m.fiche && (!loc || (m.fiche.le || 0) > (loc.le || 0))) { appliquer(m.fiche); dessiner(); calculer(); sauver(); } else if (loc) synchro();
+ $('f').style.display = 'none'; $('nav-compte').textContent = 'Mon espace'; $('nav-compte').href = '/espace/';
+ const ok = $('compte-ok'); ok.innerHTML = 'Votre fiche est enregistrée dans votre compte (' + esc(session.user.email) + ') et se met à jour à chaque modification. <a href="/espace/">Ouvrir mon espace</a>'; ok.classList.add('on');
+})();
+</script>
+</body></html>

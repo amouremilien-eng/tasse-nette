@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coût de revient d'un café et prix d'achat · Tasse Nette</title>
-<meta name="description" content="Calculez gratuitement le coût de revient de vos espressos et cappuccinos, et vérifiez si vous payez votre café en grains trop cher. Pour les coffee shops.">
+<title>Coût et marge de chaque boisson de votre carte · Tasse Nette</title>
+<meta name="description" content="Coffee shops indépendants : le coût réel de chaque boisson (café, lait, gobelet, électricité), les 3 moins rentables avec un prix conseillé. Fiche gratuite en 5 minutes.">
 <link rel="canonical" href="https://www.tassenette.fr/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Tasse Nette">
 <meta property="og:title" content="Combien vous coûte vraiment chaque tasse ?"><meta property="og:description" content="Coût de revient par boisson, prix d'achat comparés, cours du café : gratuit pour les coffee shops indépendants.">
@@ -105,7 +105,7 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
 .hero .cta{animation-delay:.9s!important}.hero .rassure{animation-delay:1s!important}
 .ticket{animation:tn-imprime 1.1s .35s cubic-bezier(.2,.8,.2,1) both}
 .ticket li,.t-tot,.t-marge,.ticket figcaption{opacity:0;animation:tn-monte .5s cubic-bezier(.2,.7,.2,1) forwards}
-.ticket li:nth-child(1){animation-delay:1.05s}.ticket li:nth-child(2){animation-delay:1.2s}.ticket li:nth-child(3){animation-delay:1.35s}
+.ticket li:nth-child(1){animation-delay:1.05s}.ticket li:nth-child(2){animation-delay:1.2s}.ticket li:nth-child(3){animation-delay:1.35s}.ticket li:nth-child(4){animation-delay:1.45s}
 .t-tot{animation-delay:1.55s!important}.t-marge{animation-delay:1.75s!important}.ticket figcaption{animation-delay:2.1s!important}
 .t-marge i{animation:tn-pastille .6s 2s cubic-bezier(.3,1.6,.5,1) both}
 .ticket{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
@@ -129,15 +129,15 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
 <div class="hero">
  <div>
   <span class="hand">Pour les coffee shops indépendants</span>
-  <h1>Sachez ce que vous rapporte <em>vraiment</em> chaque tasse</h1>
-  <p class="lead">Tasse Nette est un tableau de bord gratuit : il calcule le coût et la marge de chaque boisson, et compare vos prix d'achat à ceux des cafés de votre région.</p>
+  <h1>Le coût réel de <em>chaque boisson</em> de votre carte</h1>
+  <p class="lead">Café, lait, gobelet et électricité de la machine : entrez vos boissons et vos prix de vente, Tasse Nette vous donne en 5 minutes une fiche d'une page. Gratuite.</p>
   <ul class="benefs">
-   <li><b>Le coût réel de chaque boisson</b>Café, lait, gobelet : votre marge, boisson par boisson, sans tableur.</li>
-   <li><b>Vos achats au bon prix</b>Vos prix face à ceux des cafés de votre région, pour savoir si vous payez trop cher.</li>
-   <li><b>Les hausses vues à l'avance</b>Le cours du café et votre compteur Linky, traduits en centimes par tasse.</li>
+   <li><b>Le coût et la marge de chaque boisson</b>De l'espresso au chai latte, au centime près, avec vos prix d'achat ou nos estimations.</li>
+   <li><b>Vos 3 boissons les moins rentables</b>Avec, pour chacune, un prix de vente conseillé et ce qu'il vous rapporterait par tasse.</li>
+   <li><b>Le coût en électricité d'une tasse</b>Selon votre machine et le nombre de boissons servies chaque jour.</li>
   </ul>
-  <div class="cta"><a class="btn" href="/inscription/" data-tn-emplacement="haut">Créer mon compte gratuit</a><a class="vers-essai" href="#calc">Essayer le calculateur</a></div>
-  <p class="rassure">Gratuit, sans carte bancaire. Vos prix ne sont montrés à aucun autre café, ni à vos fournisseurs. Données hébergées en France.</p>
+  <div class="cta"><a class="btn" href="/ma-fiche/" data-tn-emplacement="haut">Faire ma fiche gratuite</a><a class="vers-essai" href="mailto:amouremilien@gmail.com?subject=Ma%20fiche%20de%20rentabilit%C3%A9&amp;body=Bonjour%2C%0A%0AVoici%20le%20lien%20de%20notre%20carte%20%3A%20%0A">Ou envoyez-nous votre carte</a></div>
+  <p class="rassure">Sans compte ni carte bancaire. Pas le temps ? Envoyez-nous le lien de votre carte : nous vous renvoyons la fiche sous 48 h.</p>
  </div>
  <figure class="ticket" aria-label="Exemple : coût d'un cappuccino vendu 4,20 €">
   <svg class="t-vapeur" viewBox="0 0 34 34" aria-hidden="true"><path d="M9 30c-3-5 3-7 0-12"/><path d="M17 30c-3-5 3-7 0-12"/><path d="M25 30c-3-5 3-7 0-12"/></svg><div class="t-haut"><span>Cappuccino</span><small>vendu 4,20 € TTC</small></div>
@@ -145,9 +145,10 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
    <li><span>Café · 18 g</span><b>0,34 €</b></li>
    <li><span>Lait · 15 cl</span><b>0,16 €</b></li>
    <li><span>Gobelet</span><b>0,06 €</b></li>
+   <li><span>Électricité machine</span><b>0,01 €</b></li>
   </ul>
-  <div class="t-tot"><span>Coût de la tasse</span><b>0,56 €</b></div>
-  <div class="t-marge"><span>Marge</span><b>3,26 €</b><i>85 %</i></div>
+  <div class="t-tot"><span>Coût de la tasse</span><b>0,57 €</b></div>
+  <div class="t-marge"><span>Marge</span><b>3,25 €</b><i>85 %</i></div>
   <figcaption>Exemple, prix d'achat moyens HT</figcaption>
  </figure>
 </div>
@@ -155,7 +156,7 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
 <section class="s essai" id="essai">
  <span class="hand">Essayez tout de suite</span>
  <h2>Faites le calcul avec vos prix</h2>
- <p>Trente secondes, sans compte : changez les prix et voyez votre marge.</p>
+ <p>Trente secondes pour une boisson. Pour toute votre carte, <a href="/ma-fiche/">faites votre fiche</a>.</p>
  <div class="calc" id="calc">
   <h2>Le calculateur</h2><p>Prix hors taxe, tels qu'ils figurent sur vos factures.</p>
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="cout">Coût par boisson</button><button role="tab" aria-selected="false" data-t="achat">Mon prix du café</button></div>
@@ -180,9 +181,9 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
   </div>
   <div class="suite" id="suite" hidden>
    <span class="hand">Et maintenant ?</span>
-   <p id="suite-t">Ce calcul porte sur une seule boisson. Avec votre compte, entrez vos prix une fois et voyez la marge de toute votre carte, recalculée quand le café ou le lait augmentent.</p>
-   <a class="btn" id="suite-b" href="/inscription/" data-tn-emplacement="calculateur_resultat">Suivre la marge de toute ma carte</a>
-   <small>Compte gratuit, sans carte bancaire. Vos prix restent privés.</small>
+   <p id="suite-t">Ce calcul porte sur une seule boisson. Faites-le pour toute votre carte en 5 minutes : coût et marge de chaque boisson, et les 3 à revoir avec un prix conseillé.</p>
+   <a class="btn" id="suite-b" href="/ma-fiche/" data-tn-emplacement="calculateur_resultat">Faire la fiche de toute ma carte</a>
+   <small id="suite-s">Gratuit, sans compte.</small>
   </div>
  </div>
 </section>
@@ -242,10 +243,10 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
 <div data-tn-question></div>
 </section>
 
-<div class="final"><h2>Vos marges, boisson par boisson,<br>sans tableur.</h2><div><a class="btn" href="/inscription/" data-tn-emplacement="bas">Créer mon compte gratuit</a><small>Deux minutes, sans carte bancaire.</small></div></div>
-<footer><a href="/cout-de-revient/">Coût de revient par boisson</a><a href="/guides/cout-de-revient-cappuccino/">Coût de revient d'un cappuccino</a><a href="/guides/prix-cafe-en-grains-professionnel/">Prix du café en grains</a><a href="/guides/prix-de-vente-cafe-coffee-shop/">Prix de vente d'un café</a><a href="/guides/prix-lait-gobelets-professionnel/">Prix du lait et des gobelets</a><a href="/guides/consommation-electrique-machine-espresso/">Consommation d'une machine espresso</a><a href="/carte/">Carte des prix</a><a href="/partenaires/">Torréfacteurs partenaires</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="#" data-tn-cookies>Gérer les cookies</a></footer>
+<div class="final"><h2>Votre carte, boisson par boisson,<br>sur une page.</h2><div><a class="btn" href="/ma-fiche/" data-tn-emplacement="bas">Faire ma fiche gratuite</a><small>Cinq minutes, sans compte.</small></div></div>
+<footer><a href="/ma-fiche/">Fiche de rentabilité</a><a href="/cout-de-revient/">Coût de revient par boisson</a><a href="/guides/cout-de-revient-cappuccino/">Coût de revient d'un cappuccino</a><a href="/guides/prix-cafe-en-grains-professionnel/">Prix du café en grains</a><a href="/guides/prix-de-vente-cafe-coffee-shop/">Prix de vente d'un café</a><a href="/guides/prix-lait-gobelets-professionnel/">Prix du lait et des gobelets</a><a href="/guides/consommation-electrique-machine-espresso/">Consommation d'une machine espresso</a><a href="/carte/">Carte des prix</a><a href="/partenaires/">Torréfacteurs partenaires</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="#" data-tn-cookies>Gérer les cookies</a></footer>
 </main>
-<div class="colle" id="colle"><span>Gratuit, sans carte.<br>Vos prix restent privés.</span><a class="btn" href="/inscription/" data-tn-emplacement="mobile_barre">Créer mon compte</a></div>
+<div class="colle" id="colle"><span>Gratuit, en 5 minutes.<br>Sans compte.</span><a class="btn" href="/ma-fiche/" data-tn-emplacement="mobile_barre">Faire ma fiche</a></div>
 <script>
 const $=id=>document.getElementById(id),eur=(x,d=2)=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d});
 const R={esp:[18,0],cap:[18,150],lat:[18,250],flat:[18,110]};
@@ -257,14 +258,14 @@ function achat(){const [lo,hi,lbl]=B[$('type').value],p=+$('pa').value||0,min=lo
  $('bar').innerHTML=`<i style="left:${x(p)}"></i><small style="left:${x(lo)}">${eur(lo)}</small><small style="left:${x(hi)}">${eur(hi)}</small>`;
  const f=`(${eur(lo)} à ${eur(hi)} le kilo)`,c='<a href="/inscription/">Créez votre compte</a> pour vous comparer aux cafés de votre département.';
  $('v2').innerHTML=!p?'':p<lo?`<b style="color:var(--ok)">Vous payez moins que la fourchette habituelle</b> pour un ${lbl} ${f}.`:p>hi?`<b style="color:var(--err)">Vous payez plus que la fourchette habituelle</b> pour un ${lbl} ${f}. ${c}`:`<b>Vous êtes dans la fourchette habituelle</b> pour un ${lbl} ${f}. ${c}`}
-const SUITE={cout:['Ce calcul porte sur une seule boisson. Avec votre compte, entrez vos prix une fois et voyez la marge de toute votre carte, recalculée quand le café ou le lait augmentent.','Suivre la marge de toute ma carte'],
- achat:["Une fourchette nationale reste large. Avec votre compte, comparez votre prix aux cafés de votre département : la médiane s'affiche dès que 5 cafés y contribuent, et votre prix n'est jamais montré.",'Comparer mon prix dans mon département']};
-function suite(t){$('suite-t').textContent=SUITE[t][0];$('suite-b').textContent=SUITE[t][1]}
+const SUITE={cout:['Ce calcul porte sur une seule boisson. Faites-le pour toute votre carte en 5 minutes : coût et marge de chaque boisson, et les 3 à revoir avec un prix conseillé.','Faire la fiche de toute ma carte','/ma-fiche/','Gratuit, sans compte.'],
+ achat:["Une fourchette nationale reste large. Avec votre compte, comparez votre prix aux cafés de votre département : la médiane s'affiche dès que 5 cafés y contribuent, et votre prix n'est jamais montré.",'Comparer mon prix dans mon département','/inscription/','Compte gratuit, sans carte bancaire. Vos prix restent privés.']};
+function suite(t){$('suite-t').textContent=SUITE[t][0];$('suite-b').textContent=SUITE[t][1];$('suite-b').href=SUITE[t][2];$('suite-s').textContent=SUITE[t][3]}
 ['pc','pl','pg','bv','pv'].forEach(i=>$(i).addEventListener('input',cout));['type','pa'].forEach(i=>$(i).addEventListener('input',achat));
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('t-cout').hidden=b.dataset.t!=='cout';$('t-achat').hidden=b.dataset.t!=='achat';suite(b.dataset.t)}));
 cout();achat();
 let tnCalc=false;document.getElementById('calc').addEventListener('input',()=>{if(!tnCalc){tnCalc=true;tnEvent('calculateur_utilise');$('suite').hidden=false;tnEvent('cta_calculateur_vu')}});
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="/inscription/"]');if(a)tnEvent('clic_inscription',{emplacement:a.dataset.tnEmplacement||(a.closest('#calc')?'calculateur':a.closest('.hero')?'haut':a.closest('.final')?'bas':'autre')})});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="/inscription/"],a[href^="/ma-fiche/"]');if(a)tnEvent(a.getAttribute('href').startsWith('/ma-fiche/')?'clic_fiche':'clic_inscription',{emplacement:a.dataset.tnEmplacement||(a.closest('#calc')?'calculateur':a.closest('.hero')?'haut':a.closest('.final')?'bas':'autre')})});
 if(matchMedia('(max-width:860px)').matches){const colle=$('colle'),cta=document.querySelector('.hero .cta'),fin=document.querySelector('.final');let tic=0;
  const maj=()=>{tic=0;const h=innerHeight,f=document.activeElement;colle.classList.toggle('on',cta.getBoundingClientRect().bottom<0&&$('calc').getBoundingClientRect().bottom<0&&fin.getBoundingClientRect().top>h&&!document.getElementById('tn-cookies')&&!(f&&/INPUT|SELECT|TEXTAREA/.test(f.tagName)))};
  addEventListener('scroll',()=>{if(!tic)tic=requestAnimationFrame(maj)},{passive:true})}
@@ -279,6 +280,6 @@ box.addEventListener('mousemove',function(e){var r=t.getBoundingClientRect(),x=(
 t.classList.add('tn-penche');t.style.transform='perspective(900px) rotateY('+(x*8).toFixed(2)+'deg) rotateX('+(-y*6).toFixed(2)+'deg) rotate(1.5deg)';});
 box.addEventListener('mouseleave',function(){t.classList.remove('tn-penche');t.style.transform='';});
 // la marge « tombe » en comptant quand le ticket est imprimé
-var b=t.querySelector('.t-marge b'),fin=3.26;setTimeout(function(){var t0=performance.now();(function pas(n){var p=Math.min(1,(n-t0)/900),v=fin*(1-Math.pow(1-p,3));b.textContent=v.toFixed(2).replace('.',',')+' €';if(p<1)requestAnimationFrame(pas)})(t0)},1750);
+var b=t.querySelector('.t-marge b'),fin=3.25;setTimeout(function(){var t0=performance.now();(function pas(n){var p=Math.min(1,(n-t0)/900),v=fin*(1-Math.pow(1-p,3));b.textContent=v.toFixed(2).replace('.',',')+' €';if(p<1)requestAnimationFrame(pas)})(t0)},1750);
 })();
 </script></body></html>
