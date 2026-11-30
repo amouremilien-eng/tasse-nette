@@ -137,6 +137,9 @@ footer{color:var(--soft);font-size:12.5px;text-align:center;margin-top:8px}
   <div class="sec"><h2>Ce qu’ils regardent</h2></div>
   <div class="card"><table><thead><tr><th>Page</th><th>Vues</th><th>Visiteurs</th><th>Temps moyen</th></tr></thead><tbody id="pages"></tbody></table></div>
 
+  <div class="sec"><h2>Les questions de la FAQ</h2><span class="hand">ce qui les intrigue</span></div>
+  <div class="card"><div class="rows" id="faq"></div></div>
+
   <div class="two">
     <div class="card"><h3>Appareils</h3><div class="rows" id="appareils"></div></div>
     <div class="card"><h3>Villes</h3><div class="rows" id="villes"></div></div>
@@ -182,6 +185,7 @@ function exemple(j) {
     villes: [['Paris', .31], ['Lyon', .09], ['Nevers', .07], ['Bourges', .06], ['Tours', .06], ['Bordeaux', .05], ['Nantes', .04], ['Toulouse', .04]].map(([v, p]) => [v, Math.round(s * p)]),
     funnel: [s, Math.round(s * .48), Math.round(s * .09), Math.round(s * .021)],
     types: { nouveaux: { sessions: Math.round(s * .72), visiteurs: Math.round(s * .7), engagement: .55, duree: 88, funnel: [Math.round(s * .72), Math.round(s * .31), Math.round(s * .05), Math.round(s * .011)] }, connus: { sessions: Math.round(s * .28), visiteurs: Math.round(s * .12), engagement: .74, duree: 146, funnel: [Math.round(s * .28), Math.round(s * .17), Math.round(s * .04), Math.round(s * .01)] } },
+    faq: [['Combien coûte un espresso à produire ?', .09], ['Si c’est gratuit, comment Tasse Nette gagne-t-il sa vie ?', .06], ['Mes prix d’achat sont-ils visibles par d’autres cafés ?', .05], ['Tasse Nette est-il vraiment gratuit ?', .04], ['Quel prix pour le café en grains quand on est un coffee shop ?', .03]].map(([q, p]) => ({ question: q, ouvertures: Math.round(s * p), visiteurs: Math.round(s * p * .85) })),
     conversionsParCanal: { 'Organic Search': Math.round(s * .011), 'Direct': Math.round(s * .005), 'Organic Social': Math.round(s * .003), 'Email': Math.round(s * .002) } };
 }
 
@@ -195,7 +199,7 @@ function delta(a, b, inverse) {
 function barres(el, items, opts = {}) {
   if (!items.length) { el.innerHTML = '<p class="vide">Pas encore de données.</p>'; return; }
   const max = Math.max(...items.map((x) => x.v)), tot = opts.total || items.reduce((a, x) => a + x.v, 0);
-  el.innerHTML = items.map((x) => `<div class="row" title="${esc(x.nom)} : ${fmt(x.v)} visites"><span class="nm">${esc(x.nom)}${x.sous ? ' <small>' + esc(x.sous) + '</small>' : ''}</span><span class="val num">${fmt(x.v)} <span style="color:var(--soft)">· ${pct(x.v / tot, 0)}</span>${x.plus || ''}</span><div class="bar"><i style="width:${(x.v / max) * 100}%"></i></div></div>`).join('');
+  el.innerHTML = items.map((x) => `<div class="row" title="${esc(x.nom)} : ${fmt(x.v)} ${opts.unite || 'visites'}"><span class="nm">${esc(x.nom)}${x.sous ? ' <small>' + esc(x.sous) + '</small>' : ''}</span><span class="val num">${fmt(x.v)} <span style="color:var(--soft)">· ${pct(x.v / tot, 0)}</span>${x.plus || ''}</span><div class="bar"><i style="width:${(x.v / max) * 100}%"></i></div></div>`).join('');
 }
 function courbe(pts) {
   const svg = $('#svg'), W = svg.clientWidth || 900, H = 220, P = { l: 34, r: 8, t: 12, b: 24 };
@@ -253,6 +257,9 @@ function rendre(d) {
     '<b>La plus grosse fuite est dans le formulaire.</b> Ils cliquent mais n’envoient pas : le formulaire d’inscription est sans doute trop long ou pas assez rassurant.'][pire];
 
   rendreTypes(d);
+  const faq = d.faq || [];
+  barres($('#faq'), faq.map((x) => ({ nom: x.question, v: x.ouvertures, sous: fmt(x.visiteurs) + ' visiteur' + (x.visiteurs > 1 ? 's' : '') })), { unite: 'ouvertures' });
+  if (!faq.length) $('#faq').innerHTML = '<p class="vide">Aucune question ouverte pour l’instant. Les ouvertures sont comptées depuis le 30 novembre.</p>';
   courbe(d.parJour);
   const canaux = {}; d.sources.forEach((s) => (canaux[s.canal] = (canaux[s.canal] || 0) + s.sessions));
   barres($('#canaux'), Object.entries(canaux).sort((x, y) => y[1] - x[1]).map(([c, v]) => ({ nom: NOMS_CANAUX[c] || c, v, plus: d.conversionsParCanal[c] ? `<small>${d.conversionsParCanal[c]} inscr.</small>` : '' })), { total: t.sessions });

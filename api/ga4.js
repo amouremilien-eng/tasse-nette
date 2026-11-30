@@ -63,6 +63,9 @@ module.exports = async (req, res) => {
       rapport({ du, r: { dimensions: nvr, metrics: sess, dimensionFilter: ev(['clic_inscription', 'contact_clic', 'clic_cta']) } }),
       rapport({ du, r: { dimensions: nvr, metrics: sess, dimensionFilter: ev(['sign_up', 'demande_contact', 'demande_partenaire']) } }),
     ]);
+    // Questions de la FAQ ouvertes (paramètre « libelle », dimension personnalisée GA4 créée le 30/11).
+    let faq = [];
+    try { faq = (await lot([rapport({ du, r: { dimensions: [{ name: 'customEvent:libelle' }], metrics: [{ name: 'eventCount' }, { name: 'totalUsers' }], dimensionFilter: ev(['faq_ouverte']), limit: 20, orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }] } })]))[0].filter((l) => l.d[0] && l.d[0] !== '(not set)').map((l) => ({ question: l.d[0], ouvertures: l.m[0], visiteurs: l.m[1] })); } catch (e) {}
     const parType = (rep, k, j = 0) => ((rep.find((l) => l.d[0] === k) || { m: [] }).m[j] || 0);
     const types = {};
     for (const k of ['new', 'returning']) types[k === 'new' ? 'nouveaux' : 'connus'] = { sessions: parType(c[0], k), visiteurs: parType(c[0], k, 1), engagement: parType(c[0], k, 2), duree: parType(c[0], k, 3), funnel: [parType(c[0], k), parType(c[1], k), parType(c[2], k), parType(c[3], k)] };
@@ -78,6 +81,7 @@ module.exports = async (req, res) => {
       villes: b[0].map((l) => [l.d[0], l.m[0]]),
       funnel: [t0.m[0], (b[1][0] || { m: [0] }).m[0], (b[2][0] || { m: [0] }).m[0], (b[3][0] || { m: [0] }).m[0]],
       types,
+      faq,
       conversionsParCanal: Object.fromEntries(b[4].map((l) => [l.d[0], l.m[0]])),
     };
     cache[jours] = { t: Date.now(), v };
