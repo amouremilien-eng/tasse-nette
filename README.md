@@ -27,3 +27,13 @@ Importer ce dépôt dans Vercel, préréglage « Other », sans commande de comp
 ## À savoir
 
 Les cours viennent de Yahoo Finance, qui n'autorise pas l'usage commercial : à remplacer par un flux sous licence avant la mise en vente.
+
+## Pilotage du site (`/pilotage/`)
+
+Tableau de bord GA4 réservé à l'équipe (trafic + parcours visite → outil → clic → inscription). La fonction `api/ga4.js` lit l'API Google Analytics Data avec un compte de service. Variables Vercel :
+
+- `GA4_PROPERTY_ID` : numéro de la propriété GA4 (Admin › Détails de la propriété).
+- `GA4_SERVICE_ACCOUNT` : contenu complet du fichier JSON du compte de service (lecteur sur la propriété).
+- `PILOTAGE_CLE` : mot de passe demandé par la page.
+
+Sans ces variables, la page affiche des données d'exemple. Ouvrir `/pilotage/` marque le navigateur comme interne : `assets/suivi.js` n'y charge plus GTM.
