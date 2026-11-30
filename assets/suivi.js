@@ -6,7 +6,9 @@ const TN_GTM_ID = 'GTM-WHS7TCMX';
   window.gtag = window.gtag || function () { dataLayer.push(arguments); };
   // Événements métier, utilisables dans GTM (déclencheur « Événement personnalisé »). Rien ne part sans consentement.
   window.tnEvent = (name, params = {}) => dataLayer.push({ event: name, ...params });
-  if (!TN_GTM_ID) return;
+  // Navigateurs de l'équipe (ouverture de /pilotage/) : jamais mesurés, pour ne pas fausser les chiffres.
+  let interne = false; try { interne = localStorage.getItem('tn-interne') === '1'; } catch (e) {}
+  if (!TN_GTM_ID || interne) return;
 
   const CLE = 'tn-consentement', DUREE = 182 * 86400e3; // 6 mois, recommandation CNIL
   const lire = () => { try { const v = JSON.parse(localStorage.getItem(CLE)); return v && Date.now() - v.t < DUREE ? v.choix : null; } catch (e) { return null; } };
@@ -48,6 +50,7 @@ const TN_GTM_ID = 'GTM-WHS7TCMX';
     const href = el.getAttribute && el.getAttribute('href');
     let nom = 'clic', dest = '';
     if (href) { try { const u = new URL(href, location.href); dest = u.host === location.host ? u.pathname + u.hash : u.host; if (u.host !== location.host) nom = 'lien_sortant'; } catch (x) {} }
+    if (/^(mailto|tel):/.test(href || '')) { nom = 'contact_clic'; dest = href.split(':')[0]; }
     if (el.matches('[role=tab]')) nom = 'onglet';
     const lib = el.matches('path[data-c]') ? 'departement ' + el.dataset.c : el.matches('li[data-k]') ? 'classement ' + el.dataset.k : txt(el);
     ev(nom, { libelle: lib, zone: zone(el), destination: dest });
