@@ -50,11 +50,22 @@ module.exports = async (req, res) => {
         rapport({ du, r: { dimensions: [{ name: 'city' }], metrics: sess, limit: 10, orderBys: [{ metric: { metricName: 'sessions' }, desc: true }] } }),
         rapport({ du, r: { metrics: sess, dimensionFilter: { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'FULL_REGEXP', value: OUTILS + '.*' } } } } }),
         rapport({ du, r: { metrics: sess, dimensionFilter: ev(['clic_inscription', 'contact_clic', 'clic_cta']) } }),
-        rapport({ du, r: { metrics: sess, dimensionFilter: ev(['sign_up', 'demande_contact']) } }),
-        rapport({ du, r: { dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: sess, dimensionFilter: ev(['sign_up', 'demande_contact']) } }),
+        rapport({ du, r: { metrics: sess, dimensionFilter: ev(['sign_up', 'demande_contact', 'demande_partenaire']) } }),
+        rapport({ du, r: { dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: sess, dimensionFilter: ev(['sign_up', 'demande_contact', 'demande_partenaire']) } }),
       ]),
     ]);
     // Avec deux périodes, GA4 ajoute une dimension « dateRange » : date_range_0 = période en cours.
+    // Nouveaux visiteurs / visiteurs connus : trafic et parcours séparés.
+    const nvr = [{ name: 'newVsReturning' }];
+    const c = await lot([
+      rapport({ du, r: { dimensions: nvr, metrics: [{ name: 'sessions' }, { name: 'totalUsers' }, { name: 'engagementRate' }, { name: 'averageSessionDuration' }] } }),
+      rapport({ du, r: { dimensions: nvr, metrics: sess, dimensionFilter: { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'FULL_REGEXP', value: OUTILS + '.*' } } } } }),
+      rapport({ du, r: { dimensions: nvr, metrics: sess, dimensionFilter: ev(['clic_inscription', 'contact_clic', 'clic_cta']) } }),
+      rapport({ du, r: { dimensions: nvr, metrics: sess, dimensionFilter: ev(['sign_up', 'demande_contact', 'demande_partenaire']) } }),
+    ]);
+    const parType = (rep, k, j = 0) => ((rep.find((l) => l.d[0] === k) || { m: [] }).m[j] || 0);
+    const types = {};
+    for (const k of ['new', 'returning']) types[k === 'new' ? 'nouveaux' : 'connus'] = { sessions: parType(c[0], k), visiteurs: parType(c[0], k, 1), engagement: parType(c[0], k, 2), duree: parType(c[0], k, 3), funnel: [parType(c[0], k), parType(c[1], k), parType(c[2], k), parType(c[3], k)] };
     const t0 = a[0].find((l) => l.d[0] === 'date_range_0') || { m: [0, 0, 0, 0, 0] }, t1 = a[0].find((l) => l.d[0] === 'date_range_1') || { m: [0, 0, 0, 0, 0] };
     const v = {
       jours, maj: new Date().toISOString(),
@@ -66,6 +77,7 @@ module.exports = async (req, res) => {
       appareils: a[4].map((l) => [l.d[0], l.m[0]]),
       villes: b[0].map((l) => [l.d[0], l.m[0]]),
       funnel: [t0.m[0], (b[1][0] || { m: [0] }).m[0], (b[2][0] || { m: [0] }).m[0], (b[3][0] || { m: [0] }).m[0]],
+      types,
       conversionsParCanal: Object.fromEntries(b[4].map((l) => [l.d[0], l.m[0]])),
     };
     cache[jours] = { t: Date.now(), v };

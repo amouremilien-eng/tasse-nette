@@ -6,6 +6,15 @@ const TN_GTM_ID = 'GTM-WHS7TCMX';
   window.gtag = window.gtag || function () { dataLayer.push(arguments); };
   // Événements métier, utilisables dans GTM (déclencheur « Événement personnalisé »). Rien ne part sans consentement.
   window.tnEvent = (name, params = {}) => dataLayer.push({ event: name, ...params });
+  // Origine de la visite (1re page de la session) : gardée le temps de l'onglet, jointe seulement si le visiteur envoie un formulaire.
+  try {
+    if (!sessionStorage.getItem('tn-origine')) {
+      const q = new URLSearchParams(location.search), r = document.referrer ? new URL(document.referrer).host : '';
+      const src = q.get('utm_source') || (r && r !== location.host ? r.replace(/^www\./, '') : 'direct');
+      sessionStorage.setItem('tn-origine', JSON.stringify({ origine: (src + (q.get('utm_campaign') ? ' / ' + q.get('utm_campaign') : '')).slice(0, 120), page_entree: location.pathname.slice(0, 200) }));
+    }
+  } catch (e) {}
+  window.tnOrigine = () => { try { return JSON.parse(sessionStorage.getItem('tn-origine')) || {}; } catch (e) { return {}; } };
   // Navigateurs de l'équipe (ouverture de /pilotage/) : jamais mesurés, pour ne pas fausser les chiffres.
   let interne = false; try { interne = localStorage.getItem('tn-interne') === '1'; } catch (e) {}
   if (!TN_GTM_ID || interne) return;

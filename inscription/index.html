@@ -83,7 +83,7 @@ $('f').addEventListener('submit', async (e) => {
   if (mdp.length < 10) return message('Le mot de passe doit faire au moins 10 caractères.');
   if (!$('ok').checked) return message('Cochez la case pour accepter la conservation des données.');
   $('go').disabled = true; $('go').textContent = 'Création du compte…';
-  const { data, error } = await tn.auth.signUp({ email, password: mdp, options: { emailRedirectTo: location.origin + '/espace/', data: { cafe_nom: nom, cafe_departement: dep, cafe_ville: ville } } });
+  const { data, error } = await tn.auth.signUp({ email, password: mdp, options: { emailRedirectTo: location.origin + '/espace/', data: Object.assign({ cafe_nom: nom, cafe_departement: dep, cafe_ville: ville }, window.tnOrigine ? tnOrigine() : {}) } });
   $('go').disabled = false; $('go').textContent = 'Créer mon compte gratuit';
   if (error) return message(traduire(error));
   tnEvent('sign_up', { method: 'email', departement: dep });
