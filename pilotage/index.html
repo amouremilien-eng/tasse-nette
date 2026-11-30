@@ -63,13 +63,28 @@ th{font-weight:500;color:var(--soft);font-size:12.5px;text-align:right;padding:0
 td{padding:8px 0;border-top:1px solid var(--line);text-align:right}td:first-child{text-align:left;max-width:0;width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vide{color:var(--soft);font-size:14px}
 footer{color:var(--soft);font-size:12.5px;text-align:center;margin-top:8px}
+/* Nouveaux / connus */
+.nc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.nc .card{margin-bottom:0}
+.nc .tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.nc .tete b{font:700 28px Fraunces,serif}.nc .tete span{color:var(--soft);font-size:13px}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 12px;font-size:13px;color:var(--soft);margin-bottom:12px}.mini b{display:block;color:var(--ink);font:600 15px Inter,sans-serif}
+.etp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:13px;margin-top:7px}.etp .bar{grid-column:1/-1;height:7px}
+/* Contacts */
+.outils{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.outils .f{display:flex;gap:4px}.outils .f button,.btn2{border:1.5px solid var(--line);background:#fff;color:var(--coffee);font:500 13px Inter,sans-serif;padding:6px 12px;border-radius:99px;cursor:pointer}
+.outils .f button[aria-pressed=true]{background:var(--coffee);border-color:var(--coffee);color:var(--paper)}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--milk);color:var(--coffee)}.tag.p{background:#e3ead9;color:var(--sage)}
+.att{color:var(--terra);font-size:12px}
+.cts th,.cts td{text-align:left;padding-right:12px;vertical-align:top}.cts td:first-child{width:72px;max-width:none}.cts td:nth-child(2){max-width:0;width:36%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cts td:nth-child(4),.cts td:nth-child(5){white-space:normal}
+.cts a{color:var(--coffee)}
 /* Mot de passe */
 .porte{max-width:420px;margin:12vh auto;background:var(--paper);border-radius:24px;padding:28px;text-align:center;box-shadow:0 10px 30px -18px #6b422666}
 .porte input{width:100%;margin:14px 0 10px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);font:15px Inter,sans-serif;background:#fff}
 .porte button,.lien{border:0;border-radius:99px;padding:11px 20px;background:var(--coffee);color:var(--paper);font:600 14.5px Inter,sans-serif;cursor:pointer}
 .porte .err{color:var(--terra);font-size:13.5px;min-height:1.2em}
 .lien{background:none;color:var(--coffee);text-decoration:underline;padding:0;font-weight:500}
-@media (max-width:760px){.hero{grid-template-columns:1fr;padding:22px}.hero h1{font-size:30px}.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.two .card+.card{margin-top:0}.step .lab{flex-direction:column;gap:0}td small{display:none}th:nth-child(3),td:nth-child(3){display:none}td,th{white-space:nowrap}td:first-child{width:55%}}
+@media (max-width:760px){.nc{grid-template-columns:1fr}.cts td:nth-child(4),.cts th:nth-child(4),.cts td:nth-child(5),.cts th:nth-child(5){display:none}.hero{grid-template-columns:1fr;padding:22px}.hero h1{font-size:30px}.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.two .card+.card{margin-top:0}.step .lab{flex-direction:column;gap:0}td small{display:none}th:nth-child(3),td:nth-child(3){display:none}td,th{white-space:nowrap}td:first-child{width:55%}}
 </style></head>
 <body>
 <div class="wrap" id="app" hidden>
@@ -98,6 +113,16 @@ footer{color:var(--soft);font-size:12.5px;text-align:center;margin-top:8px}
 
   <div class="sec"><h2>Le parcours</h2><span class="hand">où l’on perd du monde</span></div>
   <div class="card"><div class="fun" id="fun"></div><div class="conseil" id="conseil"></div></div>
+
+  <div class="sec"><h2>Nouveaux et habitués</h2><span class="hand">qui revient ?</span></div>
+  <div class="nc" id="nc"></div>
+
+  <div class="sec"><h2>Les contacts</h2><span class="hand">les e-mails laissés sur le site</span></div>
+  <div class="card">
+    <div class="outils"><div class="f" role="group" aria-label="Type de contact"><button data-t="" aria-pressed="true">Tous</button><button data-t="Café">Cafés inscrits</button><button data-t="Partenaire">Partenaires</button></div><button class="btn2" id="csv">Télécharger (CSV)</button></div>
+    <table class="cts"><thead><tr><th>Date</th><th>E-mail</th><th>Type</th><th>Nom</th><th>Arrivé par</th></tr></thead><tbody id="contacts"></tbody></table>
+    <p class="vide" id="ct-note" style="margin:10px 0 0"></p>
+  </div>
 
   <div class="sec"><h2>Les visites, jour par jour</h2></div>
   <div class="card courbe" id="courbe"><svg id="svg" role="img" aria-label="Visites par jour"></svg><div class="tip" id="tip"></div></div>
@@ -155,6 +180,7 @@ function exemple(j) {
     appareils: [['mobile', Math.round(s * .63)], ['desktop', Math.round(s * .33)], ['tablet', Math.round(s * .04)]],
     villes: [['Paris', .31], ['Lyon', .09], ['Nevers', .07], ['Bourges', .06], ['Tours', .06], ['Bordeaux', .05], ['Nantes', .04], ['Toulouse', .04]].map(([v, p]) => [v, Math.round(s * p)]),
     funnel: [s, Math.round(s * .48), Math.round(s * .09), Math.round(s * .021)],
+    types: { nouveaux: { sessions: Math.round(s * .72), visiteurs: Math.round(s * .7), engagement: .55, duree: 88, funnel: [Math.round(s * .72), Math.round(s * .31), Math.round(s * .05), Math.round(s * .011)] }, connus: { sessions: Math.round(s * .28), visiteurs: Math.round(s * .12), engagement: .74, duree: 146, funnel: [Math.round(s * .28), Math.round(s * .17), Math.round(s * .04), Math.round(s * .01)] } },
     conversionsParCanal: { 'Organic Search': Math.round(s * .011), 'Direct': Math.round(s * .005), 'Organic Social': Math.round(s * .003), 'Email': Math.round(s * .002) } };
 }
 
@@ -225,6 +251,7 @@ function rendre(d) {
     '<b>La plus grosse fuite est après les outils.</b> Les visiteurs utilisent les calculateurs mais ne cliquent pas vers l’inscription : un rappel « Enregistrer mes calculs » sous chaque résultat aiderait.',
     '<b>La plus grosse fuite est dans le formulaire.</b> Ils cliquent mais n’envoient pas : le formulaire d’inscription est sans doute trop long ou pas assez rassurant.'][pire];
 
+  rendreTypes(d);
   courbe(d.parJour);
   const canaux = {}; d.sources.forEach((s) => (canaux[s.canal] = (canaux[s.canal] || 0) + s.sessions));
   barres($('#canaux'), Object.entries(canaux).sort((x, y) => y[1] - x[1]).map(([c, v]) => ({ nom: NOMS_CANAUX[c] || c, v, plus: d.conversionsParCanal[c] ? `<small>${d.conversionsParCanal[c]} inscr.</small>` : '' })), { total: t.sessions });
@@ -235,6 +262,42 @@ function rendre(d) {
   $('#maj').textContent = 'Mis à jour à ' + new Date(d.maj).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '.';
 }
 
+
+// ---------- Nouveaux / habitués ----------
+function rendreTypes(d) {
+  const T = d.types; if (!T) { $('#nc').innerHTML = ''; return; }
+  const tot = (T.nouveaux.sessions + T.connus.sessions) || 1;
+  const noms = ['Ouvrent un outil ou un guide', 'Cliquent pour s’inscrire', 'S’inscrivent'];
+  $('#nc').innerHTML = [['nouveaux', 'Nouveaux visiteurs', 'première visite sur le site'], ['connus', 'Visiteurs connus', 'déjà venus au moins une fois']].map(([k, t, st]) => {
+    const x = T[k], f = x.funnel;
+    return `<div class="card"><h3>${t}</h3><div class="tete"><b class="num">${fmt(x.sessions)}</b><span>visites · ${pct(x.sessions / tot, 0)} du total</span></div>
+      <div class="mini"><div><b class="num">${fmt(x.visiteurs)}</b>personnes</div><div><b class="num">${pct(x.engagement, 0)}</b>visites engagées</div><div><b class="num">${mmss(x.duree)}</b>durée moyenne</div><div><b class="num">${x.sessions ? pct(f[3] / x.sessions) : '–'}</b>visite → inscription</div></div>
+      ${noms.map((n, i) => `<div class="etp"><span>${n}</span><span class="num">${fmt(f[i + 1])} <span style="color:var(--soft)">· ${x.sessions ? pct(f[i + 1] / x.sessions, 0) : '–'}</span></span><div class="bar"><i style="width:${x.sessions ? (f[i + 1] / x.sessions) * 100 : 0}%;background:${['#87573a', '#a8774f', '#ba7932'][i]}"></i></div></div>`).join('')}
+      <p class="vide" style="margin:10px 0 0;font-size:12.5px">${st}</p></div>`;
+  }).join('');
+}
+
+// ---------- Contacts ----------
+let CT = [], filtre = '';
+const NOMS_SRC = { direct: 'Lien direct', 'google.com': 'Google', 'instagram.com': 'Instagram', 'l.instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'm.facebook.com': 'Facebook', 'l.facebook.com': 'Facebook', 'bing.com': 'Bing' };
+function rendreContacts() {
+  const l = CT.filter((c) => !filtre || c.type === filtre);
+  $('#contacts').innerHTML = l.length ? l.map((c) => `<tr><td class="num">${new Date(c.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</td><td title="${esc(c.email)}"><a href="mailto:${esc(c.email)}">${esc(c.email)}</a>${c.confirme ? '' : ' <span class="att">non confirmé</span>'}</td><td><span class="tag${c.type === 'Partenaire' ? ' p' : ''}">${c.type}</span></td><td>${esc(c.nom)}${c.lieu ? ' <small style="color:var(--soft)">' + esc(c.lieu) + '</small>' : ''}</td><td>${esc(NOMS_SRC[c.origine] || c.origine || '–')}${c.page ? ' <small style="color:var(--soft)">' + esc(nomPage(c.page)) + '</small>' : ''}</td></tr>`).join('') : '<tr><td colspan="5" class="vide">Aucun contact pour l’instant.</td></tr>';
+}
+async function chargerContacts() {
+  let r; try { r = await fetch('/api/contacts', { headers: { 'x-cle': lireCle() } }); } catch (e) { r = { status: 0 }; }
+  if (r.ok) { CT = (await r.json()).contacts; $('#ct-note').textContent = CT.length + ' contact' + (CT.length > 1 ? 's' : '') + ' au total. Ces données sont personnelles : ne les partagez pas en dehors de l’équipe.'; }
+  else if (r.status === 503 || r.status === 404 || r.status === 0) { CT = [{ date: new Date(Date.now() - 864e5).toISOString(), email: 'bonjour@cafe-exemple.fr', type: 'Café', nom: 'Café Exemple', lieu: 'Nevers, 58', confirme: true, origine: 'google.com', page: '/cout-de-revient/latte/' }, { date: new Date(Date.now() - 3 * 864e5).toISOString(), email: 'contact@torrefacteur-exemple.fr', type: 'Partenaire', nom: 'Torréfacteur Exemple', lieu: 'Bourges', confirme: true, origine: '', page: '/partenaires/' }]; $('#ct-note').textContent = 'Exemple : la liste réelle s’affichera quand la clé Supabase sera ajoutée dans Vercel.'; }
+  else { CT = []; const j = await r.json().catch(() => ({})); $('#ct-note').textContent = 'Erreur Supabase : ' + (j.erreur || r.status); }
+  rendreContacts();
+}
+document.querySelectorAll('.outils .f button').forEach((b) => b.addEventListener('click', () => { filtre = b.dataset.t; document.querySelectorAll('.outils .f button').forEach((x) => x.setAttribute('aria-pressed', x === b)); rendreContacts(); }));
+$('#csv').addEventListener('click', () => {
+  const q = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
+  const l = CT.filter((c) => !filtre || c.type === filtre).map((c) => [c.date.slice(0, 10), c.email, c.type, c.nom, c.lieu, c.confirme ? 'oui' : 'non', c.origine, c.page].map(q).join(';'));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeffDate;E-mail;Type;Nom;Lieu;Confirmé;Arrivé par;1re page\n' + l.join('\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'contacts-tasse-nette.csv'; a.click();
+});
+
 // ---------- Chargement ----------
 const lireCle = () => { try { return localStorage.getItem('tn-pilotage') || ''; } catch (e) { return ''; } };
 let jours = 28;
@@ -242,7 +305,7 @@ async function charger() {
   let r;
   try { r = await fetch('/api/ga4?jours=' + jours, { headers: { 'x-cle': lireCle() } }); } catch (e) { r = { status: 0 }; }
   if (r.status === 401) { $('#app').hidden = true; $('#porte').hidden = false; if (lireCle()) $('#err').textContent = 'Mot de passe incorrect.'; return; }
-  $('#porte').hidden = true; $('#app').hidden = false;
+  $('#porte').hidden = true; $('#app').hidden = false; if (!window.__ct) { window.__ct = 1; chargerContacts(); }
   if (r.ok) return rendre(await r.json());
   if (r.status === 503 || r.status === 404 || r.status === 0) return rendre(exemple(jours));
   const j = await r.json().catch(() => ({}));
