@@ -26,6 +26,7 @@ summary{transition:color .2s}summary:hover{color:var(--coffee)}
 .hero h1 em{background:linear-gradient(transparent 62%,#d39a5c40 62%) no-repeat;background-size:0 100%;animation:tn-surligne 1.1s .5s cubic-bezier(.6,0,.2,1) forwards}
 @keyframes tn-surligne{to{background-size:100% 100%}}
 .logo,.brand{display:inline-block;transition:transform .3s}.logo:hover,.brand:hover{transform:rotate(-2deg) scale(1.03)}
+a.brand{display:inline-flex!important;align-items:center;gap:9px}a.brand::before{content:"";width:28px;height:28px;flex:none;border-radius:8px;background:#6b4226 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M16 26h28v10a14 14 0 0 1-28 0z' fill='%23fff3e3'/%3E%3Cpath d='M44 29h3a5 5 0 0 1 0 10h-4' fill='none' stroke='%23fff3e3' stroke-width='3.5'/%3E%3Cpath d='M25 14c-2 3 2 5 0 8M33 14c-2 3 2 5 0 8' stroke='%23d39a5c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:0 4px 10px -6px #6b4226}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tn-r{opacity:1;transform:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   // Menu : page en cours mise en avant, ombre de la barre collante au défilement.
