@@ -27,6 +27,10 @@ summary{transition:color .2s}summary:hover{color:var(--coffee)}
 @keyframes tn-surligne{to{background-size:100% 100%}}
 .logo,.brand{display:inline-block;transition:transform .3s}.logo:hover,.brand:hover{transform:rotate(-2deg) scale(1.03)}
 a.brand{display:inline-flex!important;align-items:center;gap:9px}a.brand::before{content:"";width:28px;height:28px;flex:none;border-radius:8px;background:#6b4226 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M16 26h28v10a14 14 0 0 1-28 0z' fill='%23fff3e3'/%3E%3Cpath d='M44 29h3a5 5 0 0 1 0 10h-4' fill='none' stroke='%23fff3e3' stroke-width='3.5'/%3E%3Cpath d='M25 14c-2 3 2 5 0 8M33 14c-2 3 2 5 0 8' stroke='%23d39a5c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:0 4px 10px -6px #6b4226}
+.tn-entre{opacity:0;animation:tn-monte .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0)*.12s + .05s)}
+.tn-entre-v{animation:tn-pose 1s .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tn-monte{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes tn-pose{from{opacity:0;transform:translateY(30px) scale(.97)}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tn-r{opacity:1;transform:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   // Menu : page en cours mise en avant, ombre de la barre collante au défilement.
@@ -62,6 +66,33 @@ a.brand{display:inline-flex!important;align-items:center;gap:9px}a.brand::before
     addEventListener('resize', place);
   });
   if (calme) return;
+
+
+  // 5. Haut de page animé : compteurs [data-compte] et ticket qui penche sous la souris.
+  document.querySelectorAll('[data-compte]').forEach(el => {
+    const fin = parseFloat(el.dataset.compte), dec = +(el.dataset.dec || 0), suf = el.dataset.suf || '', d0 = +(el.dataset.delai || 1200);
+    const ecrit = v => el.textContent = v.toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+    ecrit(0);
+    setTimeout(() => { const t0 = performance.now(); const pas = t => { const p = Math.min(1, (t - t0) / 1000); ecrit(fin * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(pas); }; requestAnimationFrame(pas); }, d0);
+  });
+  if (matchMedia('(hover:hover)').matches) document.querySelectorAll('.tn-hero .tn-visu').forEach(v => {
+    const base = v.classList.contains('ticket') && innerWidth > 860 ? ' rotate(1.5deg)' : '';
+    v.parentElement.addEventListener('mousemove', e => { const r = v.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      v.classList.add('tn-penche'); v.style.transform = `perspective(900px) rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 5).toFixed(2)}deg)` + base; });
+    v.parentElement.addEventListener('mouseleave', () => { v.classList.remove('tn-penche'); v.style.transform = ''; });
+  });
+
+  // 6. Pages sans visuel dédié : le haut de page entre en cascade, et le bloc voisin se pose.
+  if (!document.querySelector('.tn-hero, .ticket')) {
+    const h1 = document.querySelector('h1');
+    if (h1 && h1.parentElement) {
+      const bloc = h1.parentElement, kids = [];
+      for (const el of bloc.children) { if (el.matches('h2, section, script, style') || kids.length > 4) break; if (el.matches('nav.crumb')) continue; kids.push(el); }
+      kids.forEach((el, i) => { el.style.setProperty('--i', i); el.classList.add('tn-entre'); });
+      const voisin = bloc.nextElementSibling;
+      if (!bloc.matches('article, main, body, .wrap') && voisin && !voisin.matches('script, style')) voisin.classList.add('tn-entre-v');
+    }
+  }
 
   // 1. Apparition au défilement : uniquement ce qui est sous la ligne de flottaison au chargement.
   const sel = ['main > section', 'main > .final', '.wrap > section', '.wrap > .sec', '.art > h2', '.art > .tablewrap', '.art > .encart', '.art > ul',

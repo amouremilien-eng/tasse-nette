@@ -107,6 +107,39 @@ def remplir(txt, c):
     return txt
 
 
+
+# ---------- haut de page animé ----------
+COURT = {"cafe": "Café", "lait": "Lait", "avoine": "Avoine", "gobelet": "Gobelet", "gobelet_froid": "Gobelet froid",
+         "glace": "Glaçons", "choco": "Chocolat", "chai": "Chai", "matcha": "Matcha", "the_vrac": "Thé",
+         "the_sachet": "Sachet de thé", "sirop": "Sirop", "bouteille": "Bouteille"}
+VAPEUR = '<svg class="t-vapeur" viewBox="0 0 34 34" aria-hidden="true"><path d="M9 30c-3-5 3-7 0-12"/><path d="M17 30c-3-5 3-7 0-12"/><path d="M25 30c-3-5 3-7 0-12"/></svg>'
+
+
+def nom_court(nom):
+    return nom.split(" /")[0].split(" (")[0]
+
+
+def ticket(b, lignes, total, c, froid=False):
+    lis = []
+    for j, l in enumerate(lignes, 1):
+        u = l["info"]["unite"]
+        lib = COURT.get(l["ing"], l["info"]["nom"]) + ("" if u == "pièce" else " · " + dose_txt(l["dose"], u))
+        lis.append(f'   <li style="--j:{j}"><span>{html.escape(lib)}</span><b>{eur(l["cout"])}</b></li>')
+    n = len(lignes)
+    return (f'<figure class="tn-visu ticket" aria-label="Coût d\'un {html.escape(nom_court(b["nom"]).lower())} vendu {eur(c["prix"])}">\n'
+            f'  {"" if froid else VAPEUR}<div class="t-haut"><span>{html.escape(nom_court(b["nom"]))}</span><small>vendu {eur(c["prix"])} TTC</small></div>\n'
+            f'  <ul>\n' + "\n".join(lis) + '\n  </ul>\n'
+            f'  <div class="t-tot" style="--j:{n + 1}"><span>Coût de la tasse</span><b>{eur(total)}</b></div>\n'
+            f'  <div class="t-marge" style="--j:{n + 2}"><span>Marge</span><b data-compte="{c["marge"]:.2f}" data-dec="2" data-suf=" €" data-delai="{(n + 2) * 150 + 1000}">{eur(c["marge"])}</b><i>{pct(1 - c["part"])}</i></div>\n'
+            f'  <figcaption>Recette de référence, prix d\'achat moyens HT</figcaption>\n</figure>')
+
+
+def hero(txt, visu):
+    parts = [l for l in txt.strip().split("\n") if l]
+    out = "\n".join(l.split(">", 1)[0] + f' style="--i:{i}">' + l.split(">", 1)[1] for i, l in enumerate(parts))
+    return f'<div class="tn-hero"><div class="tn-txt">\n{out}\n</div>\n{visu}\n</div>'
+
+
 # ---------- gabarits communs ----------
 def tete(title, description, canonical, og_title, jsonld, extra_style=""):
     assert len(title) <= 60, (len(title), title)
@@ -242,10 +275,10 @@ def page_boisson(b):
                f'(<a href="{BOFIP}">BOFiP</a>).')
     corps = f"""<article class="art">
 <nav aria-label="Fil d'Ariane" class="crumb"><a href="/">Accueil</a><span class="tn-sep" aria-hidden="true"></span><a href="/guides/">Guides</a><span class="tn-sep" aria-hidden="true"></span><a href="{HUB}">Coût de revient</a><span class="tn-sep" aria-hidden="true"></span><span class="tn-ici" aria-current="page">{html.escape(b['nom'])}</span></nav>
-<span class="hand">Coût de revient par boisson</span>
+{hero(f"""<span class="hand">Coût de revient par boisson</span>
 <h1>{html.escape(b['h1'])}</h1>
 <p class="maj">Mis à jour le {DONNEES['maj_txt']}</p>
-<p class="chapo">{b['chapo']}</p>
+<p class="chapo">{b['chapo']}</p>""", ticket(b, lignes, total, c, froid=any(l["ing"] == "glace" for l in lignes)))}
 
 <h2>La recette de référence</h2>
 <ul>
@@ -318,12 +351,19 @@ def page_hub():
     cartes = "\n".join(
         f'<li><a href="{HUB}{b["slug"]}/"><b>{html.escape(b["title"].split(" : ")[0], quote=False)}</b></a><br>{html.escape(b["description"])}</li>'
         for b, _ in stats)
+    choix = {t[0]["nom"]: t[1] for t in tous}
+    lis = []
+    for j, nom in enumerate(["Espresso", cap["nom"], "Latte", "Flat white", "Chai latte", "Mocha"], 1):
+        cle = next(k for k in choix if k.lower().startswith(nom.lower()))
+        lis.append(f'<li style="--j:{j}"><span>{html.escape(nom_court(cle))}</span><b>{eur(choix[cle]["cout"])}</b></li>')
+    ardoise = ('<figure class="tn-visu ardoise" aria-label="Coût matière de six boissons">\n<div class="a-titre">Ce que coûte la tasse</div>\n<ul>\n'
+               + "\n".join(lis) + '\n</ul>\n<figcaption>Coût matière, à emporter, prix d\'achat moyens HT</figcaption>\n</figure>')
     corps = f"""<article class="art">
 <nav aria-label="Fil d'Ariane" class="crumb"><a href="/">Accueil</a><span class="tn-sep" aria-hidden="true"></span><a href="/guides/">Guides</a><span class="tn-sep" aria-hidden="true"></span><span class="tn-ici" aria-current="page">Coût de revient</span></nav>
-<span class="hand">Coût de revient par boisson</span>
+{hero(f"""<span class="hand">Coût de revient par boisson</span>
 <h1>Coût de revient des boissons d'un coffee shop</h1>
 <p class="maj">Mis à jour le {DONNEES['maj_txt']}</p>
-<p class="chapo">Combien vous coûte chaque boisson de votre carte, du café au matcha ? Voici le coût matière de treize boissons courantes, calculé avec les mêmes prix d'achat pour toutes, afin de les comparer d'un coup d'œil.</p>
+<p class="chapo">Combien vous coûte chaque boisson de votre carte, du café au matcha ? Voici le coût matière de treize boissons courantes, calculé avec les mêmes prix d'achat pour toutes, afin de les comparer d'un coup d'œil.</p>""", ardoise)}
 <p>Chaque page détaille la recette, les doses, le calcul ligne par ligne, la marge au prix de vente d'exemple et les variantes (lait d'avoine, grande taille, service sur place). Les prix d'achat sont ceux de nos guides : café à 19 € le kilo HT, lait entier à 1,05 € le litre, gobelet et couvercle à 6 centimes. Pour le matcha, le chai, le chocolat, le thé et les sirops, nous indiquons des repères publics et des hypothèses, signalées comme telles.</p>
 
 <h2>Toutes les boissons côte à côte</h2>
