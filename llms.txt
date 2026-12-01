@@ -1,0 +1,16 @@
+# Tasse Nette
+
+> Tasse Nette aide les coffee shops indépendants en France à connaître et améliorer la marge de chaque boisson : coût de revient par recette, marge et prix conseillé, électricité par tasse (compteur Linky), ventes reliées à la caisse (SumUp et autres) et cours du café traduits en centimes par tasse. La fiche de rentabilité est gratuite.
+
+## Outils
+- [Fiche de rentabilité gratuite](https://www.tassenette.fr/ma-fiche/): coût et marge de chaque boisson, 3 boissons les moins rentables et prix conseillé, électricité par tasse.
+- [Coût de revient par boisson](https://www.tassenette.fr/cout-de-revient/): espresso, cappuccino, latte, flat white, chai, matcha, cold brew, chocolat chaud…
+- [Le marché du café](https://www.tassenette.fr/marche/): cours de l'arabica et du cacao, impact en centimes par tasse.
+
+## Guides
+- [Quel logiciel pour calculer la marge d'un coffee shop ?](https://www.tassenette.fr/guides/logiciel-marge-coffee-shop/)
+- [Prix de vente d'un café en coffee shop : marge et méthode](https://www.tassenette.fr/guides/prix-de-vente-cafe-coffee-shop/)
+- [Coût de revient d'un cappuccino](https://www.tassenette.fr/guides/cout-de-revient-cappuccino/)
+- [Prix du café en grains professionnel au kilo](https://www.tassenette.fr/guides/prix-cafe-en-grains-professionnel/)
+- [Prix du lait et des gobelets pour coffee shop](https://www.tassenette.fr/guides/prix-lait-gobelets-professionnel/)
+- [Consommation électrique d'une machine à café professionnelle](https://www.tassenette.fr/guides/consommation-electrique-machine-espresso/)
