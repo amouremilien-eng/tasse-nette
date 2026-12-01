@@ -5,7 +5,7 @@ const { RETOUR, appel, formulaire, ErreurCaisse } = require('./commun');
 const API = 'https://api.sumup.com';
 
 const jetons = (j, avant = {}) => ({ ...avant, access: j.access_token, refresh: j.refresh_token || avant.refresh, expire: Date.now() + (j.expires_in || 3599) * 1000 });
-const cfg = () => ({ client_id: process.env.SUMUP_CLIENT_ID, client_secret: process.env.SUMUP_CLIENT_SECRET });
+const cfg = () => ({ client_id: (process.env.SUMUP_CLIENT_ID || '').trim(), client_secret: (process.env.SUMUP_CLIENT_SECRET || '').trim() }); // espaces ou retours à la ligne collés par erreur
 
 // Une vente SumUp -> format commun { id, date, total, lignes: [{ nom, quantite, montant }] }
 function normaliser(s) {

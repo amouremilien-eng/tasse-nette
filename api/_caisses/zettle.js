@@ -5,7 +5,7 @@ const { RETOUR, appel, formulaire } = require('./commun');
 const OAUTH = 'https://oauth.zettle.com', API = 'https://purchase.izettle.com';
 
 const jetons = (j, avant = {}) => ({ ...avant, access: j.access_token, refresh: j.refresh_token || avant.refresh, expire: Date.now() + (j.expires_in || 7200) * 1000 });
-const cfg = () => ({ client_id: process.env.ZETTLE_CLIENT_ID, client_secret: process.env.ZETTLE_CLIENT_SECRET });
+const cfg = () => ({ client_id: (process.env.ZETTLE_CLIENT_ID || '').trim(), client_secret: (process.env.ZETTLE_CLIENT_SECRET || '').trim() });
 
 // Montants en centimes ; quantité en texte, négative pour un remboursement
 function normaliser(p) {
