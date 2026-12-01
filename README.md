@@ -56,3 +56,16 @@ Variables Vercel :
 Une caisse sans ses identifiants s'affiche « bientôt ». Toutes les caisses passent par le même format de vente et le même calcul (`api/_caisses/rapport.js`, aussi utilisé par `caisse/sumup-sync.js`). Pour en ajouter une : un fichier dans `api/_caisses/` sur le modèle de `zettle.js`.
 
 Lightspeed (K-Series) et Zelty n'ont pas d'accès libre : Lightspeed demande un accès partenaire validé, Zelty une inscription à sa place de marché pour obtenir une clé API par restaurant.
+
+## Moteur de coût par produit (`assets/moteur.js`)
+
+Calcul générique, valable pour tout commerce qui transforme ce qu'il vend (café, boulangerie, bar, glacier…) :
+coût complet = matière (recette × prix d'achat, pertes comprises) + coûts partagés répartis (électricité, personnel d'un créneau…),
+puis marge, prix conseillé et impact d'une hausse d'un prix d'achat.
+
+- `TNMoteur.analyser({ ingredients, produits, partages, ventes, tva })` : coût, marge et taux par produit, 3 conseils de prix.
+- `TNMoteur.impact(entree, 'cafe', 0.15)` : ce que coûte une hausse de 15 % du café, par produit et sur la période.
+- Coûts partagés répartis au volume ou au temps de préparation (`secondes`), pour le personnel par créneau.
+- Profils de démarrage : `assets/moteur/profils.json` (coffee shop, boulangerie, bar à cocktails).
+- La fiche de rentabilité (`/ma-fiche/`) l'utilise déjà, avec des résultats identiques à l'ancien calcul.
+- Tests : `node --test tests/*.test.js`.
