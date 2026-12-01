@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de suivi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fond:#FAFAF9; --carte:#FFFFFF; --encre:#111111; --doux:#6E6E6E; --trait:#E7E7E5;
+  --terre:#111111; --terre-pale:#F1F1EF; --sauge:#2E7D4F; --sauge-pale:#EAF4EE; --miel:#9A9A9A; --miel-pale:#F1F1EF;
+  --mail:#7A7A7A; --mail-pale:#F1F1EF;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){
+  --fond:#111111; --carte:#181818; --encre:#EDEDED; --doux:#9A9A9A; --trait:#2A2A2A;
+  --terre:#EDEDED; --terre-pale:#232323; --sauge:#6FCF97; --sauge-pale:#1C2A22; --miel:#777777; --miel-pale:#232323;
+  --mail:#8A8A8A; --mail-pale:#232323;
+}}
+:root[data-theme=dark]{
+  --fond:#111111; --carte:#181818; --encre:#EDEDED; --doux:#9A9A9A; --trait:#2A2A2A;
+  --terre:#EDEDED; --terre-pale:#232323; --sauge:#6FCF97; --sauge-pale:#1C2A22; --miel:#777777; --miel-pale:#232323;
+  --mail:#8A8A8A; --mail-pale:#232323;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:1180px;margin:0 auto;padding:32px 24px 64px}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;margin:0;letter-spacing:-.02em}
+h1{font-size:28px}
+h2{font-size:18px;margin-bottom:4px}
+.sous{color:var(--doux);font-size:14px;margin:0 0 18px}
+section{margin-top:44px}
+.entete{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--trait);padding-bottom:20px}
+.marque{display:flex;align-items:center;gap:14px}
+.logo{width:36px;height:36px;border-radius:8px;background:var(--encre);display:grid;place-items:center;color:var(--fond);font-weight:600;font-size:15px}
+.maj{color:var(--doux);font-size:13px;text-align:right}
+.maj b{color:var(--encre);font-weight:600}
+.prochain{display:inline-flex;gap:8px;align-items:center;background:var(--carte);border:1px solid var(--trait);border-radius:999px;padding:6px 14px;margin-top:6px;font-size:13px}
+.pastille{width:8px;height:8px;border-radius:50%;background:var(--sauge)}
+.carte{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:18px}
+/* À faire */
+.afaire{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px}
+.tache{display:flex;gap:14px;align-items:flex-start}
+.tache input{appearance:none;width:20px;height:20px;flex:none;border:1.5px solid var(--encre);border-radius:5px;margin-top:2px;cursor:pointer;display:grid;place-items:center}
+.tache input:checked{background:var(--terre)}
+.tache input:checked::after{content:"";width:6px;height:11px;border:solid var(--fond);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tache.faite .quoi{text-decoration:line-through;color:var(--doux)}
+.quoi{font-weight:600}
+.detail{overflow-wrap:anywhere;color:var(--doux);font-size:13.5px;margin-top:2px}
+.etiq{display:inline-block;font-size:11.5px;font-weight:500;padding:2px 8px;border-radius:4px;background:var(--terre-pale);color:var(--encre);margin-top:8px;margin-right:6px}
+.aller{display:inline-block;margin-top:10px;margin-right:6px;padding:6px 12px;border-radius:6px;background:var(--encre);color:var(--fond);font-size:13px;font-weight:500;text-decoration:none}
+.aller:hover{opacity:.85}
+.multi .aller{padding:4px 10px;font-size:12.5px}
+.etiq.gris{background:var(--fond);color:var(--doux)}
+/* Chiffres */
+.chiffres{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.chiffre .val{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.03em;font-size:36px;line-height:1.1;margin:6px 0 2px}
+.chiffre .lib{font-size:13px;color:var(--doux);font-weight:500}
+.chiffre .note{font-size:13px;color:var(--doux)}
+.entonnoir{display:flex;gap:4px;margin-top:10px}
+.entonnoir span{flex:1;height:6px;border-radius:3px;background:var(--trait)}
+.entonnoir span.on{background:var(--terre)}
+/* Workflow */
+.flux{display:grid;grid-template-columns:1fr 32px 1.35fr 32px 1fr 32px 1fr 32px 1fr;align-items:stretch}
+.etape{display:flex;flex-direction:column;gap:8px}
+.etape h3{font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--doux);font-size:12.5px;margin-bottom:2px}
+.bloc{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.bloc b{display:block;font-weight:600;font-size:14px}
+.bloc small{color:var(--doux)}
+.bloc.site{border-left:3px solid var(--encre)}
+.bloc.mail{border-left:3px solid var(--trait)}
+.bloc.vous{background:var(--encre);color:var(--fond);border-color:var(--encre)}
+.bloc.vous small{color:var(--fond);opacity:.7}
+.fleche{display:grid;place-items:center;color:var(--doux)}
+.legende{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--doux)}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* Journée */
+.journee{overflow-x:auto}
+.grille{min-width:860px;position:relative}
+.ligne{display:grid;grid-template-columns:200px 1fr;align-items:center;height:34px;border-bottom:1px dashed var(--trait)}
+.ligne:last-child{border-bottom:0}
+.nomag{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nomag small{font-weight:400;color:var(--doux);margin-left:4px}
+.piste{position:relative;height:100%}
+.point{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--carte)}
+.point.site{background:var(--encre)} .point.mail{background:var(--carte);border:2px solid var(--encre)} .point.outil{background:var(--miel)}
+.point.passe{opacity:.35}
+.heures{display:grid;grid-template-columns:200px 1fr;font-size:11.5px;color:var(--doux);height:22px}
+.heures .piste span{position:absolute;transform:translateX(-50%)}
+.maintenant{position:absolute;top:0;bottom:0;width:2px;background:var(--sauge);z-index:2}
+.maintenant::before{content:attr(data-h);position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--sauge);white-space:nowrap}
+.nuit{position:absolute;top:0;bottom:0;background:var(--fond);opacity:.6}
+/* Agents */
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.agent{display:flex;flex-direction:column;gap:6px}
+.agent .haut{display:flex;justify-content:space-between;align-items:center}
+.agent h3{font-size:16px}
+.agent .role{color:var(--doux);font-size:13.5px}
+.agent .res{font-size:13.5px;border-top:1px solid var(--trait);padding-top:8px;margin-top:4px}
+.agent .meta{font-size:12px;color:var(--doux)}
+.statut{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sauge-pale);color:var(--sauge)}
+.statut.travaille{background:var(--miel-pale);color:var(--miel)}
+.statut.mail{background:var(--mail-pale);color:var(--mail)}
+/* Journal */
+.journal{display:flex;flex-direction:column}
+.entree{display:grid;grid-template-columns:110px 160px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--trait);font-size:14px;align-items:baseline}
+.entree:last-child{border:0}
+.entree time{color:var(--doux);font-size:13px}
+.type{font-size:12.5px;font-weight:600}
+.type.validation{color:var(--encre)} .type.pr{color:var(--doux)} .type.alerte{color:#C0392B} .type.rapport{color:var(--doux)}
+/* Bas */
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.regles li{margin:6px 0}
+.qui{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.qui .tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.qui .tete h3{font-size:16px}
+.qui .tot{font-size:13px;color:var(--doux);white-space:nowrap}
+.qui .role{font-size:13px;color:var(--doux);margin:2px 0 10px}
+.qui ul{list-style:none;margin:0;padding:0}
+.qui li{padding:8px 0;border-top:1px solid var(--trait);font-size:13.5px}
+.qui li a{color:var(--encre);text-decoration:none}
+.qui li a:hover{text-decoration:underline}
+.qui li small{display:block;color:var(--doux);font-size:12px;margin-top:2px}
+.qui .rien{color:var(--doux);font-size:13.5px;padding:8px 0;border-top:1px solid var(--trait)}
+@media (max-width:900px){.qui{grid-template-columns:1fr}}
+.ga{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+.ga th{text-align:right;font-weight:500;color:var(--doux);font-size:12.5px;padding:0 10px 10px;border-bottom:1px solid var(--trait);white-space:nowrap}
+.ga td{text-align:right;padding:12px 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ga th:first-child,.ga td:first-child{text-align:left;padding-left:0}
+.ga .vide{color:var(--doux)}
+.lecons{margin:0;padding-left:22px;columns:2;column-gap:40px}
+.lecons li{margin:0 0 10px;break-inside:avoid}
+.lecons li::marker{color:var(--doux)}
+@media (max-width:900px){.lecons{columns:1}}
+.liens{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:14px}
+.liens a{color:var(--encre);text-decoration:none;border-bottom:1px solid var(--trait)}
+.liens a:hover{border-color:var(--encre)}
+.liens small{display:block;color:var(--doux);font-size:12px}
+footer{margin-top:48px;color:var(--doux);font-size:12.5px;text-align:center}
+@media (max-width:900px){
+  .page{padding:24px 16px 48px}
+  .tache{min-width:0}
+  .chiffres{grid-template-columns:repeat(2,1fr)}
+  .flux{grid-template-columns:1fr}
+  .fleche{transform:rotate(90deg);height:28px}
+  .deux,.liens{grid-template-columns:1fr}
+  .entree{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="entete">
+  <div class="marque">
+    <div class="logo" id="mono"></div>
+    <div><h1 id="projet"></h1><div class="sous" style="margin:0">Tableau de suivi</div></div>
+  </div>
+  <div class="maj">Données du <b id="maj"></b><br><span class="prochain"><span class="pastille"></span><span id="prochain"></span></span></div>
+</header>
+
+<section>
+  <h2>À faire par vous <span id="nbafaire" style="color:var(--doux);font-weight:400"></span></h2>
+  <p class="sous">Les agents proposent, vous décidez. Cochez ce qui est fait : la case reste cochée sur ce Mac.</p>
+  <div class="afaire" id="afaire"></div>
+</section>
+
+<section>
+  <h2>Les chiffres</h2>
+  <p class="sous">Depuis le lancement du site, le 29 novembre.</p>
+  <div class="chiffres" id="chiffres"></div>
+</section>
+
+<section>
+  <h2>Google Ads</h2>
+  <p class="sous" id="gasous"></p>
+  <div class="carte" style="overflow-x:auto"><table class="ga" id="ga"></table></div>
+</section>
+
+<section>
+  <h2>Comment ça tourne</h2>
+  <p class="sous">De gauche à droite : où les agents lisent, ce qu'ils font, ce qu'ils produisent, ce que vous validez, et ce qui change vraiment.</p>
+  <div class="flux">
+    <div class="etape"><h3>1 · Ils lisent</h3>
+      <div class="bloc"><b>Le site</b><small>Supabase (inscriptions), Vercel (visites, erreurs)</small></div>
+      <div class="bloc"><b>Gmail</b><small>Réponses des cafés et torréfacteurs</small></div>
+      <div class="bloc"><b>Le web</b><small>Cafés à démarcher, concurrence, mots-clés</small></div>
+      <div class="bloc"><b>GitHub</b><small>Le code du site</small></div>
+    </div>
+    <div class="fleche">→</div>
+    <div class="etape"><h3>2 · Les agents</h3>
+      <div class="bloc site"><b>Équipe du site</b><small>Radar · Enchère · Vigie · Plume · Méca, toutes les 6 h. Cap fait la synthèse. Encre (mercredi), Balance (lundi).</small></div>
+      <div class="bloc mail"><b>Équipe démarchage</b><small>Cafés (8 h 36) · Torréfacteurs (9 h 43) · Écho, réponses (toutes les 2 h) · Suivi Gmail (12 h, 18 h) · Rangement (7 h 44)</small></div>
+      <div class="bloc"><b>Ce tableau</b><small>Rassemble tout chaque heure, de 7 h 52 à 22 h 52</small></div>
+    </div>
+    <div class="fleche">→</div>
+    <div class="etape"><h3>3 · Ils produisent</h3>
+      <div class="bloc site"><b>Journal</b><small>Rapports, alertes, propositions</small></div>
+      <div class="bloc site"><b>PR en brouillon</b><small>Corrections et articles du site</small></div>
+      <div class="bloc mail"><b>Brouillons Gmail</b><small>Prospection et réponses</small></div>
+      <div class="bloc mail"><b>Fichiers de suivi</b><small>Cafés, torréfacteurs</small></div>
+    </div>
+    <div class="fleche">→</div>
+    <div class="etape"><h3>4 · Vous validez</h3>
+      <div class="bloc vous"><b>Fusionner une PR</b><small>Sur GitHub</small></div>
+      <div class="bloc vous"><b>Envoyer un brouillon</b><small>Dans Gmail</small></div>
+      <div class="bloc vous"><b>Appliquer un réglage</b><small>Google Ads, Supabase, GTM</small></div>
+    </div>
+    <div class="fleche">→</div>
+    <div class="etape"><h3>5 · Effet réel</h3>
+      <div class="bloc"><b>Site mis à jour</b><small>Vercel publie tout seul</small></div>
+      <div class="bloc"><b>Mails partis</b><small>Benjamin en copie cachée</small></div>
+      <div class="bloc"><b>Pub ajustée</b><small>Budget inchangé sans vous</small></div>
+    </div>
+  </div>
+  <div class="legende"><span><i style="background:var(--encre)"></i>Site et pub</span><span><i style="border:2px solid var(--encre)"></i>Démarchage et Gmail</span><span><i style="background:var(--miel)"></i>Ce tableau</span></div>
+</section>
+
+<section>
+  <h2>La journée des agents</h2>
+  <p class="sous">Heure de Paris. Chaque point est un passage ; les points pâles sont déjà passés aujourd'hui.</p>
+  <div class="carte journee"><div class="grille" id="grille"></div></div>
+</section>
+
+<section>
+  <h2>Où en est chaque agent</h2>
+  <p class="sous">Dernier passage et dernier résultat.</p>
+  <div class="agents" id="agents"></div>
+</section>
+
+<section>
+  <h2>Qui fait quoi</h2>
+  <p class="sous" id="quisous">PR et commits récents du dépôt, par personne.</p>
+  <div class="qui" id="qui"></div>
+</section>
+
+<section>
+  <h2>Ce que l'équipe a appris</h2>
+  <p class="sous">Consignes que tous les agents relisent avant chaque passage. Elles s'enrichissent avec vos retours.</p>
+  <div class="carte"><ol class="lecons" id="lecons"></ol></div>
+</section>
+
+<section>
+  <h2>Journal récent</h2>
+  <p class="sous">Ce que les agents ont écrit, du plus récent au plus ancien.</p>
+  <div class="carte journal" id="journal"></div>
+</section>
+
+<section class="deux">
+  <div class="carte">
+    <h2>Les règles</h2>
+    <ul class="regles">
+      <li>Rien n'est publié, fusionné, envoyé ni dépensé sans vous.</li>
+      <li>Les PR des agents restent en brouillon.</li>
+      <li>Les mails restent en brouillon dans Gmail.</li>
+      <li>Un café ou torréfacteur qui refuse n'est jamais recontacté.</li>
+      <li>Une seule relance, 7 jours après, puis on arrête.</li>
+      <li>Supabase et Vercel en lecture seule pour les agents.</li>
+    </ul>
+  </div>
+  <div class="carte">
+    <h2>Où sont les choses</h2>
+    <div class="liens" style="margin-top:12px">
+      <a href="https://www.tassenette.fr" target="_blank">Le site<small>tassenette.fr</small></a>
+      <a href="https://www.tassenette.fr/pilotage/" target="_blank">Pilotage du site<small>Trafic et contacts</small></a>
+      <a href="https://claude.ai/artifact/S4kkzgeWG1yj9KyExA7C6r" target="_blank">Open space des agents<small>Vue 3D et journal complet</small></a>
+      <a href="https://github.com/amouremilien-eng/tasse-nette/pulls" target="_blank">PR à relire<small>GitHub</small></a>
+      <a href="https://mail.google.com/mail/u/0/#drafts" target="_blank">Brouillons Gmail<small>À valider</small></a>
+      <a href="https://ads.google.com" target="_blank">Google Ads<small>Campagne « Test 1 »</small></a>
+      <a href="https://supabase.com/dashboard/project/dbwqlvbkvjamxixkwegq" target="_blank">Supabase<small>Comptes et données</small></a>
+      <a href="https://vercel.com/dashboard" target="_blank">Vercel<small>Hébergement et analytics</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>Mis à jour automatiquement toutes les heures, de 7 h 52 à 22 h 52. Pour une mise à jour immédiate, demandez « actualise le tableau » dans le projet.</footer>
+</div>
+
+<script src="donnees.js"></script>
+<script>
+(function(){
+var D = window.TN; if(!D){document.body.insertAdjacentHTML('afterbegin','<p style="padding:24px">Fichier donnees.js introuvable : il doit rester à côté de ce fichier.</p>');return;}
+var $ = function(id){return document.getElementById(id)};
+var esc = function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var fmt = new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+var fmtCourt = new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+var NOM=D.projet||'Projet';$('projet').textContent=NOM;$('mono').textContent=NOM.charAt(0);document.title=NOM+' · suivi';
+$('maj').textContent = fmt.format(new Date(D.maj)).replace(':',' h ');
+
+// Heure de Paris actuelle
+function paris(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',weekday:'short',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value});return {h:+o.hour%24,m:+o.minute,j:o.weekday}}
+var P = paris(), maintenant = P.h + P.m/60;
+var joursIdx = {Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:0};
+function tourneAujourdhui(a){var j=joursIdx[P.j]; if(a.jours==='lundi')return j===1; if(a.jours==='mercredi')return j===3; if(a.jours.indexOf('ven')>-1)return j>=1&&j<=5; return true;}
+
+// Prochain passage
+var proch=null;
+D.agents.forEach(function(a){ if(!tourneAujourdhui(a)||a.id==='tableau')return; a.heures.forEach(function(h){var t=h+a.minute/60; if(t>maintenant && (!proch||t<proch.t)) proch={t:t,a:a};});});
+if(proch){var mins=Math.round((proch.t-maintenant)*60);$('prochain').textContent='Prochain passage : '+proch.a.nom+(mins<60?' dans '+mins+' min':' à '+Math.floor(proch.t)+' h '+String(Math.round((proch.t%1)*60)).padStart(2,'0'));}
+else $('prochain').textContent='Plus de passage aujourd’hui';
+
+// À faire
+var cles={}; try{cles=JSON.parse(localStorage.getItem('tn-fait')||'{}')}catch(e){}
+function rendAFaire(){
+  var reste=0;
+  $('afaire').innerHTML = D.attente.map(function(t,i){var k=t.quoi; var f=!!cles[k]; if(!f)reste++;
+    return '<label class="carte tache'+(f?' faite':'')+'"><input type="checkbox" data-k="'+esc(k)+'"'+(f?' checked':'')+'><div><div class="quoi">'+esc(t.quoi)+'</div><div class="detail">'+esc(t.detail)+'</div>'+(t.lien?'<a class="aller" href="'+esc(t.lien)+'" target="_blank" rel="noopener">Ouvrir '+esc(t.ou)+' →</a>':'')+(t.liens?'<div class="multi">'+t.liens.map(function(l){return '<a class="aller" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' →</a>'}).join('')+'</div>':'')+'<div><span class="etiq gris">proposé par '+esc(t.de)+'</span></div></div></label>';}).join('');
+  $('nbafaire').textContent = reste ? '· '+reste : '· tout est fait';
+  [].forEach.call(document.querySelectorAll('#afaire input'),function(c){c.onchange=function(){if(c.checked)cles[c.dataset.k]=1;else delete cles[c.dataset.k];try{localStorage.setItem('tn-fait',JSON.stringify(cles))}catch(e){}rendAFaire();};});
+}
+rendAFaire();
+
+// Chiffres
+var C=D.chiffres, K=D.cafes, T=D.torrefacteurs;
+function etapes(n,tot){var s='';for(var i=0;i<tot;i++)s+='<span'+(i<n?' class="on"':'')+'></span>';return '<div class="entonnoir">'+s+'</div>'}
+var tuiles=[
+  {lib:'Fiches demandées',val:C.inscriptions,note:C.inscriptions_note},
+  {lib:'Visites',val:C.visites==null?'–':C.visites,note:C.visites_note},
+  {lib:'Cafés démarchés',val:K.contactes,note:K.reponses+' réponse'+(K.reponses>1?'s':'')+' · '+K.interesses+' intéressé · '+K.refus+' refus'+(K.brouillons?' · '+K.brouillons+' brouillons':''),extra:etapes(K.reponses?2:1,4)},
+  {lib:'Torréfacteurs',val:T.contactes,note:T.reponses+' réponse · '+T.formulaires+' formulaires à remplir'+(T.brouillons?' · '+T.brouillons+' brouillons':''),extra:etapes(T.reponses?2:1,4)},
+  {lib:'Pub dépensée',val:C.pub_depense+' €',note:C.pub_fiches+' fiche venue de la pub · '+C.pub_note}
+];
+$('chiffres').innerHTML = tuiles.map(function(t){return '<div class="carte chiffre"><div class="lib">'+t.lib+'</div><div class="val">'+esc(t.val)+'</div><div class="note">'+esc(t.note)+'</div>'+(t.extra||'')+'</div>'}).join('');
+
+// Google Ads
+var GA=D.googleads;
+if(GA){
+  $('gasous').innerHTML=esc(GA.periode)+' · compte '+esc(GA.compte)+' · '+esc(GA.source)+' · <a href="'+esc(GA.lien)+'" target="_blank" rel="noopener" style="color:var(--encre)">ouvrir Google Ads</a>';
+  var n=function(v,suf){return v==null?'<span class="vide">–</span>':esc(String(v).replace('.',','))+(suf||'')};
+  var eur=function(v){return v==null?'<span class="vide">–</span>':esc(v.toFixed(2).replace('.',','))+' €'};
+  $('ga').innerHTML='<tr><th>Campagne</th><th>Statut</th><th>Budget / jour</th><th>Impressions</th><th>Clics</th><th>CPC moyen</th><th>Coût</th><th>Conversions</th><th>Coût / conversion</th></tr>'+GA.campagnes.map(function(c){
+    var cpc=(c.cout!=null&&c.clics)?c.cout/c.clics:null, cpa=(c.cout!=null&&c.conversions)?c.cout/c.conversions:null;
+    return '<tr><td>'+esc(c.nom)+'</td><td>'+esc(c.statut)+'</td><td>'+eur(c.budget_jour)+'</td><td>'+n(c.impressions)+'</td><td>'+n(c.clics)+'</td><td>'+eur(cpc)+'</td><td>'+eur(c.cout)+'</td><td>'+n(c.conversions)+'</td><td>'+eur(cpa)+'</td></tr>';}).join('');
+}
+// Journée
+var X=function(h){return (h/24*100)+'%'};
+var html='<div class="heures"><div></div><div class="piste">';
+for(var h=0;h<24;h+=3) html+='<span style="left:'+X(h)+'">'+h+' h</span>';
+html+='</div></div>';
+D.agents.forEach(function(a){
+  var auj=tourneAujourdhui(a);
+  html+='<div class="ligne"><div class="nomag" title="'+esc(a.role)+'">'+esc(a.nom)+'<small>'+(a.jours==='tous les jours'?'':esc(a.jours))+'</small></div><div class="piste">';
+  a.heures.forEach(function(h){var t=h+a.minute/60;html+='<span class="point '+a.famille+(auj&&t<maintenant?' passe':'')+'" style="left:'+X(t)+(auj?'':';opacity:.25')+'" title="'+esc(a.nom)+' · '+h+' h '+String(a.minute).padStart(2,'0')+'"></span>';});
+  html+='</div></div>';
+});
+$('grille').innerHTML=html;
+var piste=document.querySelector('#grille .ligne .piste');
+var ligneNow=document.createElement('div');ligneNow.className='maintenant';ligneNow.dataset.h='maintenant · '+P.h+' h '+String(P.m).padStart(2,'0');
+var g=$('grille'); g.style.paddingTop='18px';
+var gauche=200; ligneNow.style.left='calc('+gauche+'px + (100% - '+gauche+'px) * '+(maintenant/24)+')'; ligneNow.style.top='18px';
+g.appendChild(ligneNow);
+
+// Agents
+$('agents').innerHTML = D.agents.filter(function(a){return a.id!=='tableau'}).map(function(a){
+  var e=(D.etat||{})[a.id]||{};
+  var hs=a.heures.map(function(h){return h+' h '+String(a.minute).padStart(2,'0')}).join(' · ');
+  var st=e.statut==='travaille'?'<span class="statut travaille">au travail</span>':(e.fin?'<span class="statut">en pause</span>':'<span class="statut mail">tâche planifiée</span>');
+  return '<div class="carte agent"><div class="haut"><h3>'+esc(a.nom)+'</h3>'+st+'</div><div class="role">'+esc(a.role)+'</div><div class="meta">'+esc(a.jours)+' · '+hs+'<br>Produit : '+esc(a.sortie)+' · Lit : '+esc(a.sources.join(', '))+'</div>'+(((D.lecons||{}).agents||{})[a.id]||[]).map(function(x){return '<div class="meta" style="margin-top:4px">Leçon : '+esc(x)+'</div>'}).join('')+(e.resultat?'<div class="res">'+esc(e.resultat)+'<div class="meta">'+fmtCourt.format(new Date(e.fin))+'</div></div>':'')+'</div>';
+}).join('');
+
+// Qui fait quoi
+var Q=D.qui;
+if(Q){
+  var gens=[{id:'emil',nom:'Emil',role:'Dont le travail demandé à Claude dans les fils du projet'},{id:'ben',nom:'Ben',role:Q.ben_login?'GitHub : '+Q.ben_login:'Contributeur (login GitHub à venir)'},{id:'agents',nom:'Agents',role:'Tâches planifiées (branches agents/)'}];
+  $('quisous').textContent='PR et commits récents du dépôt, par personne · relevé du '+fmtCourt.format(new Date(Q.maj));
+  $('qui').innerHTML=gens.map(function(g){
+    var prs=(Q.prs||[]).filter(function(p){return p.qui===g.id}).slice(0,5);
+    var tp=(Q.totaux.prs||{})[g.id]||0, tc=(Q.totaux.commits||{})[g.id]||0;
+    return '<div class="carte"><div class="tete"><h3>'+esc(g.nom)+'</h3><span class="tot">'+tp+' PR · '+tc+' commits</span></div><div class="role">'+esc(g.role)+'</div>'+
+      (prs.length?'<ul>'+prs.map(function(p){return '<li><a href="'+esc(p.lien)+'" target="_blank" rel="noopener">#'+p.n+' '+esc(p.titre)+'</a><small>'+esc(p.etat)+' · '+fmtCourt.format(new Date(p.date))+'</small></li>'}).join('')+'</ul>':'<div class="rien">Rien pour l’instant.</div>')+'</div>';
+  }).join('');
+}
+// Leçons
+var L=D.lecons||{equipe:[],agents:{}};
+$('lecons').innerHTML=(L.equipe||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')||'<li>Aucune pour l’instant.</li>';
+// Journal
+var noms={}; D.agents.forEach(function(a){noms[a.id]=a.nom});
+var types={rapport:'Rapport',validation:'À valider',pr:'PR',alerte:'Alerte'};
+$('journal').innerHTML = D.journal.map(function(j){return '<div class="entree"><time>'+fmtCourt.format(new Date(j.t))+'</time><div><span class="type '+j.type+'">'+(types[j.type]||j.type)+'</span> · '+esc(noms[j.agent]||j.agent)+'</div><div>'+esc(j.titre)+'</div></div>'}).join('');
+})();
+</script>
+</body>
+</html>

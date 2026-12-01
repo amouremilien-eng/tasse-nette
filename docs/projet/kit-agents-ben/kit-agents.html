@@ -1,0 +1,182 @@
+<title>Kit agents business</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, guide pratique à suivre
+   IDEA le tableau de service d'une équipe : qui passe à quelle heure
+   PICTURE une journée de 24 h, une ligne par agent, ses passages en pastilles
+   COLOUR ice ground, ink, un rose vif pour l'action
+   TYPE Space Grotesk + Inter
+   LAYOUT titre et résumé en haut, journée pleine largeur, puis étapes, agents, règles */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f8);--soft:light-dark(#4a6a76,#9cc0cc);--card:light-dark(#ffffff,#0c3242);--line:light-dark(#b9dbe6,#1d4a5b);--hot:#ff2e7e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700;max-width:18ch}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+h3{font-size:19px}
+.lead{font-size:18px;max-width:62ch;margin:14px 0 0;color:var(--soft)}
+.top{display:grid;gap:24px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.facts b{display:block;font:700 30px "Space Grotesk",sans-serif;color:var(--hot)}
+.facts span{font-size:13px;color:var(--soft)}
+.day{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 10px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:10px;height:30px}
+.row .n{font-weight:600;font-size:14px;white-space:nowrap}
+.track{position:relative;height:100%;border-left:1px solid var(--line)}
+.track::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--line)}
+.dot{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);z-index:1}
+.row.cap .dot{background:var(--hot)}
+.axis{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:13px;color:var(--soft)}
+.axis div:last-child{display:flex;justify-content:space-between}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:15px;margin-right:10px}
+.step p{margin:10px 0 0;font-size:15px}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ag{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ag .when{font-size:13px;color:var(--soft)}
+.ag p{margin:0;font-size:15px}
+.ag.first{border-color:var(--hot)}
+.tag{font-size:12px;color:var(--hot);font-weight:600}
+button{font:600 14px Inter,sans-serif;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:8px;padding:10px 14px;cursor:pointer;align-self:flex-start;min-height:44px}
+button:hover{background:var(--ink);color:var(--bg)}
+button.ok{border-color:var(--hot);color:var(--hot);background:transparent}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+ul{margin:0;padding-left:20px}li{margin:6px 0}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+@media(max-width:760px){.top,.two{grid-template-columns:1fr}.row,.axis{grid-template-columns:76px minmax(0,1fr)}.row .n{font-size:13px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Ton équipe d'agents, prête à lancer un business</h1>
+      <p class="lead">La même organisation que Tasse Nette, rendue générique. Tu la recrées sur ton propre compte Claude : un projet, des tâches planifiées, un carnet de leçons. Rien ne part, ne se publie ni ne se paie sans ton accord.</p>
+    </div>
+    <div class="facts">
+      <div><b>10</b><span>agents prêts à copier</span></div>
+      <div><b>3</b><span>pour démarrer</span></div>
+      <div><b>~20 min</b><span>de mise en place</span></div>
+    </div>
+  </div>
+  <div class="day" aria-label="Passages des agents sur une journée">
+    <div id="rows"></div>
+    <div class="axis"><div></div><div><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div></div>
+  </div>
+  <p class="note">Exemple de journée type : chaque pastille est un passage d'agent. Le chef d'équipe (en rose) passe en dernier pour faire la synthèse.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Mise en place en 5 étapes</h2>
+  <div class="steps">
+    <div class="step"><h3>Créer le projet</h3><p>Sur claude.ai/code, crée un projet au nom de ton business. Ajoute ton dépôt GitHub si tu as un site (sinon, plus tard).</p></div>
+    <div class="step"><h3>Brancher les outils</h3><p>Dans les réglages Claude, connecte ce qui sert : Gmail, GitHub, Vercel, Google Analytics, Supabase… Les agents n'utilisent que ce qui est connecté.</p></div>
+    <div class="step"><h3>Remplir la fiche</h3><p>Complète la fiche business ci-dessous et colle-la dans les instructions du projet. C'est le cerveau commun de tous les agents.</p></div>
+    <div class="step"><h3>Lancer 3 agents</h3><p>Colle le message de démarrage dans le chat du projet. Claude crée les tâches planifiées de Cap, Radar et Démarchage.</p></div>
+    <div class="step"><h3>Ajouter au fil de l'eau</h3><p>Après une semaine, ajoute un agent à la fois avec son bouton « Copier ». Moins d'agents bien réglés vaut mieux qu'une armée bruyante.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Fiche business</h2>
+    <pre id="fiche"></pre>
+    <button data-copy="fiche" style="margin-top:12px">Copier la fiche</button>
+  </div>
+  <div>
+    <h2>Message de démarrage</h2>
+    <pre id="start"></pre>
+    <button data-copy="start" style="margin-top:12px">Copier le message</button>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Les agents</h2>
+  <p class="lead" style="margin:-6px 0 20px">Chaque bouton copie la consigne complète, avec la méthode des leçons et les règles déjà incluses. Colle-la dans le chat du projet en disant « crée cette tâche planifiée ».</p>
+  <div class="agents" id="agents"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Comment l'équipe apprend</h2>
+    <ul>
+      <li>Au début de chaque passage, l'agent relit <b>agents/lecons/&lt;son nom&gt;.md</b> et <b>agents/lecons/equipe.md</b>.</li>
+      <li>À la fin, il réécrit son fichier : 20 lignes max, datées, ce qui a marché, ce qui a raté, ce qu'il fera autrement.</li>
+      <li>Il ajoute une ligne au <b>agents/journal.md</b> : date, agent, ce qu'il a fait, ce qui attend ta validation.</li>
+      <li>Le vendredi à 17 h, Cap relit tout et réécrit <b>equipe.md</b> : 15 consignes max, valables pour tous.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Règles non négociables</h2>
+    <ul>
+      <li>Rien n'est envoyé, publié, fusionné ou payé sans ton accord : brouillons Gmail et PR en brouillon uniquement.</li>
+      <li>Aucun budget pub dépensé ni modifié par un agent.</li>
+      <li>Prospection : e-mails publics seulement, un message par entreprise, jamais de relance à qui a dit non (liste <b>ne-pas-recontacter.md</b>).</li>
+      <li>Pas de pixel ni de suivi avant consentement (RGPD).</li>
+      <li>Avant toute idée nouvelle, vérifier à fond qu'aucun concurrent ne la fait déjà.</li>
+    </ul>
+  </div>
+</div></section>
+
+<script>
+{
+const A=[
+ {id:"cap",n:"Cap",r:"Chef d'équipe",h:[5,11,17,23],w:"Toutes les 6 h (5, 11, 17, 23 h) + vendredi 17 h",first:1,
+  m:"Tu es Cap, chef d'équipe. Lis agents/journal.md depuis ton dernier passage. Résume en 5 lignes ce qui a avancé, ce qui bloque et ce qui attend la validation de [PRÉNOM], et fixe les 3 priorités du prochain cycle dans agents/priorites.md. Le vendredi à 17 h : relis toutes les leçons des agents et réécris agents/lecons/equipe.md (15 consignes max, datées)."},
+ {id:"radar",n:"Radar",r:"Chiffres et trafic",h:[0,6,12,18],w:"Toutes les 6 h (0, 6, 12, 18 h)",first:1,
+  m:"Tu es Radar. Relève les chiffres clés de [NOM DU BUSINESS] (visites, sources, conversions, inscriptions, ventes) avec les outils connectés. Compare avec ton dernier relevé, signale toute hausse ou baisse de plus de 20 % et propose une explication vérifiable. Écris le relevé dans agents/chiffres.md."},
+ {id:"demarchage",n:"Démarchage",r:"Prospection",h:[8.6],w:"Chaque jour ouvré à 8 h 36",first:1,
+  m:"Tu es Démarchage. Trouve [N] nouveaux prospects correspondant à [CIBLE] avec une adresse e-mail publique, absents de agents/prospects.md et de ne-pas-recontacter.md. Prépare pour chacun un brouillon Gmail court et concret (besoin, proposition, lien [SITE]), sans ton insistant ni « IA ». N'envoie rien : [PRÉNOM] valide chaque envoi. Ajoute-les à agents/prospects.md."},
+ {id:"echo",n:"Écho",r:"Réponses",h:[8.4,10.4,12.4,14.4,16.4,18.4,20.4],w:"Toutes les 2 h de 8 h à 20 h",
+  m:"Tu es Écho. Lis les nouvelles réponses reçues dans Gmail (prospects, clients, partenaires). Pour chacune, prépare un brouillon de réponse et note son statut dans agents/prospects.md. Si quelqu'un refuse, ajoute-le à ne-pas-recontacter.md. N'envoie rien."},
+ {id:"vigie",n:"Vigie",r:"SEO et veille",h:[2,8,14,20],w:"Toutes les 6 h (2, 8, 14, 20 h)",
+  m:"Tu es Vigie. Surveille le référencement de [SITE] et ce que font les concurrents. Note les mots-clés à viser et les sujets d'article dans agents/idees-articles.md. Signale tout nouveau concurrent sérieux."},
+ {id:"plume",n:"Plume",r:"Textes et parcours",h:[3,9,15,21],w:"Toutes les 6 h (3, 9, 15, 21 h)",
+  m:"Tu es Plume. Relis une page de [SITE] par passage, du point de vue d'un client pressé. Propose une seule amélioration concrète (titre, bouton, texte, étape en trop) en PR brouillon, avec la raison en une phrase."},
+ {id:"meca",n:"Méca",r:"Technique",h:[4,10,16,22],w:"Toutes les 6 h (4, 10, 16, 22 h)",
+  m:"Tu es Méca. Vérifie que [SITE] fonctionne : pages en erreur, liens cassés, lenteur, failles de sécurité, dépendances à jour. Corrige un problème par passage en PR brouillon. Signale tout incident grave en tête du journal."},
+ {id:"enchere",n:"Enchère",r:"Publicité",h:[1,7,13,19],w:"Toutes les 6 h (1, 7, 13, 19 h)",
+  m:"Tu es Enchère. Analyse les campagnes publicitaires en cours (coût par clic, conversions). Propose dans agents/pub.md les ajustements à faire, chiffrés. Tu ne modifies ni ne dépenses aucun budget."},
+ {id:"encre",n:"Encre",r:"Articles",h:[10.6],w:"Le mercredi à 10 h 37",
+  m:"Tu es Encre. Prends le meilleur sujet de agents/idees-articles.md et écris un article utile et précis pour [CIBLE], avec sources. Livre-le en PR brouillon."},
+ {id:"balance",n:"Balance",r:"Tests A/B",h:[10.7],w:"Le lundi à 10 h 41",
+  m:"Tu es Balance. Mesure le test A/B en cours sur [SITE] et dis s'il est concluant (assez de visites, écart net). Propose le test suivant dans agents/tests.md. Ne mets rien en ligne."}
+];
+const common=m=>`${m}
+
+Méthode (à chaque passage) :
+1. Commence par lire agents/lecons/equipe.md, ton fichier agents/lecons/<ton nom>.md et agents/priorites.md.
+2. Fais ta mission.
+3. Ajoute une ligne à agents/journal.md : date, ton nom, ce que tu as fait, ce qui attend la validation de [PRÉNOM].
+4. Réécris ton fichier de leçons : 20 lignes max, datées (ce qui marche, ce qui rate, ce que tu changes).
+
+Règles : rien d'envoyé, publié, fusionné ou payé sans accord de [PRÉNOM]. Brouillons Gmail et PR en brouillon uniquement. Réponses courtes, en français.`;
+const fiche=`Nom du business : [NOM DU BUSINESS]
+Site : [SITE]
+Ce qu'on vend : [OFFRE EN UNE PHRASE]
+Pour qui : [CIBLE]
+Promesse : [CE QUE LE CLIENT GAGNE]
+Prix : [PRIX]
+Ton : sobre, concret, jamais insistant
+Responsable : [PRÉNOM] (valide tout envoi, publication, dépense)
+Dossier des agents : agents/ (journal.md, priorites.md, lecons/, prospects.md, ne-pas-recontacter.md)`;
+const start=`Crée trois tâches planifiées dans ce projet, heure de Paris, un nouveau fil par passage, notifications coupées :
+1. Cap : toutes les 6 h à 5, 11, 17 et 23 h (minute 7).
+2. Radar : toutes les 6 h à 0, 6, 12 et 18 h (minute 7).
+3. Démarchage : jours ouvrés à 8 h 36.
+Je colle juste après la consigne de chacun. Crée aussi le dossier agents/ avec journal.md, priorites.md, prospects.md, ne-pas-recontacter.md et lecons/equipe.md vides.`;
+const $=id=>document.getElementById(id);
+$("fiche").textContent=fiche;$("start").textContent=start;
+$("rows").innerHTML=A.map(a=>`<div class="row${a.id=="cap"?" cap":""}"><span class="n">${a.n}</span><div class="track">${a.h.map(h=>`<i class="dot" style="left:${h/24*100}%"></i>`).join("")}</div></div>`).join("");
+const txt={fiche,start};
+$("agents").innerHTML=A.map(a=>{txt[a.id]=common(a.m);return `<div class="ag${a.first?" first":""}">${a.first?'<span class="tag">Pour démarrer</span>':""}<h3>${a.n} · ${a.r}</h3><span class="when">${a.w}</span><p>${a.m}</p><button data-copy="${a.id}">Copier la consigne</button></div>`}).join("");
+document.addEventListener("click",async e=>{const b=e.target.closest("button[data-copy]");if(!b)return;const old=b.textContent;try{await navigator.clipboard.writeText(txt[b.dataset.copy]);b.textContent="Copié";}catch(_){b.textContent="Sélectionne le texte à la main";}b.classList.add("ok");setTimeout(()=>{b.textContent=old;b.classList.remove("ok")},1800)});
+}
+</script>

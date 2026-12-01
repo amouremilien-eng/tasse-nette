@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tasse Nette · Le marché</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Même univers que le tableau caisse : papier, encre café, notes manuscrites. Résumé en haut, détail ensuite. */
+:root{--bg:#f4ebdd;--paper:#fffaf1;--ink:#3a281d;--soft:#8c7563;--line:#eadcc8;--coffee:#6b4226;--crema:#d39a5c;--milk:#efdcc1;--sage:#6f8c5f;--terra:#c4643f;--kraft:#e8d3b0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;background-image:radial-gradient(circle at 12% 8%,#f9e9cf 0,transparent 35%),radial-gradient(circle at 90% 60%,#efe0c9 0,transparent 40%)}
+.wrap{max-width:1060px;margin:0 auto;padding-block:26px 44px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:balance}
+.hand{font-family:Caveat,cursive;color:var(--terra);font-size:24px;line-height:1}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"Space Mono",ui-monospace,monospace}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:18px;color:var(--coffee)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs span{padding:6px 14px;border-radius:99px;font-size:13px;color:var(--soft);background:#fffaf180}.tabs .on{background:var(--coffee);color:var(--paper)}
+.demo{font-size:12px;background:var(--kraft);color:var(--coffee);border-radius:99px;padding:4px 12px}
+
+.hero{background:var(--paper);border-radius:28px;padding:28px 32px;display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;box-shadow:0 10px 30px -18px #6b422666;margin-bottom:24px}
+.hero h1{font-size:40px;letter-spacing:-.5px;line-height:1.1}.hero h1 em{font-style:italic;color:var(--crema);font-weight:500}
+.hero p{color:var(--soft);margin:10px 0 0;max-width:56ch}
+.verdict{background:var(--milk);border-radius:6px 22px 22px 22px;padding:18px 20px;position:relative;transform:rotate(-.6deg);box-shadow:0 8px 18px -12px #6b4226aa}
+.verdict .hand{font-size:26px}
+.verdict b.big{display:block;font-family:Fraunces,serif;font-size:38px;color:var(--sage);line-height:1.05;margin:4px 0}
+.verdict small{color:var(--coffee);display:block}
+.verdict .why{margin-top:10px;font-size:13.5px;color:var(--ink)}
+
+.sec{display:flex;align-items:baseline;gap:12px;margin:0 4px 12px;flex-wrap:wrap}.sec h2{font-size:23px}.sec .hand{font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.c{background:var(--paper);border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.c .h{display:flex;align-items:center;gap:10px}
+.c .ico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--milk);flex:none}
+.c h3{font-size:17px;line-height:1.15}.c .src{font-size:11.5px;color:var(--soft)}
+.c .v{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.c .v .pill{margin-left:auto}.c .v span{white-space:nowrap}
+.c .v b{font-family:Fraunces,serif;font-size:25px;color:var(--coffee)}.c .v span{font-size:12px;color:var(--soft)}
+.pill{font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.down{background:#e3ecd9;color:#4d6b3f}.up{background:#f6dccf;color:#a2482a}.flat{background:var(--line);color:var(--soft)}
+.c svg{width:100%;height:46px;display:block}
+.c .eff{border-top:1px dashed var(--line);padding-top:7px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.c .eff b{font-weight:600}
+
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:28px}
+.box{background:var(--paper);border-radius:22px;padding:18px 20px;min-width:0}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--soft);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+td .d{font-family:Fraunces,serif;font-weight:500}
+.tot td{font-weight:600;background:#f9f0e2}
+.lag{display:grid;gap:12px;margin-top:8px}
+.lag .row{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;font-size:13px}
+.lag .track{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/6));border-radius:6px}
+.lag .track i{position:absolute;top:4px;bottom:4px;border-radius:99px;background:var(--crema)}
+.lag .axis{display:grid;grid-template-columns:96px repeat(6,1fr);font-size:11px;color:var(--soft);gap:0 0}.lag .axis span{text-align:right}.lag .axis{column-gap:0}.lag .row,.lag .axis{column-gap:10px}.lag .axis{grid-template-columns:96px 1fr}.lag .axis .ax{display:grid;grid-template-columns:repeat(6,1fr)}
+.tip{margin-top:14px;background:var(--kraft);border-radius:6px 16px 16px 16px;padding:12px 14px;font-size:13.5px}
+.foot{font-size:12.5px;color:var(--soft);display:grid;gap:4px;padding:0 4px}
+.foot b{color:var(--coffee);font-weight:600}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.two{grid-template-columns:1fr}.hero h1{font-size:32px}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+.regl{background:var(--paper);border-radius:22px;padding:18px 20px;margin-bottom:26px;display:grid;grid-template-columns:1fr 1.9fr;gap:8px 24px;align-items:start}
+.regl h2{font-size:21px}.regl p{margin:4px 0 0;font-size:13.5px;color:var(--soft);max-width:52ch}
+.regl-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px}
+.regl label{display:grid;gap:4px;font-size:12px;color:var(--soft);letter-spacing:.02em}
+.regl select,.regl input{font:500 15px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;width:100%;min-width:0}
+.regl .in{position:relative;display:block}.regl .in input{padding-right:58px}.regl .in i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;color:var(--soft)}
+.regl input::placeholder{color:var(--soft)}
+.regl select:focus-visible,.regl input:focus-visible{outline:2px solid var(--crema);outline-offset:1px}
+.regl-note{grid-column:1/-1;font-size:12.5px;color:var(--coffee)}
+@media (max-width:820px){.regl{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+
+<div class="top">
+  <div class="brand">Tasse Nette</div>
+  <div class="tabs"><span>Ma caisse</span><span>Énergie</span><span class="on">Le marché</span></div>
+  <span class="demo" id="etat">Cours réels</span>
+</div>
+
+<section class="hero">
+  <div>
+    <span class="hand" id="asof"></span>
+    <h1>Le cours des matières premières, <em>traduit en tasses</em></h1>
+    <p>On suit chaque jour la bourse du café, le prix du lait, du cacao, du sucre et des gobelets. On calcule ce que ça change sur le coût de vos boissons, avant que vos fournisseurs ne le répercutent sur leurs factures.</p>
+  </div>
+  <div class="verdict">
+    <span class="hand">À retenir</span>
+    <b class="big num" id="vBig">−0 €</b>
+    <small id="vSub"></small>
+    <div class="why" id="vWhy"></div>
+  </div>
+</section>
+
+<section class="regl" aria-label="Vos prix d'achat">
+  <div class="regl-txt"><h2>Vos prix d'achat</h2><p>La bourse est la même partout. Ce qui change d'une région à l'autre, c'est le prix que vous payez à vos fournisseurs. Entrez celui de vos factures, ou laissez vide : on applique l'écart moyen mesuré par l'Insee pour votre région.</p></div>
+  <div class="regl-f">
+    <label for="region">Région<select id="region"><option value="prov">Province</option><option value="idf">Région parisienne</option><option value="corse">Corse</option></select></label>
+    <label for="pCafe">Café torréfié<span class="in"><input id="pCafe" inputmode="decimal" autocomplete="off"><i>€/kg</i></span></label>
+    <label for="pLait">Lait<span class="in"><input id="pLait" inputmode="decimal" autocomplete="off"><i>€/L</i></span></label>
+    <label for="pCacao">Chocolat en poudre<span class="in"><input id="pCacao" inputmode="decimal" autocomplete="off"><i>€/kg</i></span></label>
+    <label for="pGob">Gobelet<span class="in"><input id="pGob" inputmode="decimal" autocomplete="off"><i>€/pièce</i></span></label>
+  </div>
+  <div class="regl-note" id="reglNote"></div>
+</section>
+
+<div class="sec"><h2>Vos ingrédients</h2><span class="hand">sur 12 mois</span></div>
+<div class="grid" id="cards"></div>
+
+<div class="two">
+  <div class="box">
+    <div class="sec" style="margin:0 0 6px"><h2>Vos boissons dans 3 mois</h2></div>
+    <div class="tbl"><table id="drinks"><thead><tr><th>Boisson</th><th class="r">Coût aujourd'hui</th><th class="r">Dans 3 mois</th><th class="r">Écart / mois</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="box">
+    <div class="sec" style="margin:0 0 6px"><h2>Quand ça arrive</h2></div>
+    <div style="font-size:13px;color:var(--soft)">Délai habituel entre la bourse et la facture</div>
+    <div class="lag" id="lag"></div>
+    <div class="tip" id="tip"></div>
+  </div>
+</div>
+
+<div class="foot">
+  <div><b>Sources :</b> café arabica, cacao et sucre : contrats à terme des bourses de New York (ICE), relevés chaque jour. Euro-dollar : Banque centrale européenne, chaque jour. Robusta : Banque mondiale, mensuel. Lait : prix à la consommation en France, Eurostat, mensuel. Gobelets : prix de production du papier-carton en France, Eurostat, mensuel. Écarts régionaux : Insee, comparaison spatiale des prix 2022 (alimentation : +7,2 % en région parisienne, +14 % en Corse).</div>
+  <div>Recettes et ventes : café d'exemple. Avec un vrai client, elles viennent de sa caisse. Les projections sont des estimations, pas une promesse de prix.</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+// Adresse de la fonction « cours » une fois déployée (voir api/cours/index.ts). Vide : on part du dernier relevé enregistré.
+const API='https://dbwqlvbkvjamxixkwegq.supabase.co/functions/v1/cours';
+const SNAP={"maj": "2026-11-29T19:55:00Z", "fut": {"arabica": {"unit": "USX", "last": 265.65, "at": "2026-11-25T18:58:41Z", "pts": [["2025-12-01", 406.25], ["2025-12-08", 397.2], ["2025-12-15", 340.65], ["2025-12-22", 350.25], ["2025-12-29", 357.3], ["2026-01-05", 357.65], ["2026-01-12", 355.3], ["2026-01-19", 350.9], ["2026-01-26", 332.25], ["2026-02-02", 296.55], ["2026-02-09", 300.05], ["2026-02-16", 288.3], ["2026-02-23", 284.6], ["2026-03-02", 297.6], ["2026-03-09", 290.35], ["2026-03-16", 309.75], ["2026-03-23", 301.7], ["2026-03-30", 295.4], ["2026-04-06", 300.1], ["2026-04-13", 289.3], ["2026-04-20", 309.8], ["2026-04-27", 302], ["2026-05-04", 289.7], ["2026-05-11", 284.6], ["2026-05-18", 272.35], ["2026-05-25", 265.6], ["2026-06-01", 246.5], ["2026-06-08", 257.2], ["2026-06-15", 275.1], ["2026-06-22", 286.75], ["2026-06-29", 315.65], ["2026-07-06", 343], ["2026-07-13", 328.45], ["2026-07-20", 313.8], ["2026-07-27", 332.1], ["2026-08-03", 335.55], ["2026-08-10", 338.1], ["2026-08-17", 358.75], ["2026-08-24", 345.85], ["2026-08-31", 324.25], ["2026-09-07", 313.65], ["2026-09-14", 294.55], ["2026-09-21", 278.6], ["2026-09-28", 288.75], ["2026-10-05", 286.95], ["2026-10-12", 305.6], ["2026-10-19", 307.45], ["2026-10-26", 287.2], ["2026-11-02", 280], ["2026-11-09", 278.65], ["2026-11-16", 274.85], ["2026-11-23", 265.65]]}, "cacao": {"unit": "USD", "last": 5191, "at": "2026-11-24T23:20:38Z", "pts": [["2025-12-01", 5643], ["2025-12-08", 6226], ["2025-12-15", 5845], ["2025-12-22", 5953], ["2025-12-29", 5871], ["2026-01-05", 5345], ["2026-01-12", 5076], ["2026-01-19", 4201], ["2026-01-26", 4165], ["2026-02-02", 4197], ["2026-02-09", 3581], ["2026-02-16", 3080], ["2026-02-23", 2798], ["2026-03-02", 3138], ["2026-03-09", 3205], ["2026-03-16", 3255], ["2026-03-23", 3165], ["2026-03-30", 3245], ["2026-04-06", 3246], ["2026-04-13", 3186], ["2026-04-20", 3349], ["2026-04-27", 3521], ["2026-05-04", 4113], ["2026-05-11", 4002], ["2026-05-18", 3796], ["2026-05-25", 3923], ["2026-06-01", 3762], ["2026-06-08", 3779], ["2026-06-15", 4143], ["2026-06-22", 5014], ["2026-06-29", 4949], ["2026-07-06", 5919], ["2026-07-13", 5533], ["2026-07-20", 5376], ["2026-07-27", 5397], ["2026-08-03", 5782], ["2026-08-10", 5734], ["2026-08-17", 5990], ["2026-08-24", 6527], ["2026-08-31", 6082], ["2026-09-07", 5933], ["2026-09-14", 5327], ["2026-09-21", 5619], ["2026-09-28", 5670], ["2026-10-05", 5665], ["2026-10-12", 5645], ["2026-10-19", 5592], ["2026-10-26", 5453], ["2026-11-02", 5155], ["2026-11-09", 5119], ["2026-11-16", 5125], ["2026-11-23", 5191]]}, "sucre": {"unit": "USX", "last": 18.81, "at": "2026-11-27T18:59:59Z", "pts": [["2025-12-01", 14.8], ["2025-12-08", 15.1], ["2025-12-15", 14.82], ["2025-12-22", 15.17], ["2025-12-29", 14.6], ["2026-01-05", 14.89], ["2026-01-12", 14.96], ["2026-01-19", 14.73], ["2026-01-26", 14.27], ["2026-02-02", 14.11], ["2026-02-09", 13.78], ["2026-02-16", 14.3], ["2026-02-23", 14.3], ["2026-03-02", 14.1], ["2026-03-09", 14.37], ["2026-03-16", 15.7], ["2026-03-23", 15.76], ["2026-03-30", 15], ["2026-04-06", 13.75], ["2026-04-13", 13.31], ["2026-04-20", 13.93], ["2026-04-27", 14.95], ["2026-05-04", 14.69], ["2026-05-11", 14.8], ["2026-05-18", 14.7], ["2026-05-25", 14.06], ["2026-06-01", 14.14], ["2026-06-08", 13.7], ["2026-06-15", 13.59], ["2026-06-22", 13.98], ["2026-06-29", 14.85], ["2026-07-06", 14.88], ["2026-07-13", 14.83], ["2026-07-20", 14.77], ["2026-07-27", 14.66], ["2026-08-03", 16.45], ["2026-08-10", 16.6], ["2026-08-17", 17.61], ["2026-08-24", 17.56], ["2026-08-31", 18.07], ["2026-09-07", 18.15], ["2026-09-14", 17.36], ["2026-09-21", 17.5], ["2026-09-28", 19.93], ["2026-10-05", 20.25], ["2026-10-12", 20.85], ["2026-10-19", 20.24], ["2026-10-26", 19.36], ["2026-11-02", 18.24], ["2026-11-09", 18.41], ["2026-11-16", 17.03], ["2026-11-23", 18.81]]}}, "eurusd": {"date": "2026-11-27", "value": 1.0957}, "mensuel": {"robusta": [["2025-10", 215.06], ["2025-11", 214.83], ["2025-12", 190.24], ["2026-01", 192.29], ["2026-02", 179.59], ["2026-03", 176.76], ["2026-04", 164.65], ["2026-05", 166.51], ["2026-06", 169.39], ["2026-07", 185.23], ["2026-08", 180.54], ["2026-09", 167.51]], "lait": [["2025-10", 100.27], ["2025-11", 100.31], ["2025-12", 100.34], ["2026-01", 100.39], ["2026-02", 100.4], ["2026-03", 100.59], ["2026-04", 100.52], ["2026-05", 100.59], ["2026-06", 100.44], ["2026-07", 100.53], ["2026-08", 100.66], ["2026-09", 100.5]], "papier": [["2025-10", 115.6], ["2025-11", 115.4], ["2025-12", 114.7], ["2026-01", 113.8], ["2026-02", 113.5], ["2026-03", 113.6], ["2026-04", 115.1], ["2026-05", 116.3], ["2026-06", 116.9], ["2026-07", 117.9], ["2026-08", 118.6], ["2026-09", 120.5]]}};
+const LB=2.20462,MN=['jan','fév','mar','avr','mai','juin','juil','août','sep','oct','nov','déc'];
+const REG={prov:{n:'Province',k:1},idf:{n:'Région parisienne',k:1.072},corse:{n:'Corse',k:1.14}};
+const DEF={cafe:21,lait:1.05,cacao:11,gob:.085}; // prix d'achat moyens en province
+const ICO={
+ arabica:'<path d="M18 6c-6 0-10 5-10 12s4 12 10 12 10-5 10-12S24 6 18 6Z" fill="#6b4226"/><path d="M19 8c-4 4-4 16-1 20" stroke="#d39a5c" stroke-width="2" fill="none"/>',
+ robusta:'<ellipse cx="18" cy="18" rx="9" ry="11" fill="#8a5a3b"/><path d="M18 8v20" stroke="#efdcc1" stroke-width="2"/>',
+ lait:'<path d="M14 6h8v5l3 5v14H11V16l3-5Z" fill="#fffaf1" stroke="#6b4226" stroke-width="1.6"/><rect x="11" y="19" width="14" height="6" fill="#d39a5c"/>',
+ cacao:'<path d="M18 5c5 3 7 9 7 13s-2 10-7 13c-5-3-7-9-7-13s2-10 7-13Z" fill="#7a3f24"/><path d="M14 13h8M13 18h10M14 23h8" stroke="#d39a5c" stroke-width="1.4"/>',
+ sucre:'<rect x="9" y="12" width="12" height="12" rx="2" fill="#fffaf1" stroke="#6b4226" stroke-width="1.6"/><rect x="16" y="9" width="11" height="11" rx="2" fill="#efdcc1" stroke="#6b4226" stroke-width="1.6"/>',
+ gobelet:'<path d="M10 10h16l-2 20H12Z" fill="#e8d3b0" stroke="#6b4226" stroke-width="1.6"/><path d="M9 10h18" stroke="#6b4226" stroke-width="2.4"/>'};
+const DR=[
+ {n:'Espresso',q:{cafe:9},v:1400,emp:.25},
+ {n:'Double espresso',q:{cafe:18},v:320,emp:.25},
+ {n:'Cappuccino',q:{cafe:9,lait:150},v:900,emp:.4},
+ {n:'Latte',q:{cafe:9,lait:220},v:780,emp:.5},
+ {n:'Flat white',q:{cafe:18,lait:120},v:410,emp:.4},
+ {n:'Chocolat chaud',q:{cacao:25,lait:220,sucre:8},v:360,emp:.45},
+];
+const $=id=>document.getElementById(id);
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const eur=(x,dg=2)=>x.toLocaleString('fr-FR',{minimumFractionDigits:dg,maximumFractionDigits:dg})+' €';
+const sgn=(x,dg=2)=>Math.abs(x)<(dg?.5*10**-dg:.5)?'≈ 0 €':(x>0?'+':'−')+eur(Math.abs(x),dg);
+const pct=x=>(x>0?'+':x<0?'−':'')+Math.abs(x*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+'\u00a0%';
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)&&x>0?x:null};
+const dfr=d=>{const t=new Date(d);return t.getDate()+' '+MN[t.getMonth()]+'.'};
+// tendance : dernier quart de la période contre le quart précédent (13 semaines ou 3 mois)
+const q=s=>Math.max(1,Math.round(s.length/4));
+const tr=s=>avg(s.slice(-q(s)))/avg(s.slice(-2*q(s),-q(s)))-1;
+const trAbs=s=>avg(s.slice(-q(s)))-avg(s.slice(-2*q(s),-q(s)));
+
+let DATA=SNAP,MODE='snap';
+const ST={region:'prov',pCafe:'',pLait:'',pCacao:'',pGob:''};
+try{Object.assign(ST,JSON.parse(localStorage.getItem('tn-marche')||'{}'))}catch(e){}
+
+function ingredients(d){
+ const fx=d.eurusd.value,lbk=v=>v/100*LB/fx,tk=v=>v/1000/fx,F=d.fut,M=d.mensuel;
+ return [
+  {k:'arabica',n:'Café arabica',u:'€/kg vert',src:'Bourse de New York · chaque jour',d:2,s:F.arabica.pts.map(p=>lbk(p[1])),w:1},
+  {k:'robusta',n:'Café robusta',u:'€/kg vert',src:'Banque mondiale · mensuel',d:2,s:M.robusta.map(p=>lbk(p[1]))},
+  {k:'lait',n:'Lait',u:'indice',src:'Prix en France · mensuel',d:1,s:M.lait.map(p=>p[1])},
+  {k:'cacao',n:'Cacao',u:'€/kg fèves',src:'Bourse de New York · chaque jour',d:2,s:F.cacao.pts.map(p=>tk(p[1])),w:1},
+  {k:'sucre',n:'Sucre',u:'€/kg brut',src:'Bourse de New York · chaque jour',d:2,s:F.sucre.pts.map(p=>lbk(p[1])),w:1},
+  {k:'gobelet',n:'Gobelets carton',u:'indice',src:'Papier-carton France · mensuel',d:1,s:M.papier.map(p=>p[1])},
+ ];
+}
+function spark(s){const W=220,H=46,p=4,mn=Math.min(...s),mx=Math.max(...s),r=mx-mn||1;
+ const pts=s.map((v,i)=>[p+i*(W-2*p)/(s.length-1),H-p-(v-mn)/r*(H-2*p)]);
+ const l=pts.map(q=>q.map(n=>n.toFixed(1)).join(',')).join(' ');const e=pts[pts.length-1];
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Évolution sur 12 mois"><polygon points="${p},${H} ${l} ${W-p},${H}" fill="#d39a5c" fill-opacity=".16"/><polyline points="${l}" fill="none" stroke="#6b4226" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="${e[0]}" cy="${e[1]}" r="3.2" fill="#c4643f"/></svg>`}
+
+function render(){
+ const ING=ingredients(DATA),g=k=>ING.find(i=>i.k==k).s;
+ const k=REG[ST.region].k;
+ // prix d'achat : ceux des factures si saisis, sinon moyenne province × écart régional
+ const P={cafe:num(ST.pCafe)??DEF.cafe*k,lait:num(ST.pLait)??DEF.lait*k,cacao:num(ST.pCacao)??DEF.cacao*k,gob:num(ST.pGob)??DEF.gob*k};
+ [['pCafe','cafe',2],['pLait','lait',2],['pCacao','cacao',2],['pGob','gob',3]].forEach(([id,key,dg])=>$(id).placeholder=(DEF[key]*k).toLocaleString('fr-FR',{minimumFractionDigits:dg,maximumFractionDigits:dg}));
+ const own=['pCafe','pLait','pCacao','pGob'].filter(id=>num(ST[id])).length;
+ $('reglNote').textContent=own==4?'Calcul fait avec vos prix de factures.':
+  (own?`${own} prix de factures saisi${own>1?'s':''}, les autres estimés pour : ${REG[ST.region].n}.`:`Prix estimés pour : ${REG[ST.region].n}${k>1?' ('+pct(k-1)+' par rapport à la province)':''}.`);
+ const base={cafe:P.cafe/1000,lait:P.lait/1000,cacao:P.cacao/1000,sucre:1.3*k/1000,gobelet:P.gob};
+ const fut={...base};
+ // café : écart en €/kg vert × 1,19 (perte à la torréfaction) × 60 % répercutés, mélange 70 % arabica / 30 % robusta
+ fut.cafe=base.cafe+(.7*trAbs(g('arabica'))+.3*trAbs(g('robusta')))*1.19*.6/1000;
+ fut.lait=base.lait*(1+tr(g('lait'))*.8);
+ fut.cacao=base.cacao*(1+tr(g('cacao'))*.4*.5);
+ fut.sucre=base.sucre*(1+tr(g('sucre'))*.4*.5);
+ fut.gobelet=base.gobelet*(1+tr(g('gobelet'))*.35*.5);
+ const cost=(d,p)=>Object.entries(d.q).reduce((a,[k,q])=>a+q*p[k],0)+d.emp*p.gobelet;
+ const use={};DR.forEach(d=>{Object.entries(d.q).forEach(([k,q])=>use[k]=(use[k]||0)+q*d.v);use.gobelet=(use.gobelet||0)+d.emp*d.v});
+ const eff=k=>use[k]*(fut[k]-base[k]);
+ const map={arabica:'cafe',lait:'lait',cacao:'cacao',sucre:'sucre',gobelet:'gobelet'};
+ $('cards').innerHTML=ING.map(i=>{
+  const c=tr(i.s),cls=Math.abs(c)<.015?'flat':c<0?'down':'up',lb=cls=='flat'?'stable':pct(c)+' sur 3 mois';
+  let e;
+  if(i.k=='robusta')e='<span>Compté avec l\'arabica (30 %)</span>';
+  else{const x=eff(map[i.k]);e=`<span>Vos achats / mois</span><b class="num" style="color:${Math.abs(x)<.5?'var(--soft)':x<0?'#4d6b3f':'#a2482a'}">${sgn(x,0)}</b>`}
+  return `<article class="c"><div class="h"><div class="ico"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true">${ICO[i.k]}</svg></div><div><h3>${i.n}</h3><div class="src">${i.src}</div></div></div>
+  <div class="v"><b class="num">${i.s.at(-1).toLocaleString('fr-FR',{minimumFractionDigits:i.d,maximumFractionDigits:i.d})}</b><span>${i.u}</span><span class="pill ${cls}">${lb}</span></div>
+  ${spark(i.s)}<div class="eff">${e}</div></article>`}).join('');
+ let tn=0,tf=0;
+ document.querySelector('#drinks tbody').innerHTML=DR.map(d=>{const a=cost(d,base),b=cost(d,fut);tn+=a*d.v;tf+=b*d.v;
+  return `<tr><td><span class="d">${d.n}</span><br><span style="font-size:12px;color:var(--soft)">${d.v.toLocaleString('fr-FR')} vendus / mois</span></td><td class="r num">${eur(a,3)}</td><td class="r num">${eur(b,3)}</td><td class="r num" style="color:${Math.abs(b-a)*d.v<.5?'var(--soft)':b<a?'#4d6b3f':'#a2482a'}">${sgn((b-a)*d.v,0)}</td></tr>`}).join('')
+  +`<tr class="tot"><td>Total du mois</td><td class="r num">${eur(tn,0)}</td><td class="r num">${eur(tf,0)}</td><td class="r num">${sgn(tf-tn,0)}</td></tr>`;
+ const tot=tf-tn,up=tot>0;
+ $('vBig').textContent=sgn(tot,0);$('vBig').style.color=up?'var(--terra)':'var(--sage)';
+ $('vSub').textContent=(up?'de hausse probable':'d\'économies possibles')+' par mois sur vos achats, d\'ici 3 mois';
+ const ca=tr(g('arabica')),cc=tr(g('cacao')),su=tr(g('sucre'));
+ const word=x=>Math.abs(x)<.015?'est stable':x<0?`a baissé de <b>${pct(-x).slice(1)}</b>`:`a pris <b>${pct(x)}</b>`;
+ $('vWhy').innerHTML=`Sur les 3 derniers mois, l'arabica ${word(ca)} en bourse, le cacao ${word(cc)} et le sucre ${word(su)}. Vos fournisseurs suivent avec 1 à 6 mois de décalage.`;
+ const L=[['Café',2,4],['Lait',1,2],['Sucre',2,4],['Cacao',3,6],['Gobelets',3,6]];
+ $('lag').innerHTML='<div class="axis"><span></span><div class="ax">'+[1,2,3,4,5,6].map(m=>`<span>${m} mois</span>`).join('')+'</div></div>'+
+  L.map(([n,a,b])=>`<div class="row"><span>${n}</span><div class="track"><i style="left:${a/6*100}%;width:${Math.max(b-a,.4)/6*100}%"></i></div></div>`).join('');
+ const cafeD=(fut.cafe-base.cafe)*use.cafe;
+ $('tip').innerHTML=`<span class="hand" style="font-size:20px">Le conseil du moment</span><br>`+(cafeD<-2?'La bourse du café a baissé : demandez à votre torréfacteur un prix revu sur votre prochaine commande.':cafeD>2?'Le café remonte en bourse : passez commande avant la hausse, ou demandez à votre torréfacteur de bloquer son prix sur 3 mois.':'Le café est stable : pas besoin de renégocier pour l\'instant.')+(su>.1||cc>.1?' Surveillez le prix de votre chocolat chaud.':'');
+ const at=DATA.fut.arabica.at;
+ $('asof').textContent='Cours du '+dfr(at);
+ $('etat').textContent=MODE=='live'?'En direct · '+new Date(DATA.maj).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):MODE=='mix'?'Euro-dollar en direct · cours du '+dfr(at):'Dernier relevé · '+dfr(DATA.maj);
+}
+['region','pCafe','pLait','pCacao','pGob'].forEach(id=>{const el=$(id);el.value=ST[id]||'';if(id=='region')el.value=ST.region;
+ el.addEventListener(id=='region'?'change':'input',()=>{ST[id]=el.value;try{localStorage.setItem('tn-marche',JSON.stringify(ST))}catch(e){}render()})});
+render();
+(async()=>{
+ if(API){try{const d=await fetch(API).then(r=>r.json());if(d.fut&&d.fut.arabica){DATA={...SNAP,...d,fut:{...SNAP.fut,...d.fut},mensuel:{...SNAP.mensuel,...d.mensuel}};MODE='live';render();return}}catch(e){}}
+ // sans serveur : l'euro-dollar et les gobelets se lisent en direct depuis la BCE et Eurostat
+ try{const t=await fetch('https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=1&format=csvdata').then(r=>r.text());
+  const c=t.trim().split('\n')[1].split(',');if(+c[7]>0){DATA={...DATA,eurusd:{date:c[6],value:+c[7]}};MODE='mix';render()}}catch(e){}
+})();
+</script>
+</body></html>

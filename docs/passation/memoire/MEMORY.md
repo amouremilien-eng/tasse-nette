@@ -1,0 +1,19 @@
+# Projet Business
+- Emil et son frère (Benjamin/Ben) veulent construire un projet générant des revenus passifs avec l'aide de Claude. Idées novatrices exigées : VÉRIFIER à fond qu'aucun concurrent n'existe avant de proposer.
+- Vision (01/12) : à terme, une sorte de « studio » / pseudo-fonds qui crée des projets en série avec des agents ; priorité actuelle = faire décoller Tasse Nette. Outils (tableau de suivi, kit agents) doivent rester génériques/réutilisables.
+- Dépôt : github.com/amouremilien-eng/businessEB_LMNP (accès Claude à configurer). Vercel : création de projet refusée, import manuel. Préférence : réponses courtes et précises. Emil a déjà une micro-entreprise.
+- Idée Airbnb règles locales abandonnée (29/11) : existe déjà.
+- Offre coffee shops : nom choisi « Tasse Nette » (tableau de bord coût par tasse + énergie Linky + ventes caisse SumUp), plus site vitrine, pub réseaux sociaux, suivi GTM. Site de l'agence : nom provisoire « Rideau Levé ». Cafés contactés à Paris, Bourges, Nevers (originaires de Nevers) ; Tours en cours. Benjamin en Cci ; réponses dans le dossier Gmail "Coffee shops - Réponses". Tableau de bord de pilotage mis à jour à 12 h et 18 h.
+- Domaine tassenette.fr acheté chez OVH (29/11), site en ligne sur https://www.tassenette.fr (Vercel). Astro écarté.
+- Emil exige des designs très soignés, chaleureux, non "IA".
+- Ben (01/12) : co-admin du projet avec tous les droits selon Emil ; ne peut pas rejoindre ce projet Claude (privé) → invité Admin sur le dépôt GitHub tasse-nette, travaille par PR depuis son Claude (ne jamais écraser ses PR), récap e-mail quotidien 18 h + alertes, tableau de suivi partagé.
+- Mails de prospection : courts et concrets (besoin + collaboration), toujours logo Tasse Nette + lien tassenette.fr. Ne JAMAIS relancer ceux qui ont décliné. Vérifier la liste des déjà contactés avant tout envoi.
+- Ton des mails (30/11) : sobre et professionnel, jamais insistant ni « IA », pas de « on est deux frères ».
+- Offre recentrée (30/11) : promesse = fiche de rentabilité gratuite (coût/marge par boisson, 3 moins rentables + prix conseillé, élec par tasse). Mail de prospection dans coffee-shops/7-presentation/mail-court.md ; parcours en ligne sur tassenette.fr/ma-fiche/ (PR #5).
+- Supabase Auth : SMTP Brevo (fiche@tassenette.fr) + modèles FR en place le 30/11, test OK. Détails : pub-meta-openai.md.
+- Équipe de 10 agents (dont Brigade RH) planifiés + open space 3D (https://claude.ai/artifact/S4kkzgeWG1yj9KyExA7C6r) : voir equipe-agents.md. Chaque agent apprend en continu (leçons dans data/team/lecons de l'open space, synthèse Cap le vendredi 17 h).
+- Agent « Démarchage torréfacteurs » (01/12) : jours ouvrés 9 h 43, brouillons à valider. Voir partenaires-fournisseurs.md.
+- Agent « Démarchage coffee shops » (01/12) : chaque jour 8 h 36, 10 brouillons Gmail/jour, Emil valide chaque envoi.
+- Sécurité (01/12) : audit fait, PR #9-#14 fusionnées, Consent Mode v2 avancé + conversion Google Ads en place. Refusé : pixels avant consentement (illégal RGPD) ; Meta/OpenAI uniquement après accord.
+- Tableau de suivi (01/12) : local sur le Mac (Bureau > « Tasse Nette - Suivi »), style neutre minimaliste réutilisable, MAJ horaire ; lien pour Ben https://claude.ai/artifact/QECGQNW3GzGqHvwgay9dJR. Kit agents pour Ben : https://claude.ai/artifact/2yib6GFny86L6gJnappzdu.
+- Gmail trié (30/11-01/12) : libellés Outils/(Vercel, GitHub, Supabase, OVH, Brevo, Google Analytics-GTM, Sécurité comptes) et Pub/(Google Ads, Meta). Filtres Gmail impossibles via l'outil : tâche planifiée « Rangement Gmail » chaque jour à 7 h 44 (Paris) qui range et archive ces mails.
