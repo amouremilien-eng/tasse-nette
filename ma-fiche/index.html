@@ -80,16 +80,60 @@
 .jauge{display:inline-block;width:46px;height:6px;border-radius:999px;background:#efe3cf;vertical-align:middle;margin-left:6px;overflow:hidden}
 .jauge i{display:block;height:100%;border-radius:999px;background:var(--coffee);transition:width .5s cubic-bezier(.2,.7,.2,1)}
 tr.bas .jauge i{background:var(--terra)}
-.eq-t{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,.75fr));gap:8px;align-items:end;margin-top:6px}
-.eq-t .th{font-size:11.5px;color:var(--soft);line-height:1.25}
-.eq-t input{padding:8px 9px;font-size:14.5px;text-align:right;font-variant-numeric:tabular-nums}.eq-t input.cn{text-align:left}
-.cr{display:grid;gap:7px;margin:0 0 14px;padding:0}
-.cr li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:#fff;border:1px solid #efdfc8;border-radius:14px;padding:10px 14px}
-.cr .n{font-weight:600;font-size:14.5px}.cr .q{font-size:12.5px;color:var(--soft)}
-.cr .v{grid-row:1/span 2;grid-column:2;text-align:right;font-size:12.5px;color:var(--soft);line-height:1.3}
-.cr .v b{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--coffee)}
-.cr li.perte{border-color:#e9b9a2;background:#fdf3ee}.cr li.perte .v b{color:var(--terra)}
-.cr-res{font-size:13.5px;margin:0 0 18px;line-height:1.5}.cr-res b{color:var(--coffee)}
+.eq-taux{display:flex;align-items:flex-start;gap:14px;background:#f6ede0;border-radius:18px;padding:14px 16px;margin:4px 0 16px}
+.eq-taux>svg{flex:none;width:30px;height:30px;color:var(--crema-t);margin-top:2px}
+.slots input[type=number],.eq-taux input[type=number]{-moz-appearance:textfield;appearance:textfield}.slots input::-webkit-inner-spin-button,.slots input::-webkit-outer-spin-button,.eq-taux input::-webkit-inner-spin-button,.eq-taux input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.eq-taux label{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink)}.eq-taux small{display:block;font-size:12px;color:var(--soft);line-height:1.35;margin-top:5px}
+.eq-taux .px{max-width:150px}.eq-taux .px input{font:600 20px Fraunces,Georgia,serif;color:var(--coffee);padding:8px 44px 8px 12px;background:#fff}
+.eq-taux .px::after{content:"€ / h"}
+.slots{display:grid;gap:10px;margin:0;padding:0}
+.slot{list-style:none;position:relative;background:#fff;border:1px solid #efdfc8;border-radius:18px;padding:12px 14px 14px;transition:border-color .2s,box-shadow .2s}
+.slot:focus-within{border-color:var(--crema);box-shadow:0 6px 18px -12px rgba(107,66,38,.55)}
+.slot-h{display:flex;align-items:center;gap:6px;font:500 19px Fraunces,Georgia,serif;color:var(--coffee);padding-right:34px}
+.slot-h select{appearance:none;-webkit-appearance:none;border:0;background:#f6ede0;border-radius:10px;padding:4px 10px;font:inherit;color:inherit;cursor:pointer;width:auto;text-align:center}
+.slot-h select:focus-visible{outline:2px solid var(--crema);outline-offset:1px}
+.slot-h .fl{color:var(--crema);font-size:16px}.slot-h .du{margin-left:auto;font:500 12px Inter,sans-serif;color:var(--soft);white-space:nowrap}
+.slot-x{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;border:0;background:none;color:var(--soft);cursor:pointer;font-size:18px;line-height:1}
+.slot-x:hover{background:#f6ede0;color:var(--terra)}
+.slot-b{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:end;margin-top:12px}
+.slot-b .lb{display:block;font-size:11.5px;color:var(--soft);margin:0 0 6px!important;font-weight:500;line-height:1.3}
+.pas{display:flex;align-items:center;background:#f6ede0;border-radius:999px;padding:3px}
+.pas button{width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:var(--coffee);font:600 18px Inter,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(58,40,29,.15)}
+.pas button:disabled{opacity:.35;cursor:default}
+.pas output{min-width:64px;display:flex;justify-content:center;align-items:center;gap:1px;color:var(--coffee);font-weight:600;font-size:14px}
+.pas output svg{width:13px;height:15px}.pas output .z{color:var(--soft);font-weight:400;font-size:13px}
+.ventes{position:relative}.ventes input{padding:9px 12px 9px 38px;font-size:16px;font-variant-numeric:tabular-nums;text-align:right}
+.ventes svg{position:absolute;left:11px;bottom:11px;width:18px;height:18px;color:var(--crema-t);pointer-events:none}
+@media(max-width:400px){.slot-b{gap:10px}.pas output{min-width:52px}.pas button{width:30px;height:30px}}
+/* Fiche : bloc personnel */
+.eqf{margin-top:22px;padding-top:18px;border-top:1.5px dashed #e3cfb4}
+.eqf-hero{display:grid;gap:14px;margin-bottom:18px}
+.eqf-hero .gros{font:700 44px/1 Fraunces,Georgia,serif;color:var(--coffee);letter-spacing:-.01em}
+.eqf-hero .gros small{display:block;font:400 12px Inter,sans-serif;color:var(--soft);margin-top:6px;letter-spacing:0}
+.avap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;background:#f6ede0;border-radius:14px;padding:10px 12px;font-size:12px;color:var(--soft)}
+.avap b{display:block;font:600 19px Fraunces,Georgia,serif;color:var(--ink)}.avap .apres b{color:var(--coffee)}.avap .apres.neg b{color:var(--terra)}
+.avap svg{width:22px;height:12px;color:var(--crema)}
+.frise{margin:4px 0 6px}.frise-b{display:flex;height:30px;border-radius:9px;overflow:hidden;gap:2px;background:#f6ede0}
+.frise-b i{display:block;min-width:4px;transition:flex-grow .5s cubic-bezier(.2,.7,.2,1)}
+.frise-b i.trou{background:repeating-linear-gradient(135deg,#f3e6d3 0 5px,#fbf4ea 5px 10px)}
+.frise-h{position:relative;height:16px;font-size:10.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+.frise-h span{white-space:nowrap;position:absolute;transform:translateX(-50%);top:3px}.frise-h span:first-child{transform:none}.frise-h span:last-child{transform:translateX(-100%)}
+.frise-l{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--soft);margin:2px 0 14px}
+.frise-l span{display:flex;align-items:center;gap:6px}.frise-l i{display:inline-block;width:46px;height:7px;border-radius:999px;background:linear-gradient(90deg,#ead7b8,#d39a5c,#c4643f)}
+.crs{display:grid;gap:12px;margin:0 0 6px;padding:0}
+.crs li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline}
+.crs .n{font-weight:600;font-size:14px}.crs .n small{font-weight:400;color:var(--soft);font-size:12px;margin-left:6px}
+.crs .v{text-align:right;font:600 17px Fraunces,Georgia,serif;color:var(--coffee);white-space:nowrap}.crs .v small{font:400 11px Inter,sans-serif;color:var(--soft);margin-left:3px}
+.crs .barre{grid-column:1/-1;position:relative;height:10px;border-radius:999px;background:#ece0cd;overflow:hidden}
+.crs .barre i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--coffee);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.crs .q{grid-column:1/-1;font-size:12px;color:var(--soft)}
+.crs li.perte .v,.crs li.perte .q b{color:var(--terra)}
+.crs li.perte .barre{background:repeating-linear-gradient(135deg,#f5d9cc 0 6px,#fbece5 6px 12px)}.crs li.perte .barre i{background:var(--terra)}
+.crs .q b{color:var(--ok);font-weight:600}
+.eqf-leg{display:flex;gap:14px;font-size:11px;color:var(--soft);margin:10px 0 0}.eqf-leg span{display:flex;align-items:center;gap:5px}
+.eqf-leg i{width:12px;height:7px;border-radius:999px;background:var(--coffee)}.eqf-leg i.r{background:#ece0cd}.eqf-leg i.p{background:var(--terra)}
+@media (prefers-reduced-motion:no-preference){.crs li{animation:tn-monte .5s cubic-bezier(.2,.7,.2,1) both}.crs li:nth-child(2){animation-delay:.06s}.crs li:nth-child(3){animation-delay:.12s}.crs li:nth-child(4){animation-delay:.18s}.crs li:nth-child(5){animation-delay:.24s}}
+@media print{.eqf-hero,.frise-b i,.crs .barre,.crs .barre i,.avap{-webkit-print-color-adjust:exact;print-color-adjust:exact}.crs li{break-inside:avoid;animation:none!important}}
 .hyp{margin:14px 0 0;font-size:11.5px;color:var(--soft);line-height:1.5}
 .vide{color:var(--soft);font-size:14px;padding:14px 0}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
@@ -163,11 +207,15 @@ body{background:#fff}header.top,.intro,.colonne-saisie,.actions,.garder,.prepare
  </section>
 
  <section class="etape" aria-labelledby="e4">
-  <header><span class="no">4</span><h2 id="e4">Votre équipe <span style="font-weight:400;font-size:15px;color:var(--soft)">(facultatif)</span></h2></header>
-  <p class="sous">Combien coûte le personnel dans chaque tasse, créneau par créneau. Les boissons vendues par créneau figurent dans le rapport des ventes par heure de votre caisse.</p>
-  <label for="th">Coût d'une heure de travail, charges comprises (€)</label><input id="th" type="number" inputmode="decimal" step="0.5" min="0" placeholder="Votre moyenne, toutes personnes confondues">
-  <div class="eq-t" id="eq"></div>
-  <p class="note-h">Aucun nom ni salaire individuel : seulement le nombre de personnes présentes et un coût horaire moyen. Laissez vide un créneau où vous êtes fermé.</p>
+  <header><span class="no">4</span><h2 id="e4">Votre équipe <span style="font:400 15px Inter,sans-serif;color:var(--soft)">facultatif</span></h2></header>
+  <p class="sous">Ce que coûte le personnel dans chaque tasse, heure par heure. Les ventes par créneau sont dans le rapport « ventes par heure » de votre caisse.</p>
+  <div class="eq-taux">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 9v7l4.5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <div><label for="th">Une heure de travail, charges comprises</label><div class="px"><input id="th" type="number" inputmode="decimal" step="0.5" min="0" placeholder="0"></div><small>Votre moyenne : brut horaire + cotisations patronales, toutes personnes confondues.</small></div>
+  </div>
+  <ol class="slots" id="eq"></ol>
+  <button type="button" class="ajout" id="eq-ajout">+ Ajouter un créneau</button>
+  <p class="note-h">Aucun nom ni salaire individuel. Laissez les boissons vides sur un créneau où vous êtes fermé.</p>
  </section>
 </div>
 
@@ -183,11 +231,17 @@ body{background:#fff}header.top,.intro,.colonne-saisie,.actions,.garder,.prepare
   <ol class="prio" id="prio"></ol>
   <h3 class="f-titre">Toute votre carte</h3>
   <div class="tablewrap"><table class="tab"><thead><tr><th>Boisson</th><th>Prix TTC</th><th>Coût</th><th>Marge</th><th>Marge %</th></tr></thead><tbody id="tab"></tbody></table></div>
-  <div id="perso" hidden style="margin-top:20px">
-  <h3 class="f-titre">Le personnel dans chaque tasse</h3>
-  <p class="cr-res" id="cr-res"></p>
-  <ol class="cr" id="cr"></ol>
- </div>
+  <section class="eqf" id="perso" hidden aria-labelledby="eqf-t">
+  <h3 class="f-titre" id="eqf-t">Le personnel dans chaque tasse</h3>
+  <div class="eqf-hero">
+   <div class="gros"><span id="eqf-moy">–</span><small>de personnel par boisson, en moyenne</small></div>
+   <div class="avap" id="eqf-avap"></div>
+  </div>
+  <div class="frise" aria-hidden="true"><div class="frise-b" id="frise"></div><div class="frise-h" id="frise-h"></div></div>
+  <div class="frise-l" aria-hidden="true"><span>Votre journée</span><span>personnel par tasse : léger <i></i> lourd</span></div>
+  <ol class="crs" id="cr"></ol>
+  <div class="eqf-leg" aria-hidden="true"><span><i></i>personnel</span><span><i class="r"></i>ce qui reste de la marge</span><span><i class="p"></i>à perte</span></div>
+ </section>
  <p class="hyp" id="hyp"></p>
  </article>
  <div class="actions"><button type="button" class="btn light" id="pdf">Enregistrer en PDF</button><span class="free">Rien n'est envoyé tant que vous ne le demandez pas</span></div>
@@ -235,12 +289,15 @@ const eur = (x) => x.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR
 const H = ['pc', 'pl', 'pg', 'emp', 'mach', 'tj', 'kwh'];
 let B = DEF.map((b) => ({ ...b })), compteur = 0, session = null, majLe = 0;
 
-const CR = [['7 h – 10 h', 3], ['10 h – 12 h', 2], ['12 h – 14 h', 2], ['14 h – 17 h', 3], ['17 h – 19 h', 2]];
-let E = { th: '', c: CR.map(([nom, h]) => ({ nom, h, p: '', n: '' })) };
+const CR = [[7, 11], [11, 14], [14, 17], [17, 19]];
+let E = { v: 2, th: '', c: CR.map(([de, a]) => ({ de, a, p: 1, n: '' })) };
+const hh = (x) => x + ' h', HMAX = 24;
+const ICP = '<svg viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="3.4" r="2.6" fill="currentColor"/><path d="M1 13.5c0-3 2.2-5 5-5s5 2 5 5z" fill="currentColor"/></svg>';
+const ICT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M7 3.5c-.6 1 .6 1.6 0 3M11 3.5c-.6 1 .6 1.6 0 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function lire() { try { return JSON.parse(localStorage.getItem(CLE)); } catch (e) { return null; } }
 function etat() { const h = {}; H.forEach((k) => h[k] = $(k).value); return { v: 1, cafe: $('cafe').value.trim(), boissons: B, h, e: E, le: majLe || Date.now() }; }
 function appliquer(s) { if (!s || !Array.isArray(s.boissons)) return; B = s.boissons.slice(0, 40).map((b) => ({ id: String(b.id).slice(0, 20), nom: String(b.nom || '').slice(0, 60), g: num(b.g), ml: num(b.ml), autre: num(b.autre), prix: num(b.prix), on: !!b.on, perso: !!b.perso }));
- if (s.e && Array.isArray(s.e.c)) E = { th: s.e.th == null ? '' : String(s.e.th).slice(0, 8), c: s.e.c.slice(0, 12).map((c) => ({ nom: String(c.nom || '').slice(0, 40), h: num(c.h), p: c.p === '' ? '' : num(c.p), n: c.n === '' ? '' : num(c.n) })) };
+ if (s.e && s.e.v === 2 && Array.isArray(s.e.c)) E = { v: 2, th: s.e.th == null ? '' : String(s.e.th).slice(0, 8), c: s.e.c.slice(0, 10).map((c) => { const de = Math.min(23, Math.round(num(c.de))), a = Math.max(de + 1, Math.min(HMAX, Math.round(num(c.a)))); return { de, a, p: Math.min(12, Math.round(num(c.p) * 2) / 2), n: c.n === '' ? '' : Math.round(num(c.n)) }; }) };
  $('cafe').value = s.cafe || ''; H.forEach((k) => { if (s.h && s.h[k] != null) $(k).value = s.h[k]; }); majLe = s.le || 0; }
 function sauver() { majLe = Date.now(); try { localStorage.setItem(CLE, JSON.stringify(etat())); } catch (e) {} }
 
@@ -261,22 +318,38 @@ function detail(ligne) { const i = +ligne.dataset.i, b = B[i], ouvert = ligne.ne
  d.innerHTML = `<div><label>Café (g)</label><input type="number" inputmode="decimal" min="0" step="1" data-k="g" value="${b.g}"></div><div><label>Lait (ml)</label><input type="number" inputmode="decimal" min="0" step="10" data-k="ml" value="${b.ml}"></div><div><label>Autres (€ HT)</label><input type="number" inputmode="decimal" min="0" step="0.01" data-k="autre" value="${b.autre}"></div>`;
  ligne.after(d); ligne.querySelector('.rec').setAttribute('aria-expanded', 'true'); d.querySelector('input').focus(); }
 
+function opts(min, max, v) { let o = ''; for (let x = min; x <= max; x++) o += `<option value="${x}"${x === v ? ' selected' : ''}>${hh(x)}</option>`; return o; }
+function gens(p) { if (!p) return '<span class="z">personne</span>'; const n = Math.floor(p); return (n <= 4 ? ICP.repeat(n) + (p % 1 ? '<span>½</span>' : '') : ICP + '&nbsp;' + String(p).replace('.', ',')); }
 function dessinerEq() {
  $('th').value = E.th;
- $('eq').innerHTML = '<span class="th">Créneau</span><span class="th">Durée (h)</span><span class="th">Personnes</span><span class="th">Boissons vendues</span>' + E.c.map((c, i) => `
-  <input class="cn" data-i="${i}" data-k="nom" value="${esc(c.nom)}" maxlength="40" aria-label="Nom du créneau ${i + 1}">
-  <input type="number" inputmode="decimal" min="0" step="0.5" data-i="${i}" data-k="h" value="${c.h}" aria-label="Durée en heures : ${esc(c.nom)}">
-  <input type="number" inputmode="decimal" min="0" step="0.5" data-i="${i}" data-k="p" value="${c.p}" aria-label="Personnes présentes : ${esc(c.nom)}">
-  <input type="number" inputmode="numeric" min="0" step="1" data-i="${i}" data-k="n" value="${c.n}" aria-label="Boissons vendues : ${esc(c.nom)}">`).join('');
+ $('eq').innerHTML = E.c.map((c, i) => `<li class="slot" data-i="${i}">
+  <div class="slot-h"><select data-k="de" aria-label="Début du créneau ${i + 1}">${opts(5, 23, c.de)}</select><span class="fl">→</span><select data-k="a" aria-label="Fin du créneau ${i + 1}">${opts(c.de + 1, HMAX, c.a)}</select><span class="du">${String(c.a - c.de).replace('.', ',')} h</span></div>
+  ${E.c.length > 1 ? `<button type="button" class="slot-x" data-x aria-label="Retirer le créneau ${hh(c.de)} – ${hh(c.a)}" title="Retirer">×</button>` : ''}
+  <div class="slot-b">
+   <div><span class="lb" id="lp${i}">En poste</span><div class="pas" role="group" aria-labelledby="lp${i}"><button type="button" data-d="-0.5" aria-label="Une demi-personne de moins" ${c.p <= 0 ? 'disabled' : ''}>−</button><output aria-live="polite" aria-label="${String(c.p).replace('.', ',')} personne(s)">${gens(c.p)}</output><button type="button" data-d="0.5" aria-label="Une demi-personne de plus" ${c.p >= 12 ? 'disabled' : ''}>+</button></div></div>
+   <div><label class="lb" for="n${i}">Boissons vendues</label><div class="ventes">${ICT}<input id="n${i}" type="number" inputmode="numeric" min="0" step="1" data-k="n" value="${c.n}" placeholder="0"></div></div>
+  </div></li>`).join('');
 }
-// Personnel : heures payées chargées ÷ boissons vendues, par créneau. margeMoy = marge matière moyenne d'une boisson.
+// Personnel : personnes × durée × coût horaire chargé ÷ boissons vendues, par créneau. margeMoy = marge matière moyenne d'une boisson.
+function teinte(r) { const t = Math.max(0, Math.min(1, r)), A = [234, 215, 184], B = [211, 154, 92], C = [196, 100, 63], [u, v, k] = t < .5 ? [A, B, t * 2] : [B, C, (t - .5) * 2]; return `rgb(${u.map((x, j) => Math.round(x + (v[j] - x) * k)).join(',')})`; }
 function personnel(margeMoy) {
- const th = num(E.th), C = E.c.filter((c) => c.h > 0 && c.p !== '' && c.n !== '' && num(c.n) > 0).map((c) => { const cout = num(c.p) * c.h * th; return { ...c, cout, parT: cout / num(c.n), reste: margeMoy - cout / num(c.n) }; });
+ const th = num(E.th), C = E.c.filter((c) => c.a > c.de && c.n !== '' && num(c.n) > 0).map((c) => { const h = c.a - c.de, cout = c.p * h * th, parT = cout / num(c.n); return { ...c, h, cout, parT, reste: margeMoy - parT }; });
  if (!th || !C.length || margeMoy == null) { $('perso').hidden = true; return false; }
- const tot = C.reduce((s, c) => s + c.cout, 0), nb = C.reduce((s, c) => s + num(c.n), 0), moyT = tot / nb, pire = [...C].sort((a, b) => b.parT - a.parT)[0];
  $('perso').hidden = false;
- $('cr-res').innerHTML = `Sur ces créneaux, le personnel coûte en moyenne <b>${eur(moyT)}</b> par boisson. Votre marge moyenne passe de <b>${eur(margeMoy)}</b> à <b>${eur(margeMoy - moyT)}</b> une fois l'équipe payée.` + (C.length > 1 ? ` Le créneau le plus cher est « ${esc(pire.nom)} ».` : '');
- $('cr').innerHTML = C.map((c) => `<li class="${c.reste < 0 ? 'perte' : ''}"><span class="n">${esc(c.nom || 'Créneau')}</span><span class="v">personnel par tasse<b>${eur(c.parT)}</b></span><span class="q">${num(c.n)} boissons · ${num(c.p)} pers. · ${c.reste < 0 ? 'à perte : ' + eur(-c.reste) + ' par tasse' : 'reste ' + eur(c.reste) + ' par tasse'}</span></li>`).join('');
+ const tot = C.reduce((s, c) => s + c.cout, 0), nb = C.reduce((s, c) => s + num(c.n), 0), moyT = tot / nb, apres = margeMoy - moyT;
+ bump('eqf-moy', eur(moyT));
+ $('eqf-avap').innerHTML = `<span>Marge par boisson<b>${eur(margeMoy)}</b></span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="apres${apres < 0 ? ' neg' : ''}">une fois l'équipe payée<b>${eur(apres)}</b></span>`;
+ // Frise de la journée, de la première à la dernière heure saisie
+ const S = [...C].sort((x, y) => x.de - y.de), d0 = S[0].de, d1 = Math.max(...S.map((c) => c.a)), seg = []; let t = d0;
+ S.forEach((c) => { if (c.de > t) seg.push(`<i class="trou" style="flex-grow:${c.de - t}" title="Créneau non renseigné"></i>`); seg.push(`<i style="flex-grow:${c.h};background:${teinte(margeMoy > 0 ? (c.parT / margeMoy - .15) / .85 : 1)}" title="${hh(c.de)} – ${hh(c.a)} : ${eur(c.parT)} par tasse"></i>`); t = Math.max(t, c.a); });
+ $('frise').innerHTML = seg.join('');
+ const pas = d1 - d0 > 8 ? 3 : d1 - d0 > 4 ? 2 : 1, H = []; for (let x = d0; x <= d1; x += pas) H.push(x); if (H[H.length - 1] !== d1) H.push(d1);
+ $('frise-h').innerHTML = H.map((x) => `<span style="left:${(x - d0) / (d1 - d0) * 100}%">${hh(x)}</span>`).join('');
+ const max = Math.max(margeMoy, ...C.map((c) => c.parT));
+ $('cr').innerHTML = S.map((c) => { const perte = c.reste < 0;
+  return `<li class="${perte ? 'perte' : ''}"><span class="n">${hh(c.de)} – ${hh(c.a)}<small>${num(c.n)} boissons · ${String(c.p).replace('.', ',')} pers.</small></span><span class="v">${eur(c.parT)}<small>/ tasse</small></span>
+   <span class="barre" style="width:${Math.max(8, margeMoy / max * 100)}%"><i style="width:${Math.min(100, c.parT / Math.max(margeMoy, 1e-9) * 100)}%"></i></span>
+   <span class="q">${perte ? `<b>À perte : ${eur(-c.reste)} par tasse.</b> Le personnel coûte plus que la marge des boissons vendues.` : `Il reste <b>${eur(c.reste)}</b> par tasse une fois l'équipe payée.`}</span></li>`; }).join('');
  return true;
 }
 function calculer() {
@@ -317,8 +390,13 @@ $('liste').addEventListener('click', (e) => { const r = e.target.closest('.rec')
 $('ajout').addEventListener('click', () => { B.push({ id: 'p' + Date.now().toString(36), nom: '', g: 18, ml: 0, autre: 0, prix: 4, on: true, perso: true }); dessiner(); change();
  const l = $('liste').lastElementChild; l.querySelector('.nom').focus(); detail(l); l.querySelector('.nom').focus(); });
 $('th').addEventListener('input', () => { E.th = $('th').value.slice(0, 8); change(); });
-$('eq').addEventListener('input', (e) => { const k = e.target.dataset.k, c = E.c[+e.target.dataset.i]; if (!k || !c) return;
- if (k === 'nom') c.nom = e.target.value.slice(0, 40); else c[k] = k !== 'h' && e.target.value === '' ? '' : num(e.target.value); change(); });
+$('eq').addEventListener('input', (e) => { const li = e.target.closest('.slot'); if (!li || e.target.dataset.k !== 'n') return; E.c[+li.dataset.i].n = e.target.value === '' ? '' : Math.round(num(e.target.value)); change(); });
+$('eq').addEventListener('change', (e) => { const li = e.target.closest('.slot'), k = e.target.dataset.k; if (!li || (k !== 'de' && k !== 'a')) return; const c = E.c[+li.dataset.i];
+ c[k] = +e.target.value; if (c.a <= c.de) c.a = Math.min(HMAX, c.de + 1); const i = +li.dataset.i; dessinerEq(); change(); $('eq').children[i].querySelector(`[data-k="${k}"]`).focus(); });
+$('eq').addEventListener('click', (e) => { const li = e.target.closest('.slot'); if (!li) return; const i = +li.dataset.i, c = E.c[i], d = e.target.closest('[data-d]');
+ if (d) { c.p = Math.max(0, Math.min(12, c.p + +d.dataset.d)); dessinerEq(); change(); $('eq').children[i].querySelector(`[data-d="${d.dataset.d}"]`).focus(); }
+ else if (e.target.closest('[data-x]')) { E.c.splice(i, 1); dessinerEq(); change(); } });
+$('eq-ajout').addEventListener('click', () => { const der = E.c[E.c.length - 1], de = der ? Math.min(23, der.a) : 7; E.c.push({ de, a: Math.min(HMAX, de + 2), p: 1, n: '' }); dessinerEq(); change(); $('eq').lastElementChild.querySelector('input').focus(); });
 ['cafe', ...H].forEach((k) => $(k).addEventListener('input', change));
 $('cafe').addEventListener('change', () => { if (!$('g-nom').value) $('g-nom').value = $('cafe').value.trim(); });
 $('pdf').addEventListener('click', () => { tnEvent('fiche_pdf'); print(); });
