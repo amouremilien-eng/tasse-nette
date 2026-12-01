@@ -276,9 +276,10 @@ $('cafe').addEventListener('change', () => { if (!$('g-nom').value) $('g-nom').v
 $('pdf').addEventListener('click', () => { tnEvent('fiche_pdf'); print(); });
 
 // Compte : lien magique (pas de mot de passe). La fiche voyage dans les métadonnées du compte.
-async function synchro() { if (!session) return; const { error } = await tn.auth.updateUser({ data: { fiche: etat() } }); if (error) console.warn(error.message); }
+async function synchro() { if (!session || !tn) return; const { error } = await tn.auth.updateUser({ data: { fiche: etat() } }); if (error) console.warn(error.message); }
 $('f').addEventListener('submit', async (e) => {
  e.preventDefault(); if ($('site').value) return;
+ if (!tn) return message('L\'envoi est momentanément indisponible. Votre fiche reste enregistrée sur cet appareil : réessayez plus tard.');
  const nom = $('g-nom').value.trim() || $('cafe').value.trim(), dep = $('dep').value, email = $('email').value.trim();
  if (nom.length < 2) return message('Indiquez le nom de votre café.');
  if (!dep) return message('Choisissez votre département.');
@@ -299,6 +300,7 @@ appliquer(lire()); dessiner();
 $('f-date').textContent = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 calculer(); departements($('dep'));
 (async () => {
+ if (!tn) return;
  const r = await tn.auth.getSession(); session = r.data.session; if (!session) return;
  const m = session.user.user_metadata || {}, loc = lire();
  if (m.fiche && (!loc || (m.fiche.le || 0) > (loc.le || 0))) { appliquer(m.fiche); dessiner(); calculer(); sauver(); } else if (loc) synchro();

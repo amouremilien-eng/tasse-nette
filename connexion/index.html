@@ -25,10 +25,14 @@
 <p class="small"><a href="#" id="oubli">Mot de passe oublié ?</a> · <a href="/inscription/">Créer un compte gratuit</a></p>
 </main>
 <script>
-tn.auth.getSession().then(({ data }) => { if (data.session) location.href = '/espace/'; });
+if (tn) tn.auth.getSession().then(({ data }) => { if (data.session) location.href = '/espace/'; });
+else { message(TN_INDISPO); $('go').disabled = true; }
 $('f').addEventListener('submit', async (e) => {
-  e.preventDefault(); $('go').disabled = true;
-  const { error } = await tn.auth.signInWithPassword({ email: $('email').value.trim(), password: $('mdp').value });
+  e.preventDefault(); if (!tn) return message(TN_INDISPO);
+  $('go').disabled = true;
+  let error;
+  try { ({ error } = await tn.auth.signInWithPassword({ email: $('email').value.trim(), password: $('mdp').value })); }
+  catch (err) { error = err; }
   $('go').disabled = false;
   if (error) return message(traduire(error));
   tnEvent('login', { method: 'email' });
@@ -37,7 +41,8 @@ $('f').addEventListener('submit', async (e) => {
 $('oubli').addEventListener('click', async (e) => {
   e.preventDefault(); const email = $('email').value.trim();
   if (!email) return message("Saisissez d'abord votre e-mail ci-dessus.");
-  await tn.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/espace/?nouveau-mdp=1' });
+  if (!tn) return message(TN_INDISPO);
+  try { await tn.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/espace/?nouveau-mdp=1' }); } catch (err) { return message(traduire(err)); }
   message('Si un compte existe pour cette adresse, un lien pour changer de mot de passe vient de partir.', 'ok');
 });
 </script></body></html>
