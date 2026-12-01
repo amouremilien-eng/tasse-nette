@@ -46,6 +46,11 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700}
 .todo{margin-top:18px;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 footer{margin-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:12.5px}
 .drop{cursor:pointer;text-decoration:underline dotted;position:relative}.drop:focus-within{outline:2px solid var(--coffee);outline-offset:2px}.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.branche{background:var(--paper);border-radius:22px;padding:16px 20px;margin:-8px 0 22px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.branche p{margin:0;flex:1 1 280px;color:var(--soft);font-size:14px}.branche p b{color:var(--ink)}.branche .bt{display:flex;gap:8px;flex-wrap:wrap}
+.branche button,.branche a.b{font:inherit;font-size:13.5px;font-weight:600;border:0;border-radius:99px;padding:8px 15px;cursor:pointer;background:var(--coffee);color:var(--paper);text-decoration:none}
+.branche button.ok{background:var(--milk);color:var(--coffee)}.branche button:disabled{background:var(--line);color:var(--soft);cursor:default}
+.branche button:focus-visible,.branche a.b:focus-visible{outline:2px solid var(--crema-t);outline-offset:2px}.branche .msg{flex-basis:100%;font-size:13px;color:var(--terra);margin:0}
 @media(max-width:820px){.kpis{grid-template-columns:1fr 1fr}.bottom{grid-template-columns:1fr}.hero .art{display:none}.hero h1{font-size:34px}}
 
 /* ---- Styles au choix ---- */
@@ -78,7 +83,7 @@ footer{margin-top:22px;display:flex;justify-content:space-between;gap:12px;flex-
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .brand{font-family:Fraunces,serif;font-weight:700;font-size:18px;color:var(--coffee);text-decoration:none}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs a{padding:6px 14px;border-radius:99px;font-size:13px;color:var(--soft);background:#fffaf180;text-decoration:none}.tabs a:hover{color:var(--coffee)}.tabs a.on{background:var(--coffee);color:var(--paper)}
-</style><script src="/assets/suivi.js"></script>
+</style><script src="/assets/vendor/supabase-js-2.45.4/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"></script><script src="/assets/suivi.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/assets/anim.js" defer></script></head><body><div class="wrap">
@@ -100,6 +105,7 @@ footer{margin-top:22px;display:flex;justify-content:space-between;gap:12px;flex-
 <g transform="translate(100 100) scale(1.000) translate(-100 -100)"><ellipse cx="100" cy="70" rx="30.0" ry="7" fill="#f7ecdc" opacity=".93"/><ellipse cx="100" cy="81" rx="26.8" ry="7" fill="#f7ecdc" opacity=".93"/><ellipse cx="100" cy="92" rx="23.6" ry="7" fill="#f7ecdc" opacity=".93"/><ellipse cx="100" cy="103" rx="20.4" ry="7" fill="#f7ecdc" opacity=".93"/><ellipse cx="100" cy="114" rx="17.2" ry="7" fill="#f7ecdc" opacity=".93"/><ellipse cx="100" cy="125" rx="14.0" ry="7" fill="#f7ecdc" opacity=".93"/><circle cx="100" cy="62" r="9" fill="#f7ecdc"/><path d="M100 58 L100 136" stroke="#c9925a" stroke-width="2"/></g>
 <ellipse cx="78" cy="72" rx="14" ry="6" fill="#fff" opacity=".18" transform="rotate(-35 78 72)"/><g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".55" filter="url(#f36)"><path d="M82 70 q-14 -20 0 -40 t0 -40"/><path d="M112 66 q14 -22 0 -44 t0 -36"/></g></svg></div><div class="beans"><svg aria-hidden="true" viewBox="0 0 220 120" width="100%" style="overflow:visible"><g transform="translate(63 64) rotate(67)"><ellipse rx="13" ry="9" fill="#5a3218"/><ellipse rx="13" ry="9" fill="#fff" opacity=".08" transform="translate(-3 -3) scale(.7)"/><path d="M-11 0 Q0 -4 11 0" stroke="#1c0d05" stroke-width="2" fill="none" opacity=".6"/></g><g transform="translate(129 70) rotate(12)"><ellipse rx="13" ry="9" fill="#5a3218"/><ellipse rx="13" ry="9" fill="#fff" opacity=".08" transform="translate(-3 -3) scale(.7)"/><path d="M-11 0 Q0 -4 11 0" stroke="#1c0d05" stroke-width="2" fill="none" opacity=".6"/></g><g transform="translate(22 87) rotate(47)"><ellipse rx="13" ry="9" fill="#5a3218"/><ellipse rx="13" ry="9" fill="#fff" opacity=".08" transform="translate(-3 -3) scale(.7)"/><path d="M-11 0 Q0 -4 11 0" stroke="#1c0d05" stroke-width="2" fill="none" opacity=".6"/></g><g transform="translate(62 100) rotate(85)"><ellipse rx="13" ry="9" fill="#5a3218"/><ellipse rx="13" ry="9" fill="#fff" opacity=".08" transform="translate(-3 -3) scale(.7)"/><path d="M-11 0 Q0 -4 11 0" stroke="#1c0d05" stroke-width="2" fill="none" opacity=".6"/></g><g transform="translate(171 58) rotate(115)"><ellipse rx="13" ry="9" fill="#5a3218"/><ellipse rx="13" ry="9" fill="#fff" opacity=".08" transform="translate(-3 -3) scale(.7)"/><path d="M-11 0 Q0 -4 11 0" stroke="#1c0d05" stroke-width="2" fill="none" opacity=".6"/></g><g transform="translate(47 71) rotate(156)"><ellipse rx="13" ry="9" fill="#5a3218"/><ellipse rx="13" ry="9" fill="#fff" opacity=".08" transform="translate(-3 -3) scale(.7)"/><path d="M-11 0 Q0 -4 11 0" stroke="#1c0d05" stroke-width="2" fill="none" opacity=".6"/></g></svg></div>
 </section>
+<section class="branche" id="branche" aria-live="polite"><p><b>Ceci est un café d'exemple.</b> Branchez votre caisse pour voir vos vrais chiffres, calculés sur vos ventes.</p><div class="bt"><a class="b" href="/inscription/">Créer mon espace gratuit</a></div></section>
 <section class="kpis" id="kpis"></section>
 <div class="sec"><h2>Ce que vous gardez sur chaque boisson</h2><span class="hand">par tasse vendue</span></div>
 <div class="leg"><span><i style="background:var(--coffee)"></i>ingrédients et gobelet</span><span><i style="background:var(--crema)"></i>électricité</span><span><i style="background:var(--sage)"></i>ce qui vous reste</span></div>
@@ -144,4 +150,27 @@ $('styles').onclick=e=>{const k=e.target.dataset.k;if(k){setStyle(k);try{history
 setStyle((location.hash.match(/style-(\w+)/)||[])[1]||(DATA&&DATA.style)||'creme');
 if(DATA)render(DATA);
 $('f').onchange=e=>{const fr=new FileReader();fr.onload=()=>{try{render(JSON.parse(fr.result))}catch(x){$('src').textContent='Fichier illisible'}};fr.readAsText(e.target.files[0])};
+
+// ---- Brancher sa caisse (SumUp, Zettle…) : les ventes réelles remplacent l'exemple ----
+(async()=>{
+ const box=$('branche'), sb=window.supabase&&window.supabase.createClient('https://dbwqlvbkvjamxixkwegq.supabase.co','sb_publishable_jcYvCiPOoIRaX6n7nlKv0Q_gnPJpnb-',{auth:{persistSession:true,autoRefreshToken:true}});
+ if(!sb)return;
+ const {data:{session}}=await sb.auth.getSession(); if(!session)return;
+ const api=(a,q='',m='GET')=>fetch(`/api/caisse?action=${a}${q}`,{method:m,headers:{authorization:'Bearer '+session.access_token}}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erreur||(j.aConfigurer?'Le branchement des caisses arrive très bientôt.':'Service indisponible'));return j});
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const url=new URLSearchParams(location.search), retour=url.get('erreur')?`Branchement interrompu : ${url.get('erreur')}.`:'';
+ if(url.has('erreur')||url.has('branchee'))history.replaceState(null,'',location.pathname+location.hash);
+ async function afficher(msg=retour){
+  let e; try{e=await api('etat')}catch(x){box.innerHTML=`<p>${esc(x.message)}</p>`;return}
+  const on=e.caisses.filter(c=>c.branchee);
+  box.innerHTML=`<p>${on.length?`<b>Vos ventes ${esc(on.map(c=>c.nom).join(' et '))}</b> sur les 30 derniers jours.`:'<b>Ceci est un café d\'exemple.</b> Branchez votre caisse en un clic : Tasse Nette lit vos ventes, sans rien modifier.'}</p>
+   <div class="bt">${e.caisses.map(c=>c.branchee?`<button class="ok" data-off="${c.id}" title="Débrancher ${esc(c.nom)}">${esc(c.nom)} branchée ✓</button>`:`<button data-on="${c.id}" ${c.disponible?'':'disabled title="Bientôt disponible"'}>Brancher ${esc(c.nom)}</button>`).join('')}<button disabled>Lightspeed · bientôt</button><button disabled>Zelty · bientôt</button></div>${msg?`<p class="msg">${esc(msg)}</p>`:''}`;
+  if(on.length){$('src').textContent='Lecture de vos ventes…';try{const r=await api('rapport','&jours=30');if(r.ventes)render(r);else $('src').textContent='Aucune vente sur les 30 derniers jours : l\'exemple reste affiché.'}catch(x){$('src').textContent=x.message}}
+ }
+ box.onclick=async ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;b.disabled=true;
+  try{ if(b.dataset.on)location.href=(await api('lien','&caisse='+b.dataset.on,'POST')).url;
+   else if(b.dataset.off&&confirm('Débrancher cette caisse ? Tasse Nette ne lira plus vos ventes.')){await api('debrancher','&caisse='+b.dataset.off,'POST');location.reload()}
+   else b.disabled=false }catch(x){b.disabled=false;afficher(x.message)}};
+ afficher();
+})();
 </script></body></html>
