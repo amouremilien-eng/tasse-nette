@@ -83,7 +83,7 @@ const domaine = (u) => { try { return new URL(u).hostname.replace(/^www\./, '');
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'private, no-store');
   if (req.method !== 'GET' && req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).end(); }
-  const cle = process.env.PILOTAGE_CLE || '', recu = String(req.headers['x-cle'] || '');
+  const cle = (process.env.PILOTAGE_CLE || '').trim(), recu = String(req.headers['x-cle'] || '').trim();
   if (!cle) return res.status(503).json({ aConfigurer: true });
   if (recu.length !== cle.length || !crypto.timingSafeEqual(Buffer.from(recu), Buffer.from(cle))) { await new Promise((r) => setTimeout(r, 1000)); return res.status(401).json({ erreur: 'Mot de passe incorrect' }); }
   const dispo = Object.keys(IA).filter((id) => process.env[IA[id].cle]);

@@ -467,15 +467,15 @@ async function preparerEssai() {
 }
 $('#fEssai').onsubmit = async (e) => {
   e.preventDefault(); $('#msg').textContent = '';
-  if (!$('#cle').hidden && $('#cle').value) { try { localStorage.setItem('tn-pilotage', $('#cle').value); } catch (x) {} }
-  const cle = lireCle() || $('#cle').value, q = $('#q').value.trim();
+  if (!$('#cle').hidden && $('#cle').value.trim()) { try { localStorage.setItem('tn-pilotage', $('#cle').value.trim()); } catch (x) {} }
+  const cle = lireCle() || $('#cle').value.trim(), q = $('#q').value.trim();
   if (!q) return ($('#msg').textContent = 'Écrivez d’abord une question.');
   const marques = $('#marques').value.split(',').map((s) => s.trim()).filter(Boolean), ias = $$('#choixIA input:checked').map((i) => i.value);
   $('#go').disabled = true; $('#go').textContent = 'Les IA répondent…'; $('#vide').hidden = false; $('#vide').textContent = 'Comptez 10 à 40 secondes : chaque IA fait sa propre recherche web.'; $('#res').innerHTML = '';
   try {
     const r = await fetch('/api/veille', { method: 'POST', headers: { 'x-cle': cle, 'content-type': 'application/json' }, body: JSON.stringify({ question: q, marques, ias }) });
     const j = await r.json().catch(() => ({}));
-    if (r.status === 401) { $('#cle').hidden = false; throw new Error('Mot de passe incorrect.'); }
+    if (r.status === 401) { try { localStorage.removeItem('tn-pilotage'); } catch (x) {} $('#cle').hidden = false; $('#cle').value = ''; throw new Error('Mot de passe incorrect : recopiez la valeur de PILOTAGE_CLE depuis Vercel.'); }
     if (r.status === 503) throw new Error('La page n’est pas encore configurée (mot de passe d’équipe à poser dans Vercel).');
     if (!r.ok) throw new Error(j.erreur || 'Réponse indisponible.');
     const moi = MARCHE.moi.toLowerCase();

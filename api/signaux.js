@@ -129,7 +129,7 @@ module.exports = async (req, res) => {
   }
   if (!A_CLE[s]) return res.status(404).json({ erreur: 'Source inconnue' });
   res.setHeader('Cache-Control', 'private, no-store');
-  const cle = process.env.PILOTAGE_CLE || '', recu = String(req.headers['x-cle'] || '');
+  const cle = (process.env.PILOTAGE_CLE || '').trim(), recu = String(req.headers['x-cle'] || '').trim();
   if (!cle) return res.status(503).json({ aConfigurer: true });
   if (recu.length !== cle.length || !crypto.timingSafeEqual(Buffer.from(recu), Buffer.from(cle))) { await new Promise((r) => setTimeout(r, 1000)); return res.status(401).json({ erreur: 'Mot de passe incorrect' }); }
   try {
