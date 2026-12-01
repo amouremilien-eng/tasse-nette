@@ -1,10 +1,10 @@
-// Tasse Nette · consentement + Google Tag Manager (mode « basique » : GTM n'est chargé qu'après « Accepter »).
+// Tasse Nette · consentement + Google Tag Manager (Consent Mode v2 « avancé » : GTM chargé dès l'arrivée, tout refusé par défaut).
 // Renseigner l'identifiant du conteneur GTM ci-dessous (ex. 'GTM-ABC1234'). Vide = aucune bannière, aucun traceur.
 const TN_GTM_ID = 'GTM-WHS7TCMX';
 (function () {
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { dataLayer.push(arguments); };
-  // Événements métier, utilisables dans GTM (déclencheur « Événement personnalisé »). Rien ne part sans consentement.
+  // Événements métier, utilisables dans GTM (déclencheur « Événement personnalisé »). Sans consentement : signaux Google sans cookie uniquement.
   window.tnEvent = (name, params = {}) => dataLayer.push({ event: name, ...params });
   // Origine de la visite (1re page de la session) : gardée le temps de l'onglet, jointe seulement si le visiteur envoie un formulaire.
   try {
@@ -23,31 +23,48 @@ const TN_GTM_ID = 'GTM-WHS7TCMX';
   if (!TN_GTM_ID || interne || location.hostname !== 'www.tassenette.fr') return;
 
   const CLE = 'tn-consentement', DUREE = 182 * 86400e3; // 6 mois, recommandation CNIL
-  const lire = () => { try { const v = JSON.parse(localStorage.getItem(CLE)); return v && Date.now() - v.t < DUREE ? v.choix : null; } catch (e) { return null; } };
+  // Choix : { a: mesure d'audience, p: publicité }. Ancien format : 'ok' = audience seule (le texte d'alors excluait la pub), 'refus' = rien.
+  const lire = () => { try { const v = JSON.parse(localStorage.getItem(CLE)); if (!v || Date.now() - v.t >= DUREE) return null; const c = v.choix; return c === 'ok' ? { a: true, p: false } : c === 'refus' ? { a: false, p: false } : (c && typeof c === 'object' ? { a: !!c.a, p: !!c.p } : null); } catch (e) { return null; } };
   const ecrire = (choix) => { try { localStorage.setItem(CLE, JSON.stringify({ choix, t: Date.now() })); } catch (e) {} };
-  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
-  let charge = false;
-  function chargerGTM() {
-    if (charge) return; charge = true;
-    gtag('consent', 'update', { analytics_storage: 'granted' });
-    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(TN_GTM_ID);
-    document.head.appendChild(s);
+  const etat = (c) => { const g = (x) => (x ? 'granted' : 'denied'); return { analytics_storage: g(c.a), ad_storage: g(c.p), ad_user_data: g(c.p), ad_personalization: g(c.p) }; };
+  // Consent Mode v2 « avancé » : tout est refusé par défaut, AVANT GTM. GTM se charge pour tous, mais sans accord les balises Google
+  // n'envoient que des signaux sans cookie (pas d'identifiant), et les balises non Google (Meta, OpenAI…) sont bloquées dans GTM.
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'denied', personalization_storage: 'denied', security_storage: 'granted', wait_for_update: 500 });
+  gtag('set', 'ads_data_redaction', true);
+  let actuel = lire();
+  if (actuel) gtag('consent', 'update', etat(actuel)); // choix déjà fait : appliqué avant le chargement de GTM
+  dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(TN_GTM_ID);
+  document.head.appendChild(s);
+  function appliquer(c) {
+    const avant = actuel; actuel = c; ecrire(c);
+    gtag('consent', 'update', etat(c));
+    // Retrait d'un accord : on recharge pour couper les scripts déjà lancés.
+    if (avant && ((avant.a && !c.a) || (avant.p && !c.p))) return location.reload();
+    // Déclencheur GTM « tn_consentement » : relance les balises qui attendaient l'accord sur cette page (pixel Meta…).
+    dataLayer.push({ event: 'tn_consentement', consent_audience: c.a ? 'oui' : 'non', consent_pub: c.p ? 'oui' : 'non' });
   }
   function banniere() {
     if (document.getElementById('tn-cookies')) return;
-    const b = document.createElement('div'); b.id = 'tn-cookies'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookies de mesure d’audience');
-    b.innerHTML = '<p><b>Un cookie pour améliorer le site ?</b> Avec votre accord, nous mesurons les visites avec Google Analytics pour savoir quelles pages sont utiles. Aucune publicité, et vos données de café ne sont jamais concernées. <a href="/confidentialite/#cookies">En savoir plus</a></p><div><button type="button" data-c="refus">Refuser</button><button type="button" data-c="ok">Accepter</button></div>';
+    const b = document.createElement('div'); b.id = 'tn-cookies'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Choix des cookies');
+    b.innerHTML = '<p><b>Des cookies pour améliorer le site ?</b> Avec votre accord, nous mesurons les visites (Google Analytics) et l’efficacité de nos publicités (Google Ads, Meta). Vos données de café ne sont jamais concernées. <a href="/confidentialite/#cookies">En savoir plus</a></p>'
+      + '<fieldset hidden><label><input type="checkbox" name="a"> Mesure d’audience <small>Google Analytics</small></label><label><input type="checkbox" name="p"> Publicité <small>Google Ads, Meta</small></label></fieldset>'
+      + '<div><button type="button" data-c="refus">Tout refuser</button><button type="button" data-c="perso">Choisir</button><button type="button" data-c="ok">Tout accepter</button></div>';
     const st = document.createElement('style');
-    st.textContent = '#tn-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fffaf1;color:#3a281d;border-radius:20px;box-shadow:0 18px 50px -20px rgba(58,40,29,.55);padding:18px 20px;font:14.5px/1.5 Inter,system-ui,sans-serif}#tn-cookies p{margin:0 0 14px}#tn-cookies a{color:#6b4226}#tn-cookies div{display:flex;gap:10px}#tn-cookies button{flex:1;border-radius:999px;padding:11px 14px;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #6b4226;background:#fffaf1;color:#6b4226}#tn-cookies button[data-c=ok]{background:#6b4226;color:#fff8ee}';
+    st.textContent = '#tn-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fffaf1;color:#3a281d;border-radius:20px;box-shadow:0 18px 50px -20px rgba(58,40,29,.55);padding:18px 20px;font:14.5px/1.5 Inter,system-ui,sans-serif}#tn-cookies p{margin:0 0 14px}#tn-cookies a{color:#6b4226}#tn-cookies fieldset{border:0;padding:0;margin:0 0 14px;display:grid;gap:8px}#tn-cookies fieldset[hidden]{display:none}#tn-cookies label{display:flex;align-items:center;gap:8px;font-weight:600}#tn-cookies input{accent-color:#6b4226;width:18px;height:18px}#tn-cookies small{font-weight:400;color:#7a6556}#tn-cookies div{display:flex;gap:10px;flex-wrap:wrap}#tn-cookies button{flex:1;border-radius:999px;padding:11px 14px;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #6b4226;background:#fffaf1;color:#6b4226;white-space:nowrap}#tn-cookies button[data-c=ok]{background:#6b4226;color:#fff8ee}';
     document.head.appendChild(st); document.body.appendChild(b);
-    b.addEventListener('click', (e) => { const c = e.target.dataset && e.target.dataset.c; if (!c) return; ecrire(c); b.remove(); if (c === 'ok') chargerGTM(); });
+    const fs = b.querySelector('fieldset');
+    if (actuel) { fs.elements.a.checked = actuel.a; fs.elements.p.checked = actuel.p; }
+    b.addEventListener('click', (e) => {
+      const btn = e.target.closest && e.target.closest('button'); const c = btn && btn.dataset.c; if (!c) return;
+      if (c === 'perso') { fs.hidden = false; btn.dataset.c = 'enreg'; btn.textContent = 'Enregistrer'; return; }
+      const choix = c === 'ok' ? { a: true, p: true } : c === 'refus' ? { a: false, p: false } : { a: fs.elements.a.checked, p: fs.elements.p.checked };
+      b.remove(); appliquer(choix);
+    });
   }
   // Lien « Gérer les cookies » : n'importe quel élément avec data-tn-cookies rouvre la bannière.
-  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-tn-cookies]')) { e.preventDefault(); try { localStorage.removeItem(CLE); } catch (x) {} if (charge) location.reload(); else banniere(); } });
-  const choix = lire();
-  if (choix === 'ok') chargerGTM();
-  else if (choix !== 'refus') (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', banniere) : banniere());
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-tn-cookies]')) { e.preventDefault(); banniere(); } });
+  if (!actuel) (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', banniere) : banniere());
 })();
 
 // Suivi automatique de chaque action (jamais de texte saisi, ni e-mail, ni mot de passe).
