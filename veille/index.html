@@ -114,7 +114,7 @@ tr.sc[aria-selected=true] td{background:#fbf0e1}tr.sc[aria-selected=true] td:fir
 .tu svg{width:100%;height:46px;display:block;margin-top:6px}
 .up{color:var(--sage)}.down{color:var(--terra)}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
-.courbe svg{width:100%;height:220px;display:block}
+.courbe svg{width:100%;height:220px;display:block}.grp{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:22px 0 10px}
 .heat td.h{text-align:center;font-size:11.5px;border-radius:4px;border:2px solid var(--paper)}
 
 /* Tester une question */
@@ -253,8 +253,8 @@ a.it:hover b{color:var(--crema-t)}
   <!-- ===== Cours ===== -->
   <section id="v-cours" data-v hidden>
     <div class="tete"><div><h1>Cours des matières</h1><p id="coursSrc">Cours à terme hebdomadaires sur 12 mois (ICE), relevés le 29/11/2026. Chargement des cours en direct…</p></div></div>
-    <div class="deux"><div class="carte courbe"><div class="ct"><h2>Arabica</h2><span class="sous" id="arS"></span></div><svg id="cAr"></svg></div>
-    <div class="carte courbe"><div class="ct"><h2>Cacao</h2><span class="sous" id="caS"></span></div><svg id="cCa"></svg></div></div>
+    <div id="coursGrille"><div class="deux"><div class="carte courbe"><div class="ct"><h2>Arabica</h2><span class="sous" id="arS"></span></div><svg id="cAr"></svg></div>
+    <div class="carte courbe"><div class="ct"><h2>Cacao</h2><span class="sous" id="caS"></span></div><svg id="cCa"></svg></div></div></div>
   </section>
 </main>
 </div>
@@ -453,10 +453,11 @@ function courbe(svg, s, unite, dates, duree) {
 let COURS = null;
 function dessinerCours() {
   if (COURS) {
-    const d = (a) => a.map((o) => new Date(o[0])), v = (a) => a.map((o) => o[1]), fin = (a) => new Date(a[a.length - 1][0]).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
-    $('#arS').textContent = courbe($('#cAr'), v(COURS.arabica), 'US¢/lb', d(COURS.arabica), 'sur 2 ans');
-    $('#caS').textContent = courbe($('#cCa'), v(COURS.cacao), '$/t', d(COURS.cacao), 'sur 2 ans');
-    $('#coursSrc').textContent = `Cours mondiaux mensuels (FMI via FRED), en direct. Dernier relevé : ${fin(COURS.arabica)}.`;
+    const g = {}; COURS.series.forEach((x, i) => (g[x.groupe] = g[x.groupe] || []).push(i));
+    $('#coursGrille').innerHTML = Object.entries(g).map(([n, l]) => `<h3 class="grp">${esc(n)}</h3><div class="deux">${l.map((i) => `<div class="carte courbe"><div class="ct"><h2>${esc(COURS.series[i].nom)}</h2><span class="sous" id="cs${i}"></span></div><svg id="cv${i}"></svg></div>`).join('')}</div>`).join('');
+    COURS.series.forEach((x, i) => { $('#cs' + i).textContent = courbe($('#cv' + i), x.points.map((o) => o[1]), x.unite, x.points.map((o) => new Date(o[0])), 'sur 2 ans'); });
+    const fin = COURS.series[0].points.at(-1)[0];
+    $('#coursSrc').textContent = `${COURS.series.length} cours mensuels en direct (FMI, Eurostat et BCE via FRED). Dernier relevé : ${new Date(fin).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}.`;
   } else {
     const d = ARABICA.map((_, i) => new Date(SEM0.getTime() + i * 7 * 864e5));
     $('#arS').textContent = courbe($('#cAr'), ARABICA, 'US¢/lb', d, 'sur 12 mois'); $('#caS').textContent = courbe($('#cCa'), CACAO, '$/t', d, 'sur 12 mois');
@@ -464,7 +465,7 @@ function dessinerCours() {
 }
 function cours() {
   dessinerCours();
-  if (!COURS) fetch('/api/signaux?s=cours').then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.arabica && j.arabica.length > 2) { COURS = j; dessinerCours(); } }).catch(() => {});
+  if (!COURS) fetch('/api/signaux?s=cours').then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.series && j.series.length) { COURS = j; dessinerCours(); } }).catch(() => {});
 }
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => VUE === 'cours' && dessinerCours(), 150); });
 
@@ -519,7 +520,7 @@ const DONNEES = [
   ['Cafés', 'Google Places (API officielle)', 'Notes, nombre d’avis, horaires, nouveaux lieux', 'Mesurer la montée d’un café avant qu’il soit connu', 'Chaque semaine', 'Crédit gratuit, mais Google exige une carte : écarté', 3],
   ['Cafés', 'OpenStreetMap', 'Carte de tous les cafés de France, gratuite', 'Base de prospection complète par ville', 'Chaque mois', 'Gratuit', 2],
   ['Cafés', 'France Travail (offres d’emploi)', 'Cafés qui recrutent des baristas', 'Signal de croissance ou d’ouverture prochaine', 'Chaque jour', 'Gratuit (API ouverte)', 1],
-  ['Prix', 'Cours mondiaux arabica et cacao (FRED)', 'Cours mensuels en direct', 'Prévenir les cafés d’une hausse 2 à 3 mois avant leurs fournisseurs', 'Chaque semaine', 'Gratuit', 0],
+  ['Prix', 'Cours mondiaux et prix européens (FRED)', 'Café, cacao, sucre, thé, blé, lait, énergie, euro, prix en cafés', 'Prévenir les cafés d’une hausse 2 à 3 mois avant leurs fournisseurs', 'Chaque semaine', 'Gratuit', 0],
   ['Prix', 'Eurostat / Insee (lait, papier, prix en café)', 'Prix de production et prix au comptoir', 'Savoir si les prix des cafés suivent les coûts', 'Chaque mois', 'Gratuit', 0],
   ['Prix', 'Catalogues de torréfacteurs et grossistes', 'Prix affichés des grains, laits végétaux, gobelets', 'Voir les hausses fournisseurs dès qu’elles sont en ligne', 'Chaque lundi', 'Gratuit (robot déjà en place)', 0],
   ['Prix', 'Factures et caisses des cafés (SumUp…)', 'Vrais prix d’achat et vraies ventes par boisson', 'La donnée que personne d’autre n’a', 'Chaque jour', 'Gratuit, avec l’accord du café', 1],
