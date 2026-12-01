@@ -1,10 +1,10 @@
-// Tasse Nette · consentement + Google Tag Manager (Consent Mode v2 « avancé » : GTM chargé dès l'arrivée, tout refusé par défaut).
+// Tasse Nette · consentement + Google Tag Manager (CMP restrictive, Consent Mode v2 « basique » : AUCUN appel Google avant un accord explicite).
 // Renseigner l'identifiant du conteneur GTM ci-dessous (ex. 'GTM-ABC1234'). Vide = aucune bannière, aucun traceur.
 const TN_GTM_ID = 'GTM-WHS7TCMX';
 (function () {
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { dataLayer.push(arguments); };
-  // Événements métier, utilisables dans GTM (déclencheur « Événement personnalisé »). Sans consentement : signaux Google sans cookie uniquement.
+  // Événements métier, utilisables dans GTM (déclencheur « Événement personnalisé »). Sans consentement : restent dans la page, rien n'est envoyé.
   window.tnEvent = (name, params = {}) => dataLayer.push({ event: name, ...params });
   // Origine de la visite (1re page de la session) : gardée le temps de l'onglet, jointe seulement si le visiteur envoie un formulaire.
   try {
@@ -27,20 +27,29 @@ const TN_GTM_ID = 'GTM-WHS7TCMX';
   const lire = () => { try { const v = JSON.parse(localStorage.getItem(CLE)); if (!v || Date.now() - v.t >= DUREE) return null; const c = v.choix; return c === 'ok' ? { a: true, p: false } : c === 'refus' ? { a: false, p: false } : (c && typeof c === 'object' ? { a: !!c.a, p: !!c.p } : null); } catch (e) { return null; } };
   const ecrire = (choix) => { try { localStorage.setItem(CLE, JSON.stringify({ choix, t: Date.now() })); } catch (e) {} };
   const etat = (c) => { const g = (x) => (x ? 'granted' : 'denied'); return { analytics_storage: g(c.a), ad_storage: g(c.p), ad_user_data: g(c.p), ad_personalization: g(c.p) }; };
-  // Consent Mode v2 « avancé » : tout est refusé par défaut, AVANT GTM. GTM se charge pour tous, mais sans accord les balises Google
-  // n'envoient que des signaux sans cookie (pas d'identifiant), et les balises non Google (Meta, OpenAI…) sont bloquées dans GTM.
+  // Mode « basique » : tout est refusé par défaut et GTM n'est chargé qu'après un accord (audience ou publicité).
+  // Sans accord : aucun script Google/Meta, aucun cookie, aucun signal envoyé. Dans GTM, chaque balise exige en plus son consentement.
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'denied', personalization_storage: 'denied', security_storage: 'granted', wait_for_update: 500 });
   gtag('set', 'ads_data_redaction', true);
   let actuel = lire();
   if (actuel) gtag('consent', 'update', etat(actuel)); // choix déjà fait : appliqué avant le chargement de GTM
-  dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(TN_GTM_ID);
-  document.head.appendChild(s);
+  let charge = false;
+  const chargerGTM = () => {
+    if (charge) return; charge = true;
+    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(TN_GTM_ID);
+    document.head.appendChild(s);
+  };
+  const accord = (c) => !!(c && (c.a || c.p));
+  window.tnPub = () => !!(actuel && actuel.p); // conversion Google Ads : seulement avec l'accord « publicité »
+  if (accord(actuel)) chargerGTM();
   function appliquer(c) {
     const avant = actuel; actuel = c; ecrire(c);
     gtag('consent', 'update', etat(c));
     // Retrait d'un accord : on recharge pour couper les scripts déjà lancés.
     if (avant && ((avant.a && !c.a) || (avant.p && !c.p))) return location.reload();
+    if (!accord(c)) return; // refus : GTM n'est jamais chargé
+    chargerGTM();
     // Déclencheur GTM « tn_consentement » : relance les balises qui attendaient l'accord sur cette page (pixel Meta…).
     dataLayer.push({ event: 'tn_consentement', consent_audience: c.a ? 'oui' : 'non', consent_pub: c.p ? 'oui' : 'non' });
   }
@@ -49,9 +58,9 @@ const TN_GTM_ID = 'GTM-WHS7TCMX';
     const b = document.createElement('div'); b.id = 'tn-cookies'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Choix des cookies');
     b.innerHTML = '<p><b>Des cookies pour améliorer le site ?</b> Avec votre accord, nous mesurons les visites (Google Analytics) et l’efficacité de nos publicités (Google Ads, Meta). Vos données de café ne sont jamais concernées. <a href="/confidentialite/#cookies">En savoir plus</a></p>'
       + '<fieldset hidden><label><input type="checkbox" name="a"> Mesure d’audience <small>Google Analytics</small></label><label><input type="checkbox" name="p"> Publicité <small>Google Ads, Meta</small></label></fieldset>'
-      + '<div><button type="button" data-c="refus">Tout refuser</button><button type="button" data-c="perso">Choisir</button><button type="button" data-c="ok">Tout accepter</button></div>';
+      + '<div><button type="button" data-c="refus">Tout refuser</button><button type="button" data-c="ok">Tout accepter</button></div><button type="button" class="tn-perso" data-c="perso">Choisir par finalité</button>';
     const st = document.createElement('style');
-    st.textContent = '#tn-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fffaf1;color:#3a281d;border-radius:20px;box-shadow:0 18px 50px -20px rgba(58,40,29,.55);padding:18px 20px;font:14.5px/1.5 Inter,system-ui,sans-serif}#tn-cookies p{margin:0 0 14px}#tn-cookies a{color:#6b4226}#tn-cookies fieldset{border:0;padding:0;margin:0 0 14px;display:grid;gap:8px}#tn-cookies fieldset[hidden]{display:none}#tn-cookies label{display:flex;align-items:center;gap:8px;font-weight:600}#tn-cookies input{accent-color:#6b4226;width:18px;height:18px}#tn-cookies small{font-weight:400;color:#7a6556}#tn-cookies div{display:flex;gap:10px;flex-wrap:wrap}#tn-cookies button{flex:1;border-radius:999px;padding:11px 14px;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #6b4226;background:#fffaf1;color:#6b4226;white-space:nowrap}#tn-cookies button[data-c=ok]{background:#6b4226;color:#fff8ee}';
+    st.textContent = '#tn-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fffaf1;color:#3a281d;border-radius:20px;box-shadow:0 18px 50px -20px rgba(58,40,29,.55);padding:18px 20px;font:14.5px/1.5 Inter,system-ui,sans-serif}#tn-cookies p{margin:0 0 14px}#tn-cookies a{color:#6b4226}#tn-cookies fieldset{border:0;padding:0;margin:0 0 14px;display:grid;gap:8px}#tn-cookies fieldset[hidden]{display:none}#tn-cookies label{display:flex;align-items:center;gap:8px;font-weight:600}#tn-cookies input{accent-color:#6b4226;width:18px;height:18px}#tn-cookies small{font-weight:400;color:#7a6556}#tn-cookies div{display:flex;gap:10px;flex-wrap:wrap}#tn-cookies button{flex:1;border-radius:999px;padding:11px 14px;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #6b4226;background:#fffaf1;color:#6b4226;white-space:nowrap}#tn-cookies .tn-perso{display:block;flex:none;margin:12px auto 0;border:0;background:none;padding:4px;font-weight:600;text-decoration:underline;text-underline-offset:3px}';
     document.head.appendChild(st); document.body.appendChild(b);
     const fs = b.querySelector('fieldset');
     if (actuel) { fs.elements.a.checked = actuel.a; fs.elements.p.checked = actuel.p; }
@@ -95,13 +104,13 @@ const TN_GTM_ID = 'GTM-WHS7TCMX';
     else if (t.type === 'number') ev('saisie_chiffre', { libelle: label, zone: zone(t) });
   }, true);
   // Conversion Google Ads « envoi de formulaire » (extrait fourni par Google Ads). Passe par gtag → Google tag chargé par GTM :
-  // le Consent Mode s'applique (sans accord : signal sans cookie). Pas de redirection ici, les formulaires sont gérés en JS.
+  // envoyée seulement avec l'accord « publicité » (sinon rien). Pas de redirection ici, les formulaires sont gérés en JS.
   // Exclus : connexion, compte et pilotage (pas des prospects).
   const PAS_PROSPECT = /^\/(connexion|espace|pilotage)\//;
   document.addEventListener('submit', (e) => {
     const zf = e.target.id || zone(e.target);
     ev('formulaire_envoi', { zone: zf });
-    if (!PAS_PROSPECT.test(location.pathname)) try { window.gtag('event', 'conversion_event_submit_lead_form', { form_zone: zf, page_type: (location.pathname.split('/')[1] || 'accueil') }); } catch (x) {}
+    if (!PAS_PROSPECT.test(location.pathname) && window.tnPub && window.tnPub()) try { window.gtag('event', 'conversion_event_submit_lead_form', { form_zone: zf, page_type: (location.pathname.split('/')[1] || 'accueil') }); } catch (x) {}
   }, true);
   const obs = new MutationObserver(() => { const m = document.getElementById('msg'); if (m && m.classList.contains('err') && m.dataset.vu !== m.textContent) { m.dataset.vu = m.textContent; ev('erreur_formulaire', { libelle: m.textContent.slice(0, 100) }); } });
   const go = () => { const m = document.getElementById('msg'); if (m) obs.observe(m, { attributes: true, childList: true, characterData: true, subtree: true }); };
