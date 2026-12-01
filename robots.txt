@@ -3,6 +3,7 @@ Allow: /
 Disallow: /espace/
 Disallow: /connexion/
 Disallow: /pilotage/
+Disallow: /veille/
 Disallow: /api/
 
 Sitemap: https://www.tassenette.fr/sitemap.xml

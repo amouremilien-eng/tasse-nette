@@ -87,5 +87,10 @@
       "destination": "https://www.tassenette.fr/:path*",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/veille.js": {
+      "maxDuration": 60
+    }
+  }
 }
