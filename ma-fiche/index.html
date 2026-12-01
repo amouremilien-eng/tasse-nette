@@ -80,6 +80,16 @@
 .jauge{display:inline-block;width:46px;height:6px;border-radius:999px;background:#efe3cf;vertical-align:middle;margin-left:6px;overflow:hidden}
 .jauge i{display:block;height:100%;border-radius:999px;background:var(--coffee);transition:width .5s cubic-bezier(.2,.7,.2,1)}
 tr.bas .jauge i{background:var(--terra)}
+.eq-t{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,.75fr));gap:8px;align-items:end;margin-top:6px}
+.eq-t .th{font-size:11.5px;color:var(--soft);line-height:1.25}
+.eq-t input{padding:8px 9px;font-size:14.5px;text-align:right;font-variant-numeric:tabular-nums}.eq-t input.cn{text-align:left}
+.cr{display:grid;gap:7px;margin:0 0 14px;padding:0}
+.cr li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:#fff;border:1px solid #efdfc8;border-radius:14px;padding:10px 14px}
+.cr .n{font-weight:600;font-size:14.5px}.cr .q{font-size:12.5px;color:var(--soft)}
+.cr .v{grid-row:1/span 2;grid-column:2;text-align:right;font-size:12.5px;color:var(--soft);line-height:1.3}
+.cr .v b{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--coffee)}
+.cr li.perte{border-color:#e9b9a2;background:#fdf3ee}.cr li.perte .v b{color:var(--terra)}
+.cr-res{font-size:13.5px;margin:0 0 18px;line-height:1.5}.cr-res b{color:var(--coffee)}
 .hyp{margin:14px 0 0;font-size:11.5px;color:var(--soft);line-height:1.5}
 .vide{color:var(--soft);font-size:14px;padding:14px 0}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
@@ -116,7 +126,7 @@ body{background:#fff}header.top,.intro,.colonne-saisie,.actions,.garder,.prepare
  <span class="hand">Gratuit, sans compte, 5 minutes</span>
  <h1>La fiche de rentabilité de <em>votre carte</em></h1>
  <p>Cochez vos boissons, entrez vos prix de vente : la fiche se remplit à mesure. Café, lait, gobelet et électricité de la machine sont estimés d'après les prix moyens du marché, et vous pouvez mettre les vôtres.</p>
- <div class="chips"><span><b>1.</b> Coût et marge de chaque boisson</span><span><b>2.</b> Les 3 moins rentables, avec un prix conseillé</span><span><b>3.</b> L'électricité d'une tasse</span></div>
+ <div class="chips"><span><b>1.</b> Coût et marge de chaque boisson</span><span><b>2.</b> Les 3 moins rentables, avec un prix conseillé</span><span><b>3.</b> L'électricité d'une tasse</span><span><b>4.</b> Le personnel par tasse, créneau par créneau</span></div>
 </div>
 
 <div class="plan">
@@ -151,6 +161,14 @@ body{background:#fff}header.top,.intro,.colonne-saisie,.actions,.garder,.prepare
   <label for="kwh">Prix du kWh (€ HT)</label><input id="kwh" type="number" inputmode="decimal" step="0.001" min="0" value="0.1624">
   <p class="note-h">Par défaut : 13,1 kWh par jour pour une deux groupes (mesures de terrain) et le tarif réglementé pro de 2026. Votre prix exact est sur votre facture. <a href="/guides/consommation-electrique-machine-espresso/">D'où viennent ces chiffres</a></p>
  </section>
+
+ <section class="etape" aria-labelledby="e4">
+  <header><span class="no">4</span><h2 id="e4">Votre équipe <span style="font-weight:400;font-size:15px;color:var(--soft)">(facultatif)</span></h2></header>
+  <p class="sous">Combien coûte le personnel dans chaque tasse, créneau par créneau. Les boissons vendues par créneau figurent dans le rapport des ventes par heure de votre caisse.</p>
+  <label for="th">Coût d'une heure de travail, charges comprises (€)</label><input id="th" type="number" inputmode="decimal" step="0.5" min="0" placeholder="Votre moyenne, toutes personnes confondues">
+  <div class="eq-t" id="eq"></div>
+  <p class="note-h">Aucun nom ni salaire individuel : seulement le nombre de personnes présentes et un coût horaire moyen. Laissez vide un créneau où vous êtes fermé.</p>
+ </section>
 </div>
 
 <div class="colonne-fiche">
@@ -165,7 +183,12 @@ body{background:#fff}header.top,.intro,.colonne-saisie,.actions,.garder,.prepare
   <ol class="prio" id="prio"></ol>
   <h3 class="f-titre">Toute votre carte</h3>
   <div class="tablewrap"><table class="tab"><thead><tr><th>Boisson</th><th>Prix TTC</th><th>Coût</th><th>Marge</th><th>Marge %</th></tr></thead><tbody id="tab"></tbody></table></div>
-  <p class="hyp" id="hyp"></p>
+  <div id="perso" hidden style="margin-top:20px">
+  <h3 class="f-titre">Le personnel dans chaque tasse</h3>
+  <p class="cr-res" id="cr-res"></p>
+  <ol class="cr" id="cr"></ol>
+ </div>
+ <p class="hyp" id="hyp"></p>
  </article>
  <div class="actions"><button type="button" class="btn light" id="pdf">Enregistrer en PDF</button><span class="free">Rien n'est envoyé tant que vous ne le demandez pas</span></div>
  <div class="compte-ok" id="compte-ok"></div>
@@ -212,9 +235,12 @@ const eur = (x) => x.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR
 const H = ['pc', 'pl', 'pg', 'emp', 'mach', 'tj', 'kwh'];
 let B = DEF.map((b) => ({ ...b })), compteur = 0, session = null, majLe = 0;
 
+const CR = [['7 h – 10 h', 3], ['10 h – 12 h', 2], ['12 h – 14 h', 2], ['14 h – 17 h', 3], ['17 h – 19 h', 2]];
+let E = { th: '', c: CR.map(([nom, h]) => ({ nom, h, p: '', n: '' })) };
 function lire() { try { return JSON.parse(localStorage.getItem(CLE)); } catch (e) { return null; } }
-function etat() { const h = {}; H.forEach((k) => h[k] = $(k).value); return { v: 1, cafe: $('cafe').value.trim(), boissons: B, h, le: majLe || Date.now() }; }
+function etat() { const h = {}; H.forEach((k) => h[k] = $(k).value); return { v: 1, cafe: $('cafe').value.trim(), boissons: B, h, e: E, le: majLe || Date.now() }; }
 function appliquer(s) { if (!s || !Array.isArray(s.boissons)) return; B = s.boissons.slice(0, 40).map((b) => ({ id: String(b.id).slice(0, 20), nom: String(b.nom || '').slice(0, 60), g: num(b.g), ml: num(b.ml), autre: num(b.autre), prix: num(b.prix), on: !!b.on, perso: !!b.perso }));
+ if (s.e && Array.isArray(s.e.c)) E = { th: s.e.th == null ? '' : String(s.e.th).slice(0, 8), c: s.e.c.slice(0, 12).map((c) => ({ nom: String(c.nom || '').slice(0, 40), h: num(c.h), p: c.p === '' ? '' : num(c.p), n: c.n === '' ? '' : num(c.n) })) };
  $('cafe').value = s.cafe || ''; H.forEach((k) => { if (s.h && s.h[k] != null) $(k).value = s.h[k]; }); majLe = s.le || 0; }
 function sauver() { majLe = Date.now(); try { localStorage.setItem(CLE, JSON.stringify(etat())); } catch (e) {} }
 
@@ -235,6 +261,24 @@ function detail(ligne) { const i = +ligne.dataset.i, b = B[i], ouvert = ligne.ne
  d.innerHTML = `<div><label>Café (g)</label><input type="number" inputmode="decimal" min="0" step="1" data-k="g" value="${b.g}"></div><div><label>Lait (ml)</label><input type="number" inputmode="decimal" min="0" step="10" data-k="ml" value="${b.ml}"></div><div><label>Autres (€ HT)</label><input type="number" inputmode="decimal" min="0" step="0.01" data-k="autre" value="${b.autre}"></div>`;
  ligne.after(d); ligne.querySelector('.rec').setAttribute('aria-expanded', 'true'); d.querySelector('input').focus(); }
 
+function dessinerEq() {
+ $('th').value = E.th;
+ $('eq').innerHTML = '<span class="th">Créneau</span><span class="th">Durée (h)</span><span class="th">Personnes</span><span class="th">Boissons vendues</span>' + E.c.map((c, i) => `
+  <input class="cn" data-i="${i}" data-k="nom" value="${esc(c.nom)}" maxlength="40" aria-label="Nom du créneau ${i + 1}">
+  <input type="number" inputmode="decimal" min="0" step="0.5" data-i="${i}" data-k="h" value="${c.h}" aria-label="Durée en heures : ${esc(c.nom)}">
+  <input type="number" inputmode="decimal" min="0" step="0.5" data-i="${i}" data-k="p" value="${c.p}" aria-label="Personnes présentes : ${esc(c.nom)}">
+  <input type="number" inputmode="numeric" min="0" step="1" data-i="${i}" data-k="n" value="${c.n}" aria-label="Boissons vendues : ${esc(c.nom)}">`).join('');
+}
+// Personnel : heures payées chargées ÷ boissons vendues, par créneau. margeMoy = marge matière moyenne d'une boisson.
+function personnel(margeMoy) {
+ const th = num(E.th), C = E.c.filter((c) => c.h > 0 && c.p !== '' && c.n !== '' && num(c.n) > 0).map((c) => { const cout = num(c.p) * c.h * th; return { ...c, cout, parT: cout / num(c.n), reste: margeMoy - cout / num(c.n) }; });
+ if (!th || !C.length || margeMoy == null) { $('perso').hidden = true; return false; }
+ const tot = C.reduce((s, c) => s + c.cout, 0), nb = C.reduce((s, c) => s + num(c.n), 0), moyT = tot / nb, pire = [...C].sort((a, b) => b.parT - a.parT)[0];
+ $('perso').hidden = false;
+ $('cr-res').innerHTML = `Sur ces créneaux, le personnel coûte en moyenne <b>${eur(moyT)}</b> par boisson. Votre marge moyenne passe de <b>${eur(margeMoy)}</b> à <b>${eur(margeMoy - moyT)}</b> une fois l'équipe payée.` + (C.length > 1 ? ` Le créneau le plus cher est « ${esc(pire.nom)} ».` : '');
+ $('cr').innerHTML = C.map((c) => `<li class="${c.reste < 0 ? 'perte' : ''}"><span class="n">${esc(c.nom || 'Créneau')}</span><span class="v">personnel par tasse<b>${eur(c.parT)}</b></span><span class="q">${num(c.n)} boissons · ${num(c.p)} pers. · ${c.reste < 0 ? 'à perte : ' + eur(-c.reste) + ' par tasse' : 'reste ' + eur(c.reste) + ' par tasse'}</span></li>`).join('');
+ return true;
+}
 function calculer() {
  const pc = num($('pc').value), pl = num($('pl').value), pg = num($('pg').value), emp = num($('emp').value), tj = Math.max(1, num($('tj').value) || 1);
  const elec = num($('mach').value) * num($('kwh').value) / tj;
@@ -242,7 +286,7 @@ function calculer() {
   return { ...b, cout, ht, marge, taux: ht ? marge / ht : 0, ratio: ht ? cout / ht : 1 }; });
  $('f-nom').textContent = $('cafe').value.trim() || 'Votre café';
  $('t-elec').textContent = (elec * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' c';
- if (!L.length) { $('t-marge').textContent = '–'; $('t-taux').textContent = '–'; $('prio').innerHTML = '<li class="vide" style="display:block;border:0;background:none">Cochez au moins une boisson et indiquez son prix.</li>'; $('tab').innerHTML = ''; return hyp(pc, pl, pg, emp, elec); }
+ if (!L.length) { $('t-marge').textContent = '–'; $('t-taux').textContent = '–'; $('prio').innerHTML = '<li class="vide" style="display:block;border:0;background:none">Cochez au moins une boisson et indiquez son prix.</li>'; $('tab').innerHTML = ''; personnel(null); return hyp(pc, pl, pg, emp, elec); }
  const moy = (a, f) => a.reduce((s, x) => s + f(x), 0) / a.length;
  bump('t-marge', eur(moy(L, (x) => x.marge))); bump('t-taux', pct(moy(L, (x) => x.taux)));
  const tri = [...L].sort((a, b) => a.taux - b.taux), bas = tri.slice(0, Math.min(3, L.length)), reste = tri.slice(bas.length);
@@ -252,10 +296,11 @@ function calculer() {
   return `<li><span class="n">${esc(x.nom || 'Boisson')}</span><span class="cons">${droite}</span><span class="q">coût ${eur(x.cout)} · marge ${pct(x.taux)}</span></li>`; }).join('');
  const ids = new Set(bas.map((x) => x.id));
  $('tab').innerHTML = tri.slice().reverse().map((x) => `<tr class="${ids.has(x.id) && L.length > 3 ? 'bas' : ''}"><td>${esc(x.nom || 'Boisson')}</td><td>${eur(x.prix)}</td><td>${eur(x.cout)}</td><td>${eur(x.marge)}</td><td>${pct(x.taux)}<span class="jauge"><i style="width:${Math.max(0, Math.min(100, x.taux * 100))}%"></i></span></td></tr>`).join('');
- hyp(pc, pl, pg, emp, elec, cible);
+ const avecEq = personnel(moy(L, (x) => x.marge));
+ hyp(pc, pl, pg, emp, elec, cible, avecEq);
 }
-function hyp(pc, pl, pg, emp, elec, cible) {
- $('hyp').textContent = `Hypothèses : café ${eur(pc)}/kg, lait ${eur(pl)}/L, gobelet ${eur(pg)} sur ${Math.round(emp * 100)} % des ventes, électricité ${(elec * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} c par tasse (${$('mach').selectedOptions[0].text.toLowerCase()}, ${num($('tj').value)} boissons par jour). Marges calculées sur le prix hors TVA (10 %), hors loyer et main-d'œuvre.` + (cible ? ` Prix conseillé : celui qui aligne la boisson sur la marge du reste de votre carte (coût au plus ${pct(cible)} du prix HT), arrondi aux 10 centimes et limité à 50 centimes de hausse à la fois.` : '');
+function hyp(pc, pl, pg, emp, elec, cible, avecEq) {
+ $('hyp').textContent = `Hypothèses : café ${eur(pc)}/kg, lait ${eur(pl)}/L, gobelet ${eur(pg)} sur ${Math.round(emp * 100)} % des ventes, électricité ${(elec * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} c par tasse (${$('mach').selectedOptions[0].text.toLowerCase()}, ${num($('tj').value)} boissons par jour). Marges calculées sur le prix hors TVA (10 %), ${avecEq ? `hors loyer. Personnel : ${eur(num(E.th))} de l'heure chargée, réparti sur les boissons vendues de chaque créneau ; « reste » = marge moyenne d'une boisson moins le personnel.` : 'hors loyer et main-d\'œuvre.'}` + (cible ? ` Prix conseillé : celui qui aligne la boisson sur la marge du reste de votre carte (coût au plus ${pct(cible)} du prix HT), arrondi aux 10 centimes et limité à 50 centimes de hausse à la fois.` : '');
 }
 const vus = {};
 function bump(id, txt) { const e = $(id); if (e.textContent !== txt) { e.textContent = txt; if (vus[id]) { e.classList.remove('tn-bump'); void e.offsetWidth; e.classList.add('tn-bump'); } vus[id] = 1; } }
@@ -271,6 +316,9 @@ $('liste').addEventListener('input', (e) => { const k = e.target.dataset.k, box 
 $('liste').addEventListener('click', (e) => { const r = e.target.closest('.rec'); if (r) detail(r.closest('.ligne')); });
 $('ajout').addEventListener('click', () => { B.push({ id: 'p' + Date.now().toString(36), nom: '', g: 18, ml: 0, autre: 0, prix: 4, on: true, perso: true }); dessiner(); change();
  const l = $('liste').lastElementChild; l.querySelector('.nom').focus(); detail(l); l.querySelector('.nom').focus(); });
+$('th').addEventListener('input', () => { E.th = $('th').value.slice(0, 8); change(); });
+$('eq').addEventListener('input', (e) => { const k = e.target.dataset.k, c = E.c[+e.target.dataset.i]; if (!k || !c) return;
+ if (k === 'nom') c.nom = e.target.value.slice(0, 40); else c[k] = k !== 'h' && e.target.value === '' ? '' : num(e.target.value); change(); });
 ['cafe', ...H].forEach((k) => $(k).addEventListener('input', change));
 $('cafe').addEventListener('change', () => { if (!$('g-nom').value) $('g-nom').value = $('cafe').value.trim(); });
 $('pdf').addEventListener('click', () => { tnEvent('fiche_pdf'); print(); });
@@ -296,14 +344,14 @@ $('f').addEventListener('submit', async (e) => {
 });
 
 // Démarrage : fiche locale, puis celle du compte si elle est plus récente.
-appliquer(lire()); dessiner();
+appliquer(lire()); dessiner(); dessinerEq();
 $('f-date').textContent = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 calculer(); departements($('dep'));
 (async () => {
  if (!tn) return;
  const r = await tn.auth.getSession(); session = r.data.session; if (!session) return;
  const m = session.user.user_metadata || {}, loc = lire();
- if (m.fiche && (!loc || (m.fiche.le || 0) > (loc.le || 0))) { appliquer(m.fiche); dessiner(); calculer(); sauver(); } else if (loc) synchro();
+ if (m.fiche && (!loc || (m.fiche.le || 0) > (loc.le || 0))) { appliquer(m.fiche); dessiner(); dessinerEq(); calculer(); sauver(); } else if (loc) synchro();
  $('f').style.display = 'none'; $('nav-compte').textContent = 'Mon espace'; $('nav-compte').href = '/espace/';
  const ok = $('compte-ok'); ok.innerHTML = 'Votre fiche est enregistrée dans votre compte (' + esc(session.user.email) + ') et se met à jour à chaque modification. <a href="/espace/">Ouvrir mon espace</a>'; ok.classList.add('on');
 })();
