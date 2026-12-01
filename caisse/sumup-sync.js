@@ -21,7 +21,7 @@ async function fetchSales() {
     const u = new URL(`https://api.sumup.com/v1.0/merchants/${mc}/sales`);
     u.searchParams.set('pagination_limit', '25');
     if (token) u.searchParams.set('pagination_token', token);
-    const r = await fetch(u, { headers: { Authorization: `Bearer ${key}` } });
+    const r = await fetch(u, { headers: { Authorization: `Bearer ${key}`, 'User-Agent': 'TasseNette/1.0' } });
     if (!r.ok) throw new Error(`SumUp ${r.status} : ${await r.text()}`);
     const j = await r.json();
     for (const s of j.items || []) {
@@ -33,7 +33,7 @@ async function fetchSales() {
   return out;
 }
 
-// kWh consommés par heure à partir d'un relevé Enedis (format de 3-demo/exemple-releve-linky.csv)
+// kWh consommés par heure (heure locale du relevé) à partir d'un relevé Enedis (format de 3-demo/exemple-releve-linky.csv)
 function linkyParHeure(fichier) {
   const kwh = {};
   if (!fichier) return null;
@@ -45,53 +45,19 @@ function linkyParHeure(fichier) {
   return kwh;
 }
 
-(async () => {
-  const sales = await fetchSales();
-  const prod = {}, heures = {};
-  let tasses = 0;
-  for (const s of sales) {
-    const sc = 10 ** (s.currency?.scale ?? 2);
-    const h = (s.closed_at || s.created_at).slice(0, 13).replace('T', ' ');
-    for (const it of s.items || []) {
-      if (it.type && !['CATALOG', 'CUSTOM'].includes(it.type)) continue;
-      const q = +it.quantity || 1, ca = (it.price?.total_gross_amount ?? it.price?.unit_amount * q) / sc;
-      const p = prod[it.name] ||= { qte: 0, ca: 0 };
-      p.qte += q; p.ca += ca; heures[h] = (heures[h] || 0) + q;
-      if (cfg.recettes[it.name] != null) tasses += q;
-    }
-  }
-  const linky = linkyParHeure(arg('--linky'));
-  let kwhVente = null;
-  if (linky) kwhVente = Object.keys(heures).reduce((t, h) => t + (linky[h] || 0), 0);
-  const energieTasse = kwhVente != null && tasses ? kwhVente * cfg.prix_kwh / tasses : 0.03; // 0,03 € estimé sans Linky
+// Calcul partagé avec le branchement en ligne (/api/caisse) : même rapport quelle que soit la caisse.
+const { rapport: calculer } = require('../api/_caisses/rapport');
+const { normaliser } = require('../api/_caisses/sumup');
 
-  const lignes = Object.entries(prod).sort((a, b) => b[1].qte - a[1].qte).map(([nom, p]) => {
-    const prixMoyen = p.ca / p.qte, matiere = cfg.recettes[nom];
-    const cout = matiere != null ? matiere + energieTasse : null;
-    return { nom, vendus: p.qte, ca: +p.ca.toFixed(2), prix_moyen: +prixMoyen.toFixed(2),
-      cout_tasse: cout && +cout.toFixed(2), marge_unitaire: cout && +(prixMoyen - cout).toFixed(2),
-      marge_totale: cout && +((prixMoyen - cout) * p.qte).toFixed(2) };
-  });
-  const pic = Object.entries(heures.constructor === Object ? Object.entries(heures).reduce((a, [h, q]) => (a[h.slice(11)] = (a[h.slice(11)] || 0) + q, a), {}) : {}).sort((a, b) => b[1] - a[1])[0];
-  const jours = {}, hMoy = {};
-  for (const s of sales) {
-    const sc = 10 ** (s.currency?.scale ?? 2), d = (s.closed_at || s.created_at).slice(0, 10);
-    jours[d] = (jours[d] || 0) + (s.price?.gross_amount ?? (s.items || []).reduce((t, i) => t + (i.price?.total_gross_amount || 0), 0)) / sc;
-  }
-  const nbJours = Object.keys(jours).length || 1;
-  for (const [h, q] of Object.entries(heures)) { const hh = h.slice(11); hMoy[hh] = (hMoy[hh] || 0) + q / nbJours; }
-  const caTotal = lignes.reduce((t, l) => t + l.ca, 0), margeTotale = lignes.reduce((t, l) => t + (l.marge_totale || 0), 0);
-  const rapport = { cafe: arg('--nom', 'Café exemple'), periode: [Object.keys(jours).sort()[0], Object.keys(jours).sort().pop()],
-    ca_total: +caTotal.toFixed(2), marge_boissons: +margeTotale.toFixed(2), ca_par_jour: jours,
-    articles_par_heure: Object.fromEntries(Object.entries(hMoy).sort().map(([h, v]) => [h, +v.toFixed(1)])), genere_le: new Date().toISOString(), source: MOCK ? 'données de test' : 'SumUp', ventes: sales.length,
-    boissons: tasses, energie_par_tasse: +energieTasse.toFixed(3), energie_mesuree: kwhVente != null,
-    heure_de_pointe: pic && `${pic[0]} h (${pic[1]} articles)`, produits: lignes };
+(async () => {
+  const ventes = (await fetchSales()).map(normaliser);
+  const linky = linkyParHeure(arg('--linky'));
+  const rapport = calculer({ ventes, recettes: cfg.recettes, prix_kwh: cfg.prix_kwh, kwhParHeure: linky, cafe: arg('--nom', 'Café exemple'), source: MOCK ? 'données de test' : 'SumUp' });
   fs.writeFileSync(path.join(__dirname, 'rapport-ventes.json'), JSON.stringify(rapport, null, 2));
   const tpl = path.join(__dirname, 'modele-tableau.html');
   if (fs.existsSync(tpl)) fs.writeFileSync(path.join(__dirname, 'tableau-caisse.html'),
     fs.readFileSync(tpl, 'utf8').replace('/*RAPPORT*/null', JSON.stringify(rapport)));
-  console.table(lignes);
-  console.log(`Ventes : ${sales.length} · boissons : ${tasses} · énergie/tasse : ${energieTasse.toFixed(3)} € · pointe : ${rapport.heure_de_pointe}`);
-  const sansRecette = lignes.filter(l => l.cout_tasse == null).map(l => l.nom);
-  if (sansRecette.length) console.log('Sans recette (à compléter dans recettes.json) :', sansRecette.join(', '));
+  console.table(rapport.produits);
+  console.log(`Ventes : ${rapport.ventes} · boissons : ${rapport.boissons} · énergie/tasse : ${rapport.energie_par_tasse.toFixed(3)} € · pointe : ${rapport.heure_de_pointe}`);
+  if (rapport.sans_recette.length) console.log('Sans recette (à compléter dans recettes.json) :', rapport.sans_recette.join(', '));
 })().catch(e => { console.error(e.message); process.exit(1); });
