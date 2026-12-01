@@ -157,7 +157,7 @@ a.it:hover b{color:var(--crema-t)}
   <button class="nav" data-vue="sources"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Sources citées</button>
   <button class="nav" data-vue="essai"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5z"/></svg>Tester une question</button>
   <h4>Tendances du métier</h4>
-  <button class="nav" data-vue="signaux"><svg viewBox="0 0 24 24"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg>Signaux du terrain<em>en direct</em></button>
+  <button class="nav" data-vue="signaux"><svg viewBox="0 0 24 24"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg>Signaux du terrain<em style="color:var(--sage)">●</em></button>
   <button class="nav" data-vue="recherches"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Recherches<em>12</em></button>
   <button class="nav" data-vue="boissons"><svg viewBox="0 0 24 24"><path d="M5 8h12v5a6 6 0 0 1-12 0V8zM17 10h2a2 2 0 0 1 0 4h-2M8 3v2M11 3v2M14 3v2"/></svg>Boissons et prix<em>10</em></button>
   <button class="nav" data-vue="cours"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8M15 7h5v5"/></svg>Cours des matières</button>
@@ -561,15 +561,15 @@ function donnees() {
 // ---------- Signaux du terrain (vraies données via /api/signaux) ----------
 const dfr = (d) => d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '';
 const attente = (el, t) => ($(el).innerHTML = `<div class="attente">${t}</div>`);
-const CLES = { youtube: '<code>YOUTUBE_API_KEY</code>', pubs: '<code>META_ADS_TOKEN</code>', emploi: '<code>FT_CLIENT_ID</code> et <code>FT_CLIENT_SECRET</code>', places: '<code>GOOGLE_PLACES_KEY</code>', recherches: 'l’accès du compte de service dans Search Console' };
+const CLES = { youtube: 'ajouter <code>YOUTUBE_API_KEY</code> dans Vercel', pubs: 'ajouter <code>META_ADS_TOKEN</code> dans Vercel', emploi: 'ajouter <code>FT_CLIENT_ID</code> et <code>FT_CLIENT_SECRET</code> dans Vercel', places: 'ajouter <code>GOOGLE_PLACES_KEY</code> dans Vercel', recherches: 'ajouter le compte de service Google (celui de GA4) comme utilisateur dans Search Console' };
 async function sig(s, extra = '') {
   const r = await fetch('/api/signaux?s=' + s + extra, { headers: { 'x-cle': lireCle() } });
-  if (r.status === 503) throw { cle: CLES[s] || 'le mot de passe d’équipe' };
+  if (r.status === 503) throw { cle: CLES[s] || 'poser le mot de passe d’équipe dans Vercel' };
   if (r.status === 401) throw { msg: 'Mot de passe d’équipe à saisir dans « Tester une question ».' };
   if (!r.ok) throw { msg: 'Source momentanément indisponible.' };
   return r.json();
 }
-const echec = (el) => (e) => attente(el, e.cle ? `À relier : ajouter ${e.cle} dans Vercel.` : e.msg || 'Source momentanément indisponible.');
+const echec = (el) => (e) => attente(el, e.cle ? `À relier : ${e.cle}.` : e.msg || 'Source momentanément indisponible.');
 const item = (titre, droite, sous, lien) => `<${lien ? `a href="${esc(lien)}" target="_blank" rel="noopener"` : 'div'} class="it"><b>${titre}</b><time>${droite}</time>${sous ? `<small>${sous}</small>` : ''}</${lien ? 'a' : 'div'}>`;
 let SIG = false, PRESSE = null;
 function signaux() {
