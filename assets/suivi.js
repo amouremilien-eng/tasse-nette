@@ -94,7 +94,15 @@ const TN_GTM_ID = 'GTM-WHS7TCMX';
     else if (t.type === 'checkbox' || t.type === 'radio') ev('choix', { libelle: label || txt(t.closest('label') || t), valeur: t.checked ? 'oui' : 'non', zone: zone(t) });
     else if (t.type === 'number') ev('saisie_chiffre', { libelle: label, zone: zone(t) });
   }, true);
-  document.addEventListener('submit', (e) => ev('formulaire_envoi', { zone: e.target.id || zone(e.target) }), true);
+  // Conversion Google Ads « envoi de formulaire » (extrait fourni par Google Ads). Passe par gtag → Google tag chargé par GTM :
+  // le Consent Mode s'applique (sans accord : signal sans cookie). Pas de redirection ici, les formulaires sont gérés en JS.
+  // Exclus : connexion, compte et pilotage (pas des prospects).
+  const PAS_PROSPECT = /^\/(connexion|espace|pilotage)\//;
+  document.addEventListener('submit', (e) => {
+    const zf = e.target.id || zone(e.target);
+    ev('formulaire_envoi', { zone: zf });
+    if (!PAS_PROSPECT.test(location.pathname)) try { window.gtag('event', 'conversion_event_submit_lead_form', { form_zone: zf, page_type: (location.pathname.split('/')[1] || 'accueil') }); } catch (x) {}
+  }, true);
   const obs = new MutationObserver(() => { const m = document.getElementById('msg'); if (m && m.classList.contains('err') && m.dataset.vu !== m.textContent) { m.dataset.vu = m.textContent; ev('erreur_formulaire', { libelle: m.textContent.slice(0, 100) }); } });
   const go = () => { const m = document.getElementById('msg'); if (m) obs.observe(m, { attributes: true, childList: true, characterData: true, subtree: true }); };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
