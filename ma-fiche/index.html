@@ -46,7 +46,7 @@
 .rec{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--coffee);display:grid;place-items:center;padding:0}
 .rec[aria-expanded=true]{background:#efe3cf}
 .rec svg{width:16px;height:16px}
-.detail{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#f6ede0;border-radius:14px;padding:4px 12px 12px}
+.detail{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#f6ede0;border-radius:14px;padding:4px 12px 12px}
 .detail label{font-size:12px;margin:8px 0 4px}.detail input{padding:8px 10px;font-size:14.5px}
 .ajout{margin-top:10px;border:1.5px dashed var(--line);background:none;border-radius:14px;width:100%;padding:11px;font:600 14.5px Inter,sans-serif;color:var(--coffee);cursor:pointer}
 .ajout:hover{border-color:var(--crema);background:#fff}
@@ -90,6 +90,14 @@ tr.bas .jauge i{background:var(--terra)}
 .garder .btn{background:#fff3e3;color:var(--coffee);margin-top:14px;width:100%}
 .garder .msg{margin-top:12px}
 .compte-ok{display:none;background:#e5ecdc;color:var(--ok);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:14px}.compte-ok.on{display:block}
+.preuve{background:var(--paper);border-radius:24px;padding:22px 22px 18px;margin-top:18px;box-shadow:0 1px 0 var(--line)}
+.preuve h3{font-size:22px;margin:2px 0 6px}.preuve p{margin:0 0 10px;font-size:14.5px;color:var(--soft)}
+.gain{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 8px}.gain b{font-family:Fraunces,Georgia,serif;font-size:40px;line-height:1;color:var(--ok)}.gain b.neg{color:var(--terra)}.gain span{color:var(--soft);font-size:14px}
+.alertes{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}.alertes li{background:#f6ede0;border-radius:12px;padding:9px 12px;font-size:13.5px}.alertes li b{color:var(--terra)}
+.preuve .check{font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;margin-top:14px}.preuve .check input{margin-top:2px;width:auto}
+.preuve textarea{width:100%;min-height:84px;padding:10px 12px;font:15px Inter,sans-serif;border:1px solid var(--line);border-radius:12px;resize:vertical}
+.preuve label{font-size:12.5px;margin:12px 0 5px}.preuve .btn{margin-top:12px}
+@media(max-width:480px){.detail{grid-template-columns:1fr 1fr}}
 .preparer{margin-top:14px;font-size:14px;color:var(--soft);text-align:center}
 footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--soft)}
 @media (prefers-reduced-motion:no-preference){
@@ -169,6 +177,20 @@ body{background:#fff}header.top,.intro,.colonne-saisie,.actions,.garder,.prepare
  </article>
  <div class="actions"><button type="button" class="btn light" id="pdf">Enregistrer en PDF</button><span class="free">Rien n'est envoyé tant que vous ne le demandez pas</span></div>
  <div class="compte-ok" id="compte-ok"></div>
+ <section class="preuve" id="preuve" hidden aria-live="polite">
+  <span class="hand">Votre gain, mesuré</span>
+  <h3 id="g-titre">Point de départ enregistré</h3>
+  <div id="g-corps"></div>
+  <ul class="alertes" id="alertes" hidden></ul>
+  <label class="check"><input type="checkbox" id="g-partage"> <span>J'ajoute ma carte, sans le nom de mon café, au <a href="/barometre/">baromètre des prix</a> (publié seulement à partir de 5 cafés). Je peux retirer cet accord à tout moment.</span></label>
+  <form id="tem" hidden novalidate>
+   <label for="t-texte">Votre témoignage, en deux phrases</label>
+   <textarea id="t-texte" maxlength="600" placeholder="Ce que vous avez changé, et ce que vous en avez pensé."></textarea>
+   <label for="t-sig">Signé</label><input id="t-sig" maxlength="80" placeholder="Par exemple : Julie, Le Comptoir, Nevers">
+   <p class="note-h">Le montant affiché à côté est celui calculé par Tasse Nette, pas une saisie. Nous vous demandons votre accord avant toute publication.</p>
+   <button class="btn" id="t-go">Envoyer mon témoignage</button>
+  </form>
+ </section>
 
  <form class="garder" id="f" novalidate>
   <span class="hand">Pour la garder</span>
@@ -181,6 +203,7 @@ body{background:#fff}header.top,.intro,.colonne-saisie,.actions,.garder,.prepare
   <label for="email">E-mail</label><input id="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false">
   <input id="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
   <label class="check"><input id="ok" type="checkbox" required> <span>J'accepte que Tasse Nette conserve ma fiche et les données de mon café. Mes prix ne sont montrés à personne : <a href="/confidentialite/">confidentialité</a>.</span></label>
+  <label class="check"><input id="partage" type="checkbox"> <span>Facultatif : j'ajoute ma carte, sans le nom de mon café, au baromètre des prix des coffee shops. Une moyenne n'est publiée qu'à partir de 5 cafés. Je peux retirer cet accord à tout moment.</span></label>
   <button class="btn" id="go">Recevoir ma fiche</button>
   <div id="msg" class="msg" role="status"></div>
  </form>
@@ -188,7 +211,7 @@ body{background:#fff}header.top,.intro,.colonne-saisie,.actions,.garder,.prepare
 </div>
 </div>
 
-<footer><a href="/">Accueil</a><a href="/cout-de-revient/">Coût de revient par boisson</a><a href="/guides/prix-de-vente-cafe-coffee-shop/">Prix de vente d'un café</a><a href="/guides/consommation-electrique-machine-espresso/">Consommation d'une machine espresso</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="#" data-tn-cookies>Gérer les cookies</a></footer>
+<footer><a href="/">Accueil</a><a href="/barometre/">Baromètre des prix</a><a href="/cout-de-revient/">Coût de revient par boisson</a><a href="/guides/prix-de-vente-cafe-coffee-shop/">Prix de vente d'un café</a><a href="/guides/consommation-electrique-machine-espresso/">Consommation d'une machine espresso</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="#" data-tn-cookies>Gérer les cookies</a></footer>
 </main>
 <script>
 // Recettes : grammes de café, ml de lait, autres ingrédients en € HT (chocolat, concentré, thé…). Repères : /cout-de-revient/.
@@ -210,16 +233,16 @@ const DEF = [
 const CLE = 'tn-fiche', TVA = 1.1, num = (v) => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) && n >= 0 ? n : 0; };
 const eur = (x) => x.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' }), pct = (x) => Math.round(x * 100) + ' %';
 const H = ['pc', 'pl', 'pg', 'emp', 'mach', 'tj', 'kwh'];
-let B = DEF.map((b) => ({ ...b })), compteur = 0, session = null, majLe = 0;
+let B = DEF.map((b) => ({ ...b })), compteur = 0, session = null, majLe = 0, CALC = [], cafeId = null;
 
 function lire() { try { return JSON.parse(localStorage.getItem(CLE)); } catch (e) { return null; } }
 function etat() { const h = {}; H.forEach((k) => h[k] = $(k).value); return { v: 1, cafe: $('cafe').value.trim(), boissons: B, h, le: majLe || Date.now() }; }
-function appliquer(s) { if (!s || !Array.isArray(s.boissons)) return; B = s.boissons.slice(0, 40).map((b) => ({ id: String(b.id).slice(0, 20), nom: String(b.nom || '').slice(0, 60), g: num(b.g), ml: num(b.ml), autre: num(b.autre), prix: num(b.prix), on: !!b.on, perso: !!b.perso }));
+function appliquer(s) { if (!s || !Array.isArray(s.boissons)) return; B = s.boissons.slice(0, 40).map((b) => ({ id: String(b.id).slice(0, 20), nom: String(b.nom || '').slice(0, 60), g: num(b.g), ml: num(b.ml), autre: num(b.autre), prix: num(b.prix), v: num(b.v), on: !!b.on, perso: !!b.perso }));
  $('cafe').value = s.cafe || ''; H.forEach((k) => { if (s.h && s.h[k] != null) $(k).value = s.h[k]; }); majLe = s.le || 0; }
 function sauver() { majLe = Date.now(); try { localStorage.setItem(CLE, JSON.stringify(etat())); } catch (e) {} }
 
 const ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
-function recette(b) { const p = []; if (b.g) p.push(b.g + ' g de café'); if (b.ml) p.push(b.ml + ' ml de lait'); if (b.autre) p.push('autres ' + eur(b.autre)); return p.join(' · ') || 'recette à préciser'; }
+function recette(b) { const p = []; if (b.g) p.push(b.g + ' g de café'); if (b.ml) p.push(b.ml + ' ml de lait'); if (b.autre) p.push('autres ' + eur(b.autre)); if (b.v) p.push(b.v + ' / jour'); return p.join(' · ') || 'recette à préciser'; }
 function dessiner() {
  $('liste').innerHTML = B.map((b, i) => `<div class="ligne${b.on ? '' : ' off'}" data-i="${i}">
   <input type="checkbox" class="tg" data-k="on" ${b.on ? 'checked' : ''} aria-label="${esc(b.nom || 'Boisson')} est à la carte">
@@ -232,7 +255,7 @@ function detail(ligne) { const i = +ligne.dataset.i, b = B[i], ouvert = ligne.ne
  document.querySelectorAll('.detail').forEach((d) => d.remove()); document.querySelectorAll('.rec').forEach((r) => r.setAttribute('aria-expanded', 'false'));
  if (ouvert) return;
  const d = document.createElement('div'); d.className = 'detail'; d.dataset.i = i;
- d.innerHTML = `<div><label>Café (g)</label><input type="number" inputmode="decimal" min="0" step="1" data-k="g" value="${b.g}"></div><div><label>Lait (ml)</label><input type="number" inputmode="decimal" min="0" step="10" data-k="ml" value="${b.ml}"></div><div><label>Autres (€ HT)</label><input type="number" inputmode="decimal" min="0" step="0.01" data-k="autre" value="${b.autre}"></div>`;
+ d.innerHTML = `<div><label>Café (g)</label><input type="number" inputmode="decimal" min="0" step="1" data-k="g" value="${b.g}"></div><div><label>Lait (ml)</label><input type="number" inputmode="decimal" min="0" step="10" data-k="ml" value="${b.ml}"></div><div><label>Autres (€ HT)</label><input type="number" inputmode="decimal" min="0" step="0.01" data-k="autre" value="${b.autre}"></div><div><label>Ventes / jour</label><input type="number" inputmode="numeric" min="0" step="1" data-k="v" value="${b.v || ''}" placeholder="auto"></div>`;
  ligne.after(d); ligne.querySelector('.rec').setAttribute('aria-expanded', 'true'); d.querySelector('input').focus(); }
 
 function calculer() {
@@ -240,9 +263,12 @@ function calculer() {
  const elec = num($('mach').value) * num($('kwh').value) / tj;
  const L = B.filter((b) => b.on && b.prix > 0).map((b) => { const mat = b.g * pc / 1000 + b.ml * pl / 1000 + b.autre + pg * emp, cout = mat + elec, ht = b.prix / TVA, marge = ht - cout;
   return { ...b, cout, ht, marge, taux: ht ? marge / ht : 0, ratio: ht ? cout / ht : 1 }; });
+ // Ventes par boisson : celles saisies, le reste des boissons du jour réparti à parts égales (estimation).
+ const fixe = L.reduce((s, x) => s + (x.v || 0), 0), sans = L.filter((x) => !x.v).length;
+ L.forEach((x) => { x.ventes = x.v || (sans ? Math.max(0, tj - fixe) / sans : 0); }); CALC = L;
  $('f-nom').textContent = $('cafe').value.trim() || 'Votre café';
  $('t-elec').textContent = (elec * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' c';
- if (!L.length) { $('t-marge').textContent = '–'; $('t-taux').textContent = '–'; $('prio').innerHTML = '<li class="vide" style="display:block;border:0;background:none">Cochez au moins une boisson et indiquez son prix.</li>'; $('tab').innerHTML = ''; return hyp(pc, pl, pg, emp, elec); }
+ if (!L.length) { CALC = []; $('t-marge').textContent = '–'; $('t-taux').textContent = '–'; $('prio').innerHTML = '<li class="vide" style="display:block;border:0;background:none">Cochez au moins une boisson et indiquez son prix.</li>'; $('tab').innerHTML = ''; return hyp(pc, pl, pg, emp, elec); }
  const moy = (a, f) => a.reduce((s, x) => s + f(x), 0) / a.length;
  bump('t-marge', eur(moy(L, (x) => x.marge))); bump('t-taux', pct(moy(L, (x) => x.taux)));
  const tri = [...L].sort((a, b) => a.taux - b.taux), bas = tri.slice(0, Math.min(3, L.length)), reste = tri.slice(bas.length);
@@ -276,7 +302,39 @@ $('cafe').addEventListener('change', () => { if (!$('g-nom').value) $('g-nom').v
 $('pdf').addEventListener('click', () => { tnEvent('fiche_pdf'); print(); });
 
 // Compte : lien magique (pas de mot de passe). La fiche voyage dans les métadonnées du compte.
-async function synchro() { if (!session || !tn) return; const { error } = await tn.auth.updateUser({ data: { fiche: etat() } }); if (error) console.warn(error.message); }
+async function synchro() { if (!session || !tn) return; const { error } = await tn.auth.updateUser({ data: { fiche: etat() } }); if (error) console.warn(error.message); await releve(); }
+// Relevé de carte du jour (le premier sert de point de départ), puis gain recalculé par la base.
+async function releve() {
+ if (!cafeId || !CALC.length) return;
+ const lignes = CALC.map((x) => ({ boisson: x.perso ? '' : x.id, nom: (x.nom || 'Boisson').slice(0, 60), prix_ttc: +x.prix.toFixed(2), cout_ht: +x.cout.toFixed(4), ventes_jour: +x.ventes.toFixed(2) }));
+ const achats = {}; if ($('pc').value !== $('pc').defaultValue) achats.cafe_grains = num($('pc').value); if ($('pl').value !== $('pl').defaultValue) achats.lait_entier = num($('pl').value);
+ const h = {}; H.forEach((k) => h[k] = $(k).value);
+ const { error } = await tn.rpc('enregistrer_carte', { p_lignes: lignes, p_hyp: h, p_achats: achats }); if (error) return console.warn(error.message);
+ await preuve();
+}
+const jour = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+async function preuve() {
+ const [{ data: g }, { data: al }] = await Promise.all([tn.rpc('mon_gain'), tn.rpc('mes_alertes')]); const x = (g || [])[0]; $('preuve').hidden = false;
+ if (!x || !x.depart) { $('g-titre').textContent = 'Votre gain, mois après mois'; $('g-corps').innerHTML = '<p>Indiquez vos prix : votre carte d\'aujourd\'hui deviendra le point de départ.</p>'; }
+ else if (x.depart === x.actuel) { $('g-titre').textContent = 'Point de départ : ' + jour(x.depart);
+  $('g-corps').innerHTML = `<p>Votre carte rapporte environ <b>${eur(+x.marge_mois_actuelle)}</b> de marge par mois (hors loyer et salaires). Changez un prix ici quand vous le changez au comptoir : nous calculons ce que ça vous rapporte, à ventes égales.</p>`; }
+ else { const v = +x.gain_mois; $('g-titre').textContent = 'Depuis le ' + jour(x.depart);
+  $('g-corps').innerHTML = `<div class="gain"><b class="${v < 0 ? 'neg' : ''}">${v >= 0 ? '+' : ''}${eur(v)}</b><span>de marge par mois</span></div><p>Marge mensuelle de votre carte : ${eur(+x.marge_mois_depart)} au ${jour(x.depart)}, ${eur(+x.marge_mois_actuelle)} au ${jour(x.actuel)}. Calculé sur ${x.boissons_comparees} boisson${x.boissons_comparees > 1 ? 's' : ''} présentes aux deux dates, avec vos ventes actuelles${CALC.some((y) => !y.v) ? ' (estimées : indiquez-les dans la recette de chaque boisson pour un chiffre exact)' : ''}.</p>`; }
+ $('tem').hidden = !(x && x.depart !== x.actuel && +x.gain_mois > 0);
+ const A = (al || []).map((a) => a.type === 'hausse' ? `<li><b>${esc(a.nom)}</b> : votre dernier prix (${eur(+a.valeur)}) a augmenté de ${pct(+a.ecart)} par rapport au précédent.</li>` : `<li><b>${esc(a.nom)}</b> : vous payez ${eur(+a.valeur)}, plus que 75 % des cafés de votre région (médiane ${eur(+a.reference)}).</li>`);
+ $('alertes').innerHTML = A.join(''); $('alertes').hidden = !A.length;
+}
+async function monCafe(m) {
+ let { data } = await tn.from('cafes').select('id,partage_anonyme').maybeSingle();
+ if (!data && m.cafe_nom && m.cafe_departement) { const r = await tn.from('cafes').insert({ nom: m.cafe_nom, departement: m.cafe_departement, partage_anonyme: !!m.partage, partage_le: m.partage ? new Date().toISOString() : null }).select('id,partage_anonyme').single(); data = r.data; }
+ return data;
+}
+$('g-partage').addEventListener('change', async (e) => { const on = e.target.checked; const { error } = await tn.from('cafes').update({ partage_anonyme: on, partage_le: new Date().toISOString() }).eq('id', cafeId); if (error) { e.target.checked = !on; console.warn(error.message); } else tnEvent(on ? 'barometre_accord' : 'barometre_retrait'); });
+$('tem').addEventListener('submit', async (e) => { e.preventDefault(); const texte = $('t-texte').value.trim(), signature = $('t-sig').value.trim();
+ if (texte.length < 20 || signature.length < 2) return;
+ $('t-go').disabled = true; const { error } = await tn.from('temoignages').insert({ cafe_id: cafeId, texte, signature }); $('t-go').disabled = false;
+ if (error) return console.warn(error.message);
+ $('tem').innerHTML = '<p class="note-h">Merci ! Nous vous écrivons avant de le publier.</p>'; tnEvent('temoignage_envoye'); });
 $('f').addEventListener('submit', async (e) => {
  e.preventDefault(); if ($('site').value) return;
  if (!tn) return message('L\'envoi est momentanément indisponible. Votre fiche reste enregistrée sur cet appareil : réessayez plus tard.');
@@ -287,7 +345,7 @@ $('f').addEventListener('submit', async (e) => {
  if (!$('ok').checked) return message('Cochez la case pour que nous puissions garder votre fiche.');
  if (!$('cafe').value.trim()) { $('cafe').value = nom; calculer(); }
  sauver(); $('go').disabled = true; $('go').textContent = 'Envoi…';
- const { error } = await tn.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + '/ma-fiche/', data: Object.assign({ cafe_nom: nom, cafe_departement: dep, source: 'fiche', fiche: etat() }, window.tnOrigine ? tnOrigine() : {}) } });
+ const { error } = await tn.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + '/ma-fiche/', data: Object.assign({ cafe_nom: nom, cafe_departement: dep, source: 'fiche', partage: $('partage').checked, fiche: etat() }, window.tnOrigine ? tnOrigine() : {}) } });
  $('go').disabled = false; $('go').textContent = 'Recevoir ma fiche';
  if (error) return message(traduire(error));
  tnEvent('fiche_enregistree', { departement: dep });
@@ -305,6 +363,7 @@ calculer(); departements($('dep'));
  const m = session.user.user_metadata || {}, loc = lire();
  if (m.fiche && (!loc || (m.fiche.le || 0) > (loc.le || 0))) { appliquer(m.fiche); dessiner(); calculer(); sauver(); } else if (loc) synchro();
  $('f').style.display = 'none'; $('nav-compte').textContent = 'Mon espace'; $('nav-compte').href = '/espace/';
+ const c = await monCafe(m); if (c) { cafeId = c.id; $('g-partage').checked = !!c.partage_anonyme; releve(); }
  const ok = $('compte-ok'); ok.innerHTML = 'Votre fiche est enregistrée dans votre compte (' + esc(session.user.email) + ') et se met à jour à chaque modification. <a href="/espace/">Ouvrir mon espace</a>'; ok.classList.add('on');
 })();
 </script>
