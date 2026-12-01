@@ -85,8 +85,12 @@ async function supprimer(uid, caisse) {
 // Appel JSON vers une caisse, avec message clair en cas d'erreur
 async function appel(url, opts = {}, nom = 'Caisse') {
   const r = await fetch(url, { ...opts, headers: { 'user-agent': UA, accept: 'application/json', ...(opts.headers || {}) } });
-  if (r.status === 401 || r.status === 403) throw new ErreurCaisse(nom + ' : accès refusé, rebranchez la caisse', 401);
-  if (!r.ok) throw new ErreurCaisse(`${nom} : erreur ${r.status}`);
+  if (!r.ok) {
+    // Réponse d'erreur de la caisse (jamais de secret dedans) : indispensable pour diagnostiquer
+    console.error(`${nom} ${r.status} ${new URL(String(url)).pathname} :`, (await r.text().catch(() => '')).slice(0, 300));
+    if (r.status === 401 || r.status === 403) throw new ErreurCaisse(nom + ' : accès refusé, rebranchez la caisse', 401);
+    throw new ErreurCaisse(`${nom} : erreur ${r.status}`);
+  }
   return r.json();
 }
 const formulaire = (o) => ({ method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(o).toString() });
