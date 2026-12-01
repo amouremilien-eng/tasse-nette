@@ -12,6 +12,7 @@ const ERREURS = {
   'Email not confirmed': "Votre e-mail n'est pas encore confirmé : cliquez sur le lien reçu par e-mail.",
   'User already registered': 'Un compte existe déjà avec cet e-mail. Connectez-vous.',
   'Password should be at least': 'Le mot de passe doit faire au moins 10 caractères.',
+  'Password should contain': 'Le mot de passe doit contenir au moins une lettre et un chiffre.',
   'rate limit': 'Trop de tentatives. Réessayez dans quelques minutes.',
 };
 function traduire(e) { const t = e?.message || String(e); for (const k in ERREURS) if (t.includes(k)) return ERREURS[k]; return 'Une erreur est survenue. Réessayez.'; }

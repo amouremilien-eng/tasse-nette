@@ -31,7 +31,7 @@
 <a href="/carte/"><b>La carte</b><span>Les prix médians par département</span></a>
 </div>
 <section class="card" id="pwd"><h2>Choisir un nouveau mot de passe</h2>
-<form id="fp"><label for="np">Nouveau mot de passe (10 caractères minimum)</label><input id="np" type="password" minlength="10" autocomplete="new-password"><button class="btn">Enregistrer</button></form></section>
+<form id="fp"><label for="np">Nouveau mot de passe (10 caractères minimum, avec lettres et chiffres)</label><input id="np" type="password" minlength="10" autocomplete="new-password"><button class="btn">Enregistrer</button></form></section>
 <section class="card"><h2>Mon café</h2>
 <form id="fc" novalidate><label for="nom">Nom</label><input id="nom" maxlength="120">
 <div class="row"><div><label for="dep">Département</label><select id="dep"></select></div><div><label for="ville">Ville</label><input id="ville" maxlength="80"></div></div>
@@ -72,7 +72,7 @@ $('fc').addEventListener('submit', async (e) => {
 });
 $('fp').addEventListener('submit', async (e) => {
   e.preventDefault(); const p = $('np').value;
-  if (p.length < 10) return message('Le mot de passe doit faire au moins 10 caractères.');
+  if (p.length < 10) return message('Le mot de passe doit faire au moins 10 caractères.'); if (!/[a-z]/i.test(p) || !/[0-9]/.test(p)) return message('Le mot de passe doit contenir au moins une lettre et un chiffre.');
   const { error } = await tn.auth.updateUser({ password: p });
   if (error) return message(traduire(error));
   $('pwd').style.display = 'none'; message('Mot de passe changé.', 'ok');

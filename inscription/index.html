@@ -36,7 +36,7 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--err)}
 <div><label for="ville">Ville <span class="opt">(facultatif)</span></label><input id="ville" maxlength="80" autocomplete="address-level2"></div></div>
 <span class="aide" id="a-dep">Pour vous comparer aux cafés proches de chez vous.</span>
 <label for="email">E-mail</label><input id="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="a-email"><span class="aide" id="a-email">Pour vous connecter. Pas de publicité.</span>
-<label for="mdp">Mot de passe <span class="opt">(10 caractères minimum)</span></label><div class="mdp"><input id="mdp" type="password" required minlength="10" autocomplete="new-password" aria-describedby="a-mdp"><button type="button" class="oeil" id="oeil" aria-controls="mdp" aria-pressed="false">Afficher</button></div><span class="aide" id="a-mdp">Une phrase courte fait très bien l'affaire, par exemple « mon-espresso-du-matin ».</span>
+<label for="mdp">Mot de passe <span class="opt">(10 caractères minimum, avec lettres et chiffres)</span></label><div class="mdp"><input id="mdp" type="password" required minlength="10" autocomplete="new-password" aria-describedby="a-mdp"><button type="button" class="oeil" id="oeil" aria-controls="mdp" aria-pressed="false">Afficher</button></div><span class="aide" id="a-mdp">Une phrase courte fait très bien l'affaire, par exemple « mon-espresso-du-matin ».</span>
 <input id="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <label class="check"><input id="ok" type="checkbox" required aria-describedby="a-ok"> <span>J'accepte que Tasse Nette conserve les données de mon café pour me fournir le service. Mes prix ne sont jamais montrés à personne d'autre : <a href="/confidentialite/">confidentialité</a>.</span></label><span class="aide" id="a-ok"></span>
 <button class="btn" id="go">Créer mon compte gratuit</button>
@@ -83,7 +83,7 @@ $('f').addEventListener('submit', async (e) => {
   if (nom.length < 2) return message('Indiquez le nom de votre café.');
   if (!dep) return message('Choisissez votre département.');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return message('Cette adresse e-mail ne semble pas valide.');
-  if (mdp.length < 10) return message('Le mot de passe doit faire au moins 10 caractères.');
+  if (mdp.length < 10) return message('Le mot de passe doit faire au moins 10 caractères.'); if (!/[a-z]/i.test(mdp) || !/[0-9]/.test(mdp)) return message('Le mot de passe doit contenir au moins une lettre et un chiffre.');
   if (!$('ok').checked) return message('Cochez la case pour accepter la conservation des données.');
   if (!tn) return message(TN_INDISPO);
   $('go').disabled = true; $('go').textContent = 'Création du compte…';
