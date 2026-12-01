@@ -108,7 +108,7 @@ async function recherches() {
   const sa = JSON.parse(brut), now = Math.floor(Date.now() / 1000), b64 = (s) => Buffer.from(s).toString('base64url');
   const a = b64(JSON.stringify({ alg: 'RS256', typ: 'JWT' })), c = b64(JSON.stringify({ iss: sa.client_email, scope: 'https://www.googleapis.com/auth/webmasters.readonly', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 }));
   const t = await get('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: a + '.' + c + '.' + crypto.createSign('RSA-SHA256').update(a + '.' + c).sign(sa.private_key, 'base64url') }) });
-  const j = await get('https://www.googleapis.com/webmasters/v3/sites/' + encodeURIComponent('sc-domain:tassenette.fr') + '/searchAnalytics/query', { method: 'POST', headers: { authorization: 'Bearer ' + t.access_token, 'content-type': 'application/json' }, body: JSON.stringify({ startDate: jours(28), endDate: jours(1), dimensions: ['query'], rowLimit: 50 }) });
+  const j = await get('https://www.googleapis.com/webmasters/v3/sites/' + encodeURIComponent('https://www.tassenette.fr/') + '/searchAnalytics/query', { method: 'POST', headers: { authorization: 'Bearer ' + t.access_token, 'content-type': 'application/json' }, body: JSON.stringify({ startDate: jours(28), endDate: jours(1), dimensions: ['query'], rowLimit: 50 }) });
   return { lignes: (j.rows || []).map((r) => ({ requete: r.keys[0], clics: r.clicks, impressions: r.impressions, position: Math.round(r.position * 10) / 10 })) };
 }
 
