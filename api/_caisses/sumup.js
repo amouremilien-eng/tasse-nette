@@ -18,6 +18,17 @@ function normaliser(s) {
   return { id: s.id, date: s.closed_at || s.created_at, total, lignes };
 }
 
+// Identifiants de l'appli dans le corps de la requête ; si SumUp les refuse (invalid_client), on réessaie en en-tête Basic (RFC 6749 § 2.3.1).
+async function jeton(corps) {
+  try { return await appel(API + '/token', formulaire({ ...corps, ...cfg() }), 'SumUp'); }
+  catch (e) {
+    if (e.statut !== 401) throw e;
+    const { client_id, client_secret } = cfg(), basic = Buffer.from(encodeURIComponent(client_id) + ':' + encodeURIComponent(client_secret)).toString('base64');
+    const f = formulaire(corps);
+    return appel(API + '/token', { ...f, headers: { ...f.headers, authorization: 'Basic ' + basic } }, 'SumUp');
+  }
+}
+
 module.exports = {
   id: 'sumup', nom: 'SumUp', mode: 'oauth',
   pret: () => !!(process.env.SUMUP_CLIENT_ID && process.env.SUMUP_CLIENT_SECRET),
@@ -27,14 +38,14 @@ module.exports = {
     return u.toString();
   },
   async echanger(code) {
-    const j = jetons(await appel(API + '/token', formulaire({ grant_type: 'authorization_code', code, redirect_uri: RETOUR, ...cfg() }), 'SumUp'));
+    const j = jetons(await jeton({ grant_type: 'authorization_code', code, redirect_uri: RETOUR }));
     const moi = await appel(API + '/v0.1/me', { headers: { authorization: 'Bearer ' + j.access } }, 'SumUp');
     j.marchand = moi.merchant_profile?.merchant_code;
     if (!j.marchand) throw new ErreurCaisse('SumUp : compte marchand introuvable');
     return j;
   },
   async rafraichir(j) {
-    return jetons(await appel(API + '/token', formulaire({ grant_type: 'refresh_token', refresh_token: j.refresh, ...cfg() }), 'SumUp'), j);
+    return jetons(await jeton({ grant_type: 'refresh_token', refresh_token: j.refresh }), j);
   },
   // Ventes depuis la date donnée, de la plus récente à la plus ancienne (25 par page)
   async ventes(j, depuis) {
