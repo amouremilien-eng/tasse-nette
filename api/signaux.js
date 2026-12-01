@@ -112,9 +112,17 @@ async function recherches() {
   return { lignes: (j.rows || []).map((r) => ({ requete: r.keys[0], clics: r.clicks, impressions: r.impressions, position: Math.round(r.position * 10) / 10 })) };
 }
 
-const OUVERTES = { bodacc, entreprises, presse, meteo };
+async function cours() {
+  const n = Object.keys(process.env).find((k) => /^FRED/i.test(k)); const k = n && process.env[n].trim();
+  if (!k) throw new Error('Clé FRED absente');
+  const serie = async (id) => (await get(`https://api.stlouisfed.org/fred/series/observations?series_id=${id}&api_key=${k}&file_type=json&observation_start=${jours(800)}`)).observations.filter((o) => o.value !== '.').map((o) => [o.date, +(+o.value).toFixed(2)]);
+  const [arabica, cacao] = await Promise.all([serie('PCOFFOTMUSDM'), serie('PCOCOUSDM')]);
+  return { arabica, cacao };
+}
+
+const OUVERTES = { bodacc, entreprises, presse, meteo, cours };
 const A_CLE = { youtube, pubs, emploi, places, recherches };
-const DUREE = { meteo: 3 * 3600, presse: 3600 };
+const DUREE = { meteo: 3 * 3600, presse: 3600, cours: 12 * 3600 };
 
 module.exports = async (req, res) => {
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return res.status(405).end(); }
