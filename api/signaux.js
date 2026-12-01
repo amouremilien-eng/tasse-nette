@@ -46,9 +46,13 @@ async function entreprises() {
   // Une requête à la fois : l'API publique limite le nombre d'appels par seconde.
   const l = [];
   for (const [d, nom] of DEPTS) {
-    const r = await get('https://recherche-entreprises.api.gouv.fr/search?' + new URLSearchParams({ activite_principale: '56.30Z', departement: d, etat_administratif: 'A', per_page: '1', page: '1' }))
-      .then((j) => j.total_results).catch((e) => { console.error('sirene', d, e.message); return null; });
-    l.push({ dept: d, nom, actifs: r }); await new Promise((ok) => setTimeout(ok, 250));
+    const url = 'https://recherche-entreprises.api.gouv.fr/search?' + new URLSearchParams({ activite_principale: '56.30Z', departement: d, etat_administratif: 'A', per_page: '1', page: '1' });
+    let r = null;
+    for (let essai = 0; essai < 3 && r == null; essai++) {
+      r = await get(url).then((j) => j.total_results).catch((e) => { console.error('sirene', d, e.message); return null; });
+      if (r == null) await new Promise((ok) => setTimeout(ok, 1200 * (essai + 1)));
+    }
+    l.push({ dept: d, nom, actifs: r }); await new Promise((ok) => setTimeout(ok, 450));
   }
   if (l.every((x) => x.actifs == null)) throw new Error('Sirene indisponible');
   return { lignes: l };
