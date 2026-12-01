@@ -39,22 +39,21 @@ module.exports = async (req, res) => {
     const du = jours + 'daysAgo', avant = { startDate: 2 * jours + 'daysAgo', endDate: (jours + 1) + 'daysAgo' };
     const lot = (requests) => fetch('https://analyticsdata.googleapis.com/v1beta/properties/' + prop + ':batchRunReports', { method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: JSON.stringify({ requests }) }).then(async (r) => { const j = await r.json(); if (!r.ok) throw new Error((j.error && j.error.message) || 'Erreur Google Analytics'); return j.reports.map(lignes); });
     const sess = [{ name: 'sessions' }];
-    const [a, b] = await Promise.all([
-      lot([
+    // GA4 limite les requêtes simultanées : les deux lots partent l'un après l'autre.
+    const a = await lot([
         { dateRanges: [{ startDate: du, endDate: 'today' }, avant], metrics: [{ name: 'sessions' }, { name: 'totalUsers' }, { name: 'engagementRate' }, { name: 'averageSessionDuration' }, { name: 'newUsers' }] },
         rapport({ du, r: { dimensions: [{ name: 'date' }], metrics: sess, orderBys: [{ dimension: { dimensionName: 'date' } }] } }),
         rapport({ du, r: { dimensions: [{ name: 'sessionDefaultChannelGroup' }, { name: 'sessionSource' }], metrics: sess, limit: 12, orderBys: [{ metric: { metricName: 'sessions' }, desc: true }] } }),
         rapport({ du, r: { dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'screenPageViews' }, { name: 'activeUsers' }, { name: 'userEngagementDuration' }], limit: 12, orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }] } }),
         rapport({ du, r: { dimensions: [{ name: 'deviceCategory' }], metrics: sess } }),
-      ]),
-      lot([
+      ]);
+    const b = await lot([
         rapport({ du, r: { dimensions: [{ name: 'city' }], metrics: sess, limit: 10, orderBys: [{ metric: { metricName: 'sessions' }, desc: true }] } }),
         rapport({ du, r: { metrics: sess, dimensionFilter: { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'FULL_REGEXP', value: OUTILS + '.*' } } } } }),
         rapport({ du, r: { metrics: sess, dimensionFilter: ev(['clic_inscription', 'contact_clic', 'clic_cta']) } }),
         rapport({ du, r: { metrics: sess, dimensionFilter: ev(['sign_up', 'demande_contact', 'demande_partenaire']) } }),
         rapport({ du, r: { dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: sess, dimensionFilter: ev(['sign_up', 'demande_contact', 'demande_partenaire']) } }),
-      ]),
-    ]);
+      ]);
     // Avec deux périodes, GA4 ajoute une dimension « dateRange » : date_range_0 = période en cours.
     // Nouveaux visiteurs / visiteurs connus : trafic et parcours séparés.
     const nvr = [{ name: 'newVsReturning' }];
