@@ -40,15 +40,24 @@ async function perplexity(q, k) {
   return { texte: (j.choices && j.choices[0] && j.choices[0].message.content) || '', sources: j.citations || (j.search_results || []).map((s) => s.url) };
 }
 
+// Niveau gratuit : on essaie du plus complet au plus léger, avec puis sans recherche Google
+// (la recherche a son propre quota). La première combinaison acceptée l'emporte.
+const ESSAIS_GEMINI = [['gemini-flash-latest', 1], ['gemini-flash-lite-latest', 1], ['gemini-flash-latest', 0], ['gemini-flash-lite-latest', 0]];
 async function gemini(q, k) {
-  const j = await json('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent', {
-    method: 'POST', headers: { 'x-goog-api-key': k, 'content-type': 'application/json' },
-    body: JSON.stringify({ systemInstruction: { parts: [{ text: CONSIGNE }] }, contents: [{ parts: [{ text: q }] }], tools: [{ google_search: {} }] }),
-  });
-  const c = (j.candidates || [])[0] || {};
-  const texte = ((c.content && c.content.parts) || []).map((p) => p.text || '').join('');
-  const sources = ((c.groundingMetadata && c.groundingMetadata.groundingChunks) || []).map((g) => g.web && (g.web.title || g.web.uri)).filter(Boolean);
-  return { texte, sources };
+  let err;
+  for (const [modele, web] of ESSAIS_GEMINI) {
+    try {
+      const j = await json('https://generativelanguage.googleapis.com/v1beta/models/' + modele + ':generateContent', {
+        method: 'POST', headers: { 'x-goog-api-key': k, 'content-type': 'application/json' },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: CONSIGNE }] }, contents: [{ parts: [{ text: q }] }], ...(web ? { tools: [{ google_search: {} }] } : {}) }),
+      });
+      const c = (j.candidates || [])[0] || {};
+      const texte = ((c.content && c.content.parts) || []).map((p) => p.text || '').join('');
+      const sources = ((c.groundingMetadata && c.groundingMetadata.groundingChunks) || []).map((g) => g.web && (g.web.title || g.web.uri)).filter(Boolean);
+      return { texte, sources, note: web ? '' : 'sans recherche web (quota gratuit atteint)' };
+    } catch (e) { err = e; console.error('gemini', modele, web, e.message); }
+  }
+  throw err;
 }
 
 // Pas de SDK : le site n'a aucune dépendance, appel HTTP direct à l'API Messages.
@@ -100,8 +109,8 @@ module.exports = async (req, res) => {
     try {
       const r = await IA[id].appel(question, process.env[IA[id].cle]);
       const sources = [...new Set(r.sources.map(domaine))].slice(0, 12);
-      return { id, nom: IA[id].nom, texte: r.texte.slice(0, 6000), marques: analyser(r.texte, marques), sources };
-    } catch (e) { console.error(id, e.message); return { id, nom: IA[id].nom, erreur: 'Réponse indisponible' }; }
+      return { id, nom: IA[id].nom + (r.note ? ' · ' + r.note : ''), texte: r.texte.slice(0, 6000), marques: analyser(r.texte, marques), sources };
+    } catch (e) { console.error(id, e.message); return { id, nom: IA[id].nom, erreur: 'Réponse indisponible : ' + String(e.message).slice(0, 160) }; }
   }));
   res.json({ question, date: new Date().toISOString(), reponses });
 };
