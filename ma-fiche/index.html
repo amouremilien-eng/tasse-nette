@@ -109,6 +109,11 @@ body{background:#fff}header.top,.intro,.colonne-saisie,.actions,.garder,.prepare
 .tuiles div,.prio li{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
+<style>
+.apercu{display:none}
+@media(max-width:940px){.apercu{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;align-items:center;gap:12px;background:var(--coffee);color:#fff;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 14px 30px -14px rgba(58,40,29,.7);transition:transform .25s,opacity .25s}.apercu.cache{transform:translateY(140%);opacity:0;pointer-events:none}.apercu span{flex:1;min-width:0;font-size:13.5px;line-height:1.3}.apercu b{font-family:Fraunces,serif;font-size:19px;margin-right:4px}.apercu a{flex:none;background:#fff;color:var(--coffee);border-radius:11px;padding:9px 13px;font:600 14px Inter,sans-serif;text-decoration:none}main{padding-bottom:84px}}
+@media print{.apercu{display:none!important}}
+</style>
 <script src="/assets/anim.js" defer></script></head><body>
 <header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="/#outils">Les outils</a><a href="/guides/">Guides</a><a href="/connexion/" id="nav-compte">Se connecter</a></nav></header>
 <main class="wrap">
@@ -307,5 +312,12 @@ calculer(); departements($('dep'));
  $('f').style.display = 'none'; $('nav-compte').textContent = 'Mon espace'; $('nav-compte').href = '/espace/';
  const ok = $('compte-ok'); ok.innerHTML = 'Votre fiche est enregistrée dans votre compte (' + esc(session.user.email) + ') et se met à jour à chaque modification. <a href="/espace/">Ouvrir mon espace</a>'; ok.classList.add('on');
 })();
+</script>
+<div class="apercu cache" id="apercu" aria-hidden="true"><span><b id="a-marge">–</b> de marge moyenne par boisson</span><a href="#fiche" tabindex="-1">Voir ma fiche</a></div>
+<script>
+(function(){var bar=document.getElementById('apercu'),src=document.getElementById('t-marge'),out=document.getElementById('a-marge'),fiche=document.getElementById('fiche');if(!bar||!src||!fiche)return;
+var vue=false,touche=false;function maj(){out.textContent=src.textContent;var montre=touche&&!vue&&src.textContent.trim()!=='–';bar.classList.toggle('cache',!montre);bar.setAttribute('aria-hidden',montre?'false':'true');bar.querySelector('a').tabIndex=montre?0:-1}
+new MutationObserver(maj).observe(src,{childList:true,characterData:true,subtree:true});
+if(!('IntersectionObserver'in window))return;new IntersectionObserver(function(e){vue=e[0].isIntersecting;maj()}).observe(fiche);new IntersectionObserver(function(e){touche=e[0].isIntersecting;maj()},{rootMargin:'-30% 0px 0px 0px'}).observe(document.querySelector('.colonne-saisie'))})();
 </script>
 </body></html>
