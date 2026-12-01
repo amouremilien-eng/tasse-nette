@@ -4,6 +4,7 @@ const TN_KEY = 'sb_publishable_jcYvCiPOoIRaX6n7nlKv0Q_gnPJpnb-';
 // Si le script Supabase ne charge pas (réseau filtré, bloqueur, panne du CDN), tn vaut null : les outils sans compte restent utilisables.
 const tn = window.supabase ? window.supabase.createClient(TN_URL, TN_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
 const $ = (id) => document.getElementById(id);
+const TN_INDISPO = 'Le service de compte ne répond pas depuis votre connexion (réseau filtré ou bloqueur de contenu). Réessayez dans un instant, depuis un autre réseau, ou écrivez-nous à amouremilien@gmail.com.';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function message(txt, type = 'err') { const m = $('msg'); m.textContent = txt; m.className = 'msg on ' + type; }
 const ERREURS = {

@@ -75,6 +75,7 @@ function suggerer() { const v = $('email').value.trim(), at = v.lastIndexOf('@')
   $(id).addEventListener('input', () => { if (id === 'mdp' && !touche.mdp) { const n = 10 - $('mdp').value.length; aide('mdp', n > 0 ? 'Encore ' + n + ' caractère' + (n > 1 ? 's' : '') + ' pour atteindre 10.' : 'Mot de passe valable.', n > 0 ? '' : 'bon'); } else if (touche[id]) verifier(id); });
 });
 $('oeil').addEventListener('click', () => { const v = $('mdp').type === 'password'; $('mdp').type = v ? 'text' : 'password'; $('oeil').textContent = v ? 'Masquer' : 'Afficher'; $('oeil').setAttribute('aria-pressed', v); });
+if (!tn) { message(TN_INDISPO); $('go').disabled = true; }
 $('f').addEventListener('submit', (e) => { const bad = ['nom', 'dep', 'email', 'mdp', 'ok'].filter((id) => { touche[id] = true; return !verifier(id); }); if (bad.length && !$('site').value) $(bad[0]).focus(); }, true);
 $('f').addEventListener('submit', async (e) => {
   e.preventDefault(); if ($('site').value) return;
@@ -84,8 +85,11 @@ $('f').addEventListener('submit', async (e) => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return message('Cette adresse e-mail ne semble pas valide.');
   if (mdp.length < 10) return message('Le mot de passe doit faire au moins 10 caractères.');
   if (!$('ok').checked) return message('Cochez la case pour accepter la conservation des données.');
+  if (!tn) return message(TN_INDISPO);
   $('go').disabled = true; $('go').textContent = 'Création du compte…';
-  const { data, error } = await tn.auth.signUp({ email, password: mdp, options: { emailRedirectTo: location.origin + '/espace/', data: Object.assign({ cafe_nom: nom, cafe_departement: dep, cafe_ville: ville }, window.tnOrigine ? tnOrigine() : {}) } });
+  let data, error;
+  try { ({ data, error } = await tn.auth.signUp({ email, password: mdp, options: { emailRedirectTo: location.origin + '/espace/', data: Object.assign({ cafe_nom: nom, cafe_departement: dep, cafe_ville: ville }, window.tnOrigine ? tnOrigine() : {}) } })); }
+  catch (err) { error = err; }
   $('go').disabled = false; $('go').textContent = 'Créer mon compte gratuit';
   if (error) return message(traduire(error));
   tnEvent('sign_up', { method: 'email', departement: dep });
