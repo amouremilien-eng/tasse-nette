@@ -4,11 +4,12 @@ const crypto = require('crypto');
 const URL_SB = 'https://dbwqlvbkvjamxixkwegq.supabase.co';
 
 module.exports = async (req, res) => {
+  if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return res.status(405).end(); }
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('X-Robots-Tag', 'noindex');
   const cle = process.env.PILOTAGE_CLE || '', recu = String(req.headers['x-cle'] || ''), sk = process.env.SUPABASE_SECRET_KEY;
   if (!cle || !sk) return res.status(503).json({ aConfigurer: true });
-  if (recu.length !== cle.length || !crypto.timingSafeEqual(Buffer.from(recu), Buffer.from(cle))) return res.status(401).json({ erreur: 'Mot de passe incorrect' });
+  if (recu.length !== cle.length || !crypto.timingSafeEqual(Buffer.from(recu), Buffer.from(cle))) { await new Promise((r) => setTimeout(r, 1000)); return res.status(401).json({ erreur: 'Mot de passe incorrect' }); }
   const h = { apikey: sk, authorization: 'Bearer ' + sk };
   try {
     const [u, p] = await Promise.all([
@@ -18,5 +19,5 @@ module.exports = async (req, res) => {
     const cafes = (u.users || []).map((x) => { const m = x.user_metadata || {}; return { date: x.created_at, email: x.email, type: 'Café', nom: m.cafe_nom || '', lieu: [m.cafe_ville, m.cafe_departement].filter(Boolean).join(', '), confirme: !!x.email_confirmed_at, origine: m.origine || '', page: m.page_entree || '' }; });
     const parts = p.map((x) => ({ date: x.cree_le, email: x.email, type: 'Partenaire', nom: x.societe, lieu: x.ville || '', confirme: true, origine: x.origine || '', page: x.page_entree || '/partenaires/' }));
     res.json({ contacts: cafes.concat(parts).sort((a, b) => (a.date < b.date ? 1 : -1)) });
-  } catch (e) { res.status(502).json({ erreur: e.message }); }
+  } catch (e) { console.error(e); res.status(502).json({ erreur: 'Service momentanément indisponible' }); }
 };

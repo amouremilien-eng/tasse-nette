@@ -24,12 +24,13 @@ const rapport = (o) => Object.assign({ dateRanges: [{ startDate: o.du, endDate: 
 function lignes(rep) { return (rep.rows || []).map((l) => ({ d: (l.dimensionValues || []).map((x) => x.value), m: l.metricValues.map((x) => +x.value) })); }
 
 module.exports = async (req, res) => {
+  if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return res.status(405).end(); }
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('X-Robots-Tag', 'noindex');
   const cle = process.env.PILOTAGE_CLE || '', recu = String(req.headers['x-cle'] || '');
   const { GA4_PROPERTY_ID: prop, GA4_SERVICE_ACCOUNT: brut } = process.env;
   if (!prop || !brut || !cle) return res.status(503).json({ aConfigurer: true });
-  if (recu.length !== cle.length || !crypto.timingSafeEqual(Buffer.from(recu), Buffer.from(cle))) return res.status(401).json({ erreur: 'Mot de passe incorrect' });
+  if (recu.length !== cle.length || !crypto.timingSafeEqual(Buffer.from(recu), Buffer.from(cle))) { await new Promise((r) => setTimeout(r, 1000)); return res.status(401).json({ erreur: 'Mot de passe incorrect' }); }
 
   const jours = [7, 28, 90].includes(+req.query.jours) ? +req.query.jours : 28;
   if (cache[jours] && cache[jours].t > Date.now() - 10 * 60e3) return res.json(cache[jours].v);
@@ -86,5 +87,5 @@ module.exports = async (req, res) => {
     };
     cache[jours] = { t: Date.now(), v };
     res.json(v);
-  } catch (e) { res.status(502).json({ erreur: e.message }); }
+  } catch (e) { console.error(e); res.status(502).json({ erreur: 'Service momentanément indisponible' }); }
 };

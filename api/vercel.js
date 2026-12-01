@@ -4,10 +4,11 @@ const crypto = require('crypto');
 const PROJET = 'prj_qYGaKT2YUlEqsnokGmF7CygwASFL', EQUIPE = 'team_tzHZSHPMleY6Re0wmwSyCGf6';
 
 module.exports = async (req, res) => {
+  if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return res.status(405).end(); }
   res.setHeader('Cache-Control', 'private, no-store');
   const cle = process.env.PILOTAGE_CLE || '', recu = String(req.headers['x-cle'] || ''), tok = process.env.VERCEL_TOKEN;
   if (!cle || !tok) return res.status(503).json({ aConfigurer: true });
-  if (recu.length !== cle.length || !crypto.timingSafeEqual(Buffer.from(recu), Buffer.from(cle))) return res.status(401).json({ erreur: 'Mot de passe incorrect' });
+  if (recu.length !== cle.length || !crypto.timingSafeEqual(Buffer.from(recu), Buffer.from(cle))) { await new Promise((r) => setTimeout(r, 1000)); return res.status(401).json({ erreur: 'Mot de passe incorrect' }); }
   const jours = [7, 28, 90].includes(+req.query.jours) ? +req.query.jours : 28;
   const q = new URLSearchParams({ projectId: PROJET, teamId: EQUIPE, by: 'day', since: new Date(Date.now() - jours * 864e5).toISOString(), until: new Date().toISOString() });
   try {
@@ -17,5 +18,5 @@ module.exports = async (req, res) => {
     const lignes = Array.isArray(j.data) ? j.data : Array.isArray(j) ? j : [];
     const tot = {}; lignes.forEach((l) => Object.entries(l).forEach(([k, v]) => { if (typeof v === 'number') tot[k] = (tot[k] || 0) + v; }));
     res.json({ jours, totaux: tot });
-  } catch (e) { res.status(502).json({ erreur: e.message }); }
+  } catch (e) { console.error(e); res.status(502).json({ erreur: 'Service momentanément indisponible' }); }
 };

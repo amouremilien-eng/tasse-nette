@@ -1,1 +1,7 @@
 site-services
+# Fichiers internes : jamais publiés sur le site (schéma de base, scripts, outils).
+supabase
+tools
+README.md
+caisse/sumup-sync.js
+caisse/recettes.json
