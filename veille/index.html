@@ -233,7 +233,7 @@ a.it:hover b{color:var(--crema-t)}
     </div>
     <div class="carte" style="margin-bottom:16px"><div class="ct"><h2>La météo de la semaine</h2><span class="sous">Température max · au-dessus de 22° le cold brew et le glacé décollent</span></div><div class="defil"><table id="sMeteo" class="heat"></table></div></div>
     <div class="deux">
-      <div class="carte"><div class="ct"><h2>Ce dont parlent les baristas</h2><span class="sous">Reddit, top de la semaine</span></div><div class="flux" id="sReddit"></div></div>
+      <div class="carte"><div class="ct"><h2>Les concepts qui se créent</h2><span class="sous" id="sMotsS">Objet des nouveaux cafés au Bodacc</span></div><div id="sMots"></div></div>
       <div class="carte"><div class="ct"><h2>Vidéos qui montent</h2><span class="sous">YouTube France, 30 jours</span></div><div class="flux" id="sYt"></div></div>
     </div>
     <div class="deux">
@@ -538,7 +538,7 @@ const DONNEES = [
   ['Concurrents', 'Sites et prix des concurrents', 'Nouvelles fonctions, changements de prix', 'Réagir le jour même', 'Chaque semaine', 'Gratuit (pages publiques)', 2],
   ['Concurrents', 'INPI (marques déposées)', 'Nouvelles marques « café », « coffee », « barista »', 'Connaître un lancement avant son ouverture', 'Chaque mois', 'Gratuit (données ouvertes)', 2],
   ['Social', 'YouTube Data API', 'Vidéos et vues sur les boissons, l’ouverture d’un café', 'Les formats qui montent chez les jeunes gérants', 'Chaque semaine', 'Gratuit', 1],
-  ['Social', 'Reddit (r/barista, r/cafe…)', 'Questions et plaintes des baristas et gérants', 'Les problèmes à résoudre avant les autres', 'Chaque semaine', 'Gratuit (API limitée)', 0],
+  ['Social', 'Reddit (r/barista, r/cafe…)', 'Questions et plaintes des baristas et gérants', 'Les problèmes à résoudre avant les autres', 'Chaque semaine', 'Gratuit, mais Reddit refuse les serveurs : relevé depuis le navigateur', 2],
   ['Social', 'Instagram et TikTok (hashtags)', 'Boissons et cafés qui buzzent', 'Le signal le plus précoce sur les boissons', 'Chaque semaine', 'Accès officiel très limité ; Apify ≈ 30 €/mois', 2],
   ['Social', 'Presse (Google Actualités)', 'Articles sur les coffee shops, les concurrents, le prix du café', 'Ouvertures, levées de fonds, tendances', 'Chaque jour', 'Gratuit', 0],
   ['Contexte', 'Météo (Open-Meteo)', 'Température et pluie par ville', 'Expliquer les ventes (cold brew quand il fait chaud)', 'Chaque jour', 'Gratuit', 0],
@@ -576,13 +576,15 @@ function signaux() {
   if (SIG) return; SIG = true;
   const k = { crea: '…', ventes: '…', diff: '…', presse: '…' };
   const kp = () => ($('#kSig').innerHTML = [['Nouveaux cafés', k.crea, 'Créations publiées au Bodacc, 60 jours'], ['Fonds à vendre', k.ventes, 'Cafés qui changent de main'], ['En difficulté', k.diff, 'Redressements et liquidations'], ['Articles de la semaine', k.presse, 'Presse sur les coffee shops']].map(([a, b, c]) => `<div class="k"><span>${a}</span><b>${b}</b><p>${c}</p></div>`).join(''));
-  kp(); ['#sCrea', '#sDiff', '#sPresse', '#sDept', '#sReddit', '#sYt', '#sPubs', '#sEmploi', '#sPlaces', '#sSc'].forEach((el) => attente(el, 'Chargement…'));
+  kp(); ['#sCrea', '#sDiff', '#sPresse', '#sDept', '#sMots', '#sYt', '#sPubs', '#sEmploi', '#sPlaces', '#sSc'].forEach((el) => attente(el, 'Chargement…'));
   sig('bodacc').then((j) => {
+    const mx = Math.max(1, ...j.mots.map((m) => m.n)); $('#sMotsS').textContent = `Sur ${j.base} nouveaux cafés, 60 jours`;
+    $('#sMots').innerHTML = j.mots.map((m) => `<div class="rang" style="grid-template-columns:minmax(0,1fr) 110px 54px"><span class="n">${esc(m.mot)}</span><div class="b"><i style="width:${m.n / mx * 100}%"></i></div><span class="v">${pc(m.n / j.base * 100)}</span></div>`).join('');
     k.crea = j.creations.total; k.ventes = j.ventes.total; k.diff = j.difficultes.total; kp();
     $('#sCrea').innerHTML = j.creations.lignes.map((l) => item(esc(l.nom || '—'), dfr(l.date), `${esc(l.ville || '')} ${esc(l.cp || '')} · ${esc(l.activite)}`)).join('') || '<div class="attente">Aucune création trouvée.</div>';
     $('#sDiff').innerHTML = [...j.ventes.lignes.map((l) => ['v', l]), ...j.difficultes.lignes.map((l) => ['r', l])].sort((a, b) => (b[1].date > a[1].date ? 1 : -1))
       .map(([t, l]) => item(`<span class="pastille ${t === 'r' ? 'r' : ''}">${t === 'r' ? 'Procédure' : 'Vente'}</span>${esc(l.nom || '—')}`, dfr(l.date), `${esc(l.ville || '')} · ${esc(l.quoi || l.activite)}`)).join('') || '<div class="attente">Rien sur la période.</div>';
-  }).catch((e) => { echec('#sCrea')(e); echec('#sDiff')(e); k.crea = k.ventes = k.diff = '—'; kp(); });
+  }).catch((e) => { echec('#sCrea')(e); echec('#sDiff')(e); echec('#sMots')(e); k.crea = k.ventes = k.diff = '—'; kp(); });
   sig('presse').then((j) => { PRESSE = j; k.presse = (j.metier || []).length; kp(); presse('metier'); }).catch((e) => { echec('#sPresse')(e); k.presse = '—'; kp(); });
   sig('entreprises').then((j) => { const mx = Math.max(...j.lignes.map((l) => l.actifs || 0));
     $('#sDept').innerHTML = j.lignes.map((l) => `<div class="rang" style="grid-template-columns:minmax(0,1fr) 90px 60px"><span class="n">${esc(l.nom)} <span style="color:var(--faint)">${l.dept}</span></span><div class="b"><i style="width:${(l.actifs || 0) / mx * 100}%"></i></div><span class="v">${l.actifs == null ? '—' : l.actifs.toLocaleString('fr-FR')}</span></div>`).join(''); }).catch(echec('#sDept'));
@@ -591,7 +593,6 @@ function signaux() {
     $('#sMeteo').innerHTML = `<thead><tr><th>Ville</th>${js.map((d) => `<th style="text-align:center">${new Date(d).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' })}</th>`).join('')}</tr></thead><tbody>` +
       j.lignes.map((v) => `<tr><td><b>${esc(v.ville)}</b></td>${v.tmax.map((t, i) => `<td class="h" style="background:${t >= 22 ? 'rgba(180,112,44,.75)' : t >= 15 ? 'rgba(211,154,92,.35)' : 'rgba(120,140,150,.14)'};color:${t >= 22 ? '#fffaf1' : 'var(--ink)'}">${Math.round(t)}°${v.pluie[i] >= 2 ? ' ☂' : ''}</td>`).join('')}</tr>`).join('') + '</tbody>';
   }).catch((e) => attente('#sMeteo', 'Météo momentanément indisponible.'));
-  sig('reddit').then((j) => { $('#sReddit').innerHTML = j.lignes.map((l) => item(esc(l.titre), '▲ ' + l.score, `r/${l.sub} · ${l.coms} commentaires`, l.lien)).join('') || '<div class="attente">Reddit ne répond pas aux serveurs pour l’instant.</div>'; }).catch(echec('#sReddit'));
   sig('youtube').then((j) => { $('#sYt').innerHTML = j.lignes.map((l) => item(esc(l.titre), dfr(l.date), `${esc(l.terme)} · ${esc(l.chaine)}`, l.lien)).join(''); }).catch(echec('#sYt'));
   sig('pubs').then((j) => { $('#sPubs').innerHTML = j.lignes.map((c) => item(esc(c.concurrent), c.actives == null ? '—' : c.actives + ' pub' + (c.actives > 1 ? 's' : ''), c.pubs[0] ? esc(c.pubs[0].texte) : 'Aucune pub active', c.pubs[0] && c.pubs[0].lien)).join(''); }).catch(echec('#sPubs'));
   sig('emploi').then((j) => { $('#sEmploi').innerHTML = j.lignes.map((l) => item(esc(l.titre), dfr(l.date), `${esc(l.employeur)} · ${esc(l.lieu)}`, l.lien)).join('') || '<div class="attente">Aucune offre cette semaine.</div>'; }).catch(echec('#sEmploi'));

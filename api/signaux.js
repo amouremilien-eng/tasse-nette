@@ -1,5 +1,6 @@
 // Tasse Nette · signaux du terrain pour la page /veille/ : une source externe par appel (?s=...).
-// Sources ouvertes (sans clé, données publiques) : bodacc, entreprises, presse, meteo, reddit.
+// Sources ouvertes (sans clé, données publiques) : bodacc, entreprises, presse, meteo.
+// Reddit refuse les appels venant des serveurs : non branché.
 // Sources à clé (protégées par PILOTAGE_CLE) : youtube (YOUTUBE_API_KEY), pubs (META_ADS_TOKEN),
 // emploi (FT_CLIENT_ID + FT_CLIENT_SECRET), places (GOOGLE_PLACES_KEY), recherches (GA4_SERVICE_ACCOUNT,
 // ajouté comme utilisateur dans Search Console) .
@@ -20,29 +21,42 @@ const jours = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10)
 
 // Bodacc : créations, ventes de fonds et procédures collectives qui parlent de café.
 async function bodacc() {
-  const mots = MOTS.map((m) => `"${m}"`).join(' OR ');
-  const q = (fam) => get('https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?' + new URLSearchParams({
-    where: `familleavis="${fam}" AND dateparution>=date'${jours(60)}' AND (${mots})`, order_by: 'dateparution desc', limit: '40',
-    select: 'dateparution,commercant,ville,cp,familleavis_lib,typeavis_lib,listeetablissements,jugement',
-  })).then((j) => ({ total: j.total_count, lignes: (j.results || []).map((r) => {
-    let act = ''; try { const e = JSON.parse(r.listeetablissements || '{}').etablissement; act = (Array.isArray(e) ? e[0] : e || {}).activite || ''; } catch (x) {}
-    let jug = ''; try { jug = JSON.parse(r.jugement || '{}').nature || ''; } catch (x) {}
-    return { date: r.dateparution, nom: r.commercant, ville: r.ville, cp: r.cp, quoi: (jug || r.typeavis_lib || '').slice(0, 80), activite: act.slice(0, 160) };
-  }) }));
-  const [creations, ventes, difficultes] = await Promise.all([q('creation'), q('vente'), q('collective')]);
-  return { creations, ventes, difficultes };
+  const requete = MOTS.map((m) => `"${m}"`).join(' OR ');
+  const cafe = /coffee|salon de th[ée]|torr[ée]f|caf[ée] de sp[ée]cialit|\bcaf[ée]s?\b|barista/i;
+  const q = (fam, n) => get('https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?' + new URLSearchParams({
+    where: `familleavis="${fam}" AND dateparution>=date'${jours(60)}' AND (${requete})`, order_by: 'dateparution desc', limit: String(n),
+  })).then((j) => {
+    const lignes = (j.results || []).map((r) => {
+      let act = ''; try { const e = JSON.parse(r.listeetablissements || '{}').etablissement; act = (Array.isArray(e) ? e[0] : e || {}).activite || ''; } catch (x) {}
+      if (!act) { try { const p = JSON.parse(r.listepersonnes || '{}').personne; act = (Array.isArray(p) ? p[0] : p || {}).activite || ''; } catch (x) {} }
+      let jug = ''; try { jug = JSON.parse(r.jugement || '{}').nature || ''; } catch (x) {}
+      return { date: r.dateparution, nom: r.commercant, ville: r.ville, cp: r.cp, quoi: (jug || r.typeavis_lib || '').slice(0, 80), activite: act, brut: (r.commercant || '') + ' ' + act };
+    }).filter((l) => cafe.test(l.brut));
+    return { lignes: lignes.map(({ brut, ...l }) => ({ ...l, activite: l.activite.slice(0, 160) })), tout: lignes };
+  });
+  const [c, v, d] = await Promise.all([q('creation', 100), q('vente', 100), q('collective', 100)]);
+  // Mots qui reviennent dans l'objet des nouveaux cafés : un thermomètre des concepts qui se créent.
+  const MOTS_CLES = { 'Salon de thé': /salon de th/i, 'Coffee shop': /coffee/i, 'Pâtisserie': /p[âa]tisser/i, 'Brunch': /brunch/i, 'Torréfaction': /torr[ée]f/i, 'Sans alcool': /sans (vente d'|)alcool|non alcoolis/i, 'Épicerie fine': /[ée]picerie/i, 'Glacier': /glac/i, 'Bubble tea': /bubble|boba/i, 'Concept mixte (vêtements, livres…)': /v[êe]tement|livre|fripe|librair|fleur/i, 'Végétal, bio': /v[ée]g[ée]|bio\b/i, 'Livraison': /livraison/i };
+  const mots = Object.entries(MOTS_CLES).map(([m, re]) => ({ mot: m, n: c.tout.filter((l) => re.test(l.activite)).length })).sort((a, b) => b.n - a.n);
+  return { creations: { total: c.tout.length, lignes: c.lignes.slice(0, 40) }, ventes: { total: v.tout.length, lignes: v.lignes.slice(0, 40) }, difficultes: { total: d.tout.length, lignes: d.lignes.slice(0, 40) }, mots, base: c.tout.length };
 }
 
 // Annuaire des entreprises (Sirene) : nombre de cafés et salons de thé actifs (NAF 56.30Z) par département.
 async function entreprises() {
-  const l = await Promise.all(DEPTS.map(([d, nom]) => get('https://recherche-entreprises.api.gouv.fr/search?' + new URLSearchParams({ activite_principale: '56.30Z', departement: d, etat_administratif: 'A', per_page: '1' }))
-    .then((j) => ({ dept: d, nom, actifs: j.total_results })).catch(() => ({ dept: d, nom, actifs: null }))));
+  // Une requête à la fois : l'API publique limite le nombre d'appels par seconde.
+  const l = [];
+  for (const [d, nom] of DEPTS) {
+    const r = await get('https://recherche-entreprises.api.gouv.fr/search?' + new URLSearchParams({ activite_principale: '56.30Z', departement: d, etat_administratif: 'A', per_page: '1', page: '1' }))
+      .then((j) => j.total_results).catch((e) => { console.error('sirene', d, e.message); return null; });
+    l.push({ dept: d, nom, actifs: r }); await new Promise((ok) => setTimeout(ok, 250));
+  }
+  if (l.every((x) => x.actifs == null)) throw new Error('Sirene indisponible');
   return { lignes: l };
 }
 
 // Presse : Google Actualités en flux RSS, 7 derniers jours.
 async function presse() {
-  const req = { metier: '"coffee shop" OR "café de spécialité" OR "torréfacteur" when:7d', concurrents: CONCURRENTS.map((c) => `"${c}"`).join(' OR ') + ' restauration when:30d', prix: '"prix du café" OR "cours du café" OR arabica when:7d' };
+  const req = { metier: '"coffee shop" OR "café de spécialité" OR "torréfacteur" when:7d', concurrents: '("Inpulse" OR "Koust" OR "Melba" OR "Zelty" OR "Supy") (restaurant OR restauration OR café OR logiciel) when:30d', prix: '("prix du café" OR "cours du café" OR arabica) (France OR torréfacteur OR consommateurs OR tasse) when:14d' };
   const lire = async (q) => {
     const x = await get('https://news.google.com/rss/search?' + new URLSearchParams({ q, hl: 'fr', gl: 'FR', ceid: 'FR:fr' }));
     return [...x.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 12).map(([, i]) => {
@@ -58,13 +72,6 @@ async function meteo() {
   const j = await get('https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({ latitude: VILLES.map((v) => v[1]).join(','), longitude: VILLES.map((v) => v[2]).join(','), daily: 'temperature_2m_max,precipitation_sum', timezone: 'Europe/Paris', forecast_days: '7' }));
   const l = Array.isArray(j) ? j : [j];
   return { lignes: l.map((v, i) => ({ ville: VILLES[i][0], jours: v.daily.time, tmax: v.daily.temperature_2m_max, pluie: v.daily.precipitation_sum })) };
-}
-
-// Reddit : sujets de la semaine chez les baristas (peut être bloqué depuis certains serveurs).
-async function reddit() {
-  const subs = ['barista', 'cafe', 'espresso'];
-  const l = await Promise.all(subs.map((s) => get(`https://www.reddit.com/r/${s}/top.json?t=week&limit=6`).then((j) => j.data.children.map((c) => ({ sub: s, titre: c.data.title, score: c.data.ups, coms: c.data.num_comments, lien: 'https://www.reddit.com' + c.data.permalink }))).catch(() => [])));
-  return { lignes: l.flat().sort((a, b) => b.score - a.score).slice(0, 12) };
 }
 
 // ----- Sources à clé -----
@@ -101,9 +108,9 @@ async function recherches() {
   return { lignes: (j.rows || []).map((r) => ({ requete: r.keys[0], clics: r.clicks, impressions: r.impressions, position: Math.round(r.position * 10) / 10 })) };
 }
 
-const OUVERTES = { bodacc, entreprises, presse, meteo, reddit };
+const OUVERTES = { bodacc, entreprises, presse, meteo };
 const A_CLE = { youtube, pubs, emploi, places, recherches };
-const DUREE = { meteo: 3 * 3600, presse: 3600, reddit: 3 * 3600 };
+const DUREE = { meteo: 3 * 3600, presse: 3600 };
 
 module.exports = async (req, res) => {
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return res.status(405).end(); }
