@@ -1,0 +1,128 @@
+{
+  "cafe": "Café exemple",
+  "periode": [
+    "2026-11-16",
+    "2026-11-29"
+  ],
+  "ca_total": 6027.1,
+  "marge_boissons": 4323.46,
+  "ca_par_jour": {
+    "2026-11-29": 440.90000000000003,
+    "2026-11-28": 403,
+    "2026-11-27": 363.00000000000006,
+    "2026-11-26": 382.3999999999999,
+    "2026-11-25": 532.4000000000001,
+    "2026-11-24": 484.70000000000005,
+    "2026-11-23": 348.3,
+    "2026-11-22": 504.1,
+    "2026-11-21": 453.7,
+    "2026-11-20": 329.20000000000005,
+    "2026-11-19": 493.39999999999986,
+    "2026-11-18": 449.70000000000005,
+    "2026-11-17": 483.6999999999999,
+    "2026-11-16": 358.6
+  },
+  "articles_par_heure": {
+    "10": 14.4,
+    "11": 5.9,
+    "12": 17.7,
+    "13": 18.4,
+    "14": 9.6,
+    "15": 5.1,
+    "16": 10.8,
+    "17": 11.4,
+    "18": 5.1,
+    "08": 11.4,
+    "09": 18.2
+  },
+  "genere_le": "2026-11-29T16:26:14.676Z",
+  "source": "données de test",
+  "ventes": 1002,
+  "boissons": 1445,
+  "energie_par_tasse": 0.03,
+  "energie_mesuree": false,
+  "heure_de_pointe": "13 h (257 articles)",
+  "produits": [
+    {
+      "nom": "Espresso",
+      "vendus": 329,
+      "ca": 658,
+      "prix_moyen": 2,
+      "cout_tasse": 0.31,
+      "marge_unitaire": 1.69,
+      "marge_totale": 556.01
+    },
+    {
+      "nom": "Cappuccino",
+      "vendus": 322,
+      "ca": 1223.6,
+      "prix_moyen": 3.8,
+      "cout_tasse": 0.58,
+      "marge_unitaire": 3.22,
+      "marge_totale": 1036.84
+    },
+    {
+      "nom": "Latte",
+      "vendus": 266,
+      "ca": 1117.2,
+      "prix_moyen": 4.2,
+      "cout_tasse": 0.71,
+      "marge_unitaire": 3.49,
+      "marge_totale": 928.34
+    },
+    {
+      "nom": "Flat white",
+      "vendus": 222,
+      "ca": 888,
+      "prix_moyen": 4,
+      "cout_tasse": 0.65,
+      "marge_unitaire": 3.35,
+      "marge_totale": 743.7
+    },
+    {
+      "nom": "Croissant",
+      "vendus": 198,
+      "ca": 376.2,
+      "prix_moyen": 1.9,
+      "cout_tasse": null,
+      "marge_unitaire": null,
+      "marge_totale": null
+    },
+    {
+      "nom": "Cookie",
+      "vendus": 151,
+      "ca": 422.8,
+      "prix_moyen": 2.8,
+      "cout_tasse": null,
+      "marge_unitaire": null,
+      "marge_totale": null
+    },
+    {
+      "nom": "Chocolat chaud",
+      "vendus": 108,
+      "ca": 421.2,
+      "prix_moyen": 3.9,
+      "cout_tasse": 0.78,
+      "marge_unitaire": 3.12,
+      "marge_totale": 336.96
+    },
+    {
+      "nom": "Chai latte",
+      "vendus": 101,
+      "ca": 454.5,
+      "prix_moyen": 4.5,
+      "cout_tasse": 0.88,
+      "marge_unitaire": 3.62,
+      "marge_totale": 365.62
+    },
+    {
+      "nom": "Matcha latte",
+      "vendus": 97,
+      "ca": 465.6,
+      "prix_moyen": 4.8,
+      "cout_tasse": 1.13,
+      "marge_unitaire": 3.67,
+      "marge_totale": 355.99
+    }
+  ]
+}

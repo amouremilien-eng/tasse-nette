@@ -1,0 +1,115 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4ead9;--ink:#3b2b1f;--brun:#6b4226;--or:#c07f3a;--rouille:#c0603f;--papier:#fffdf8;--trait:#e3cfb4;--doux:#8a7462}
+*{box-sizing:border-box;margin:0}body{background:#ddd;font-family:Inter,sans-serif;color:var(--ink)}
+.c{position:relative;overflow:hidden;background:var(--bg);margin:20px;display:flex;flex-direction:column}
+.sq{width:1080px;height:1080px;padding:84px 88px}.p{width:1080px;height:1350px;padding:96px 92px}.st{width:1080px;height:1920px;padding:200px 92px 220px}
+.c::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 10%,#fbf3e6 0,transparent 55%),radial-gradient(ellipse at 0% 100%,#efe0c8 0,transparent 50%);pointer-events:none}
+.c>*{position:relative}
+.marque{display:flex;align-items:center;gap:18px;font-family:Fraunces;font-weight:700;font-size:40px;color:var(--brun)}
+.marque img{width:58px;height:58px;border-radius:14px;box-shadow:0 4px 10px #6b422633}
+.main{font-family:Caveat;font-size:46px;color:var(--rouille);transform:rotate(-2deg);display:inline-block}
+h1{font-family:Fraunces;font-weight:700;letter-spacing:-.02em;line-height:1.02;color:var(--ink)}
+h1 em{font-weight:500;color:var(--or)}
+.ticket{background:var(--papier);border-radius:26px 26px 6px 6px;padding:44px 48px 40px;box-shadow:0 30px 60px -30px #6b422655,0 2px 0 #e9dcc6;position:relative}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:18px;background:radial-gradient(circle at 12px 0,transparent 11px,var(--papier) 12px) 0 0/24px 18px repeat-x}
+.th{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed var(--trait);padding-bottom:22px;margin-bottom:18px}
+.th b{font-family:Fraunces;font-size:52px;color:var(--brun)}.th span{font-size:26px;color:var(--doux)}
+.l{display:flex;justify-content:space-between;font-size:28px;padding:9px 0;color:#5e4a3b}.l i{font-style:normal;color:var(--doux)}
+.tot{border-top:2px solid var(--ink);margin-top:14px;padding-top:18px;display:flex;justify-content:space-between;align-items:baseline}
+.tot span{font-size:28px;font-weight:600}.tot b{font-family:Fraunces;font-size:60px;color:var(--brun)}
+.pill{display:inline-flex;align-items:center;gap:12px;background:var(--brun);color:#fff3e3;font-weight:600;font-size:32px;padding:24px 38px;border-radius:999px}
+.ex{font-size:20px;color:var(--doux);letter-spacing:.06em;text-transform:uppercase}
+.tag{display:inline-block;font-size:24px;font-weight:600;padding:8px 18px;border-radius:999px}
+.ok{background:#e4ecd8;color:#4c6634}.ko{background:#f6dccf;color:#a1452a}
+.pied{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
+.url{font-size:28px;color:var(--brun);font-weight:600}
+.big{font-family:Fraunces;font-weight:700;font-size:150px;line-height:1;color:var(--brun)}
+.st .l{font-size:40px;padding:14px 0}.st .th b{font-size:68px}.st .th span{font-size:32px}.st .tot b{font-size:84px}.st .tot span{font-size:36px}#v4-carrousel-6::before{display:none}</style></head><body>
+
+<!-- 1. ChatGPT / Meta carré : latte -->
+<div class="c sq" id="v1-latte-carre">
+ <div class="marque"><img src="logo.svg">Tasse Nette</div>
+ <h1 style="font-size:84px;margin:54px 0 46px">Combien vous rapporte <em>vraiment</em> un latte&nbsp;?</h1>
+ <div class="ticket" style="transform:rotate(-1.2deg)">
+  <div class="th"><b>Latte</b><span>vendu 4,50 € TTC</span></div>
+  <div class="l">Café, 18 g<i>0,40 €</i></div><div class="l">Lait, 20 cl<i>0,22 €</i></div>
+  <div class="l">Gobelet et couvercle<i>0,14 €</i></div><div class="l">Électricité<i>0,03 €</i></div>
+  <div class="tot"><span>Marge par tasse</span><b>3,30 €</b></div>
+ </div>
+ <div class="pied"><span class="ex">Exemple chiffré</span><span class="url">Fiche gratuite · tassenette.fr</span></div>
+</div>
+
+<!-- 2. Meta fil 4:5 : la fiche -->
+<div class="c p" id="v2-fiche-4x5">
+ <div class="marque"><img src="logo.svg">Tasse Nette</div>
+ <span class="main" style="margin-top:70px">Pour les coffee shops indépendants</span>
+ <h1 style="font-size:96px;margin:18px 0 60px">Vos 3 boissons les <em>moins rentables</em>, et le bon prix.</h1>
+ <div class="ticket">
+  <div class="th"><b>Votre carte</b><span>marge par tasse</span></div>
+  <div class="l">Cappuccino<span><i>3,10 €</i> &nbsp;<span class="tag ok">81 %</span></span></div>
+  <div class="l">Latte<span><i>3,30 €</i> &nbsp;<span class="tag ok">81 %</span></span></div>
+  <div class="l">Chaï latte<span><i>3,09 €</i> &nbsp;<span class="tag ok">71 %</span></span></div>
+  <div class="l"><b style="font-weight:600;color:var(--ink)">Matcha latte</b><span><i>2,63 €</i> &nbsp;<span class="tag ko">58 %</span></span></div>
+  <div class="tot"><span>Prix conseillé matcha</span><b>5,50 €</b></div>
+ </div>
+ <div class="pied"><span class="ex">Exemple chiffré</span><span class="pill">Recevoir ma fiche gratuite →</span></div>
+</div>
+
+<!-- 3. Story 9:16 -->
+<div class="c st" id="v3-story-9x16">
+ <div class="marque"><img src="logo.svg">Tasse Nette</div>
+ <span class="main" style="margin-top:110px">Café, lait, gobelet, électricité…</span>
+ <h1 style="font-size:118px;margin:24px 0 80px">Le vrai coût de <em>chaque tasse</em>.</h1>
+ <div class="ticket" style="transform:rotate(1deg)">
+  <div class="th"><b>Matcha latte</b><span>vendu 5,00 €</span></div>
+  <div class="l">Matcha, 3 g<i>1,35 €</i></div><div class="l">Lait d'avoine<i>0,40 €</i></div>
+  <div class="l">Gobelet et couvercle<i>0,14 €</i></div><div class="l">Électricité<i>0,03 €</i></div>
+  <div class="tot"><span>Prix conseillé</span><b>5,50 €</b></div>
+ </div>
+ <p style="font-size:36px;line-height:1.45;color:#5e4a3b;margin-top:80px">Renseignez votre carte. Recevez le coût, la marge et le prix conseillé de chaque boisson.</p>
+ <div class="pied"><span class="ex">Exemple chiffré</span><span class="pill">Ma fiche gratuite →</span></div>
+</div>
+
+<!-- 4-8. Carrousel -->
+<div class="c sq" id="v4-carrousel-1">
+ <div class="marque"><img src="logo.svg">Tasse Nette</div>
+ <span class="main" style="margin-top:110px">Même prix, pas la même marge</span>
+ <h1 style="font-size:112px;margin-top:20px">Ce que chaque boisson vous <em>laisse</em> vraiment.</h1>
+ <div class="pied"><span class="ex">Exemple chiffré</span><span class="url">1/6 · Faites glisser →</span></div>
+</div>
+<div class="c sq" id="v4-carrousel-2">
+ <div class="marque"><img src="logo.svg">Tasse Nette</div>
+ <div style="margin-top:auto"><div class="th" style="border-color:#d9c3a5"><b style="font-size:76px">Cappuccino</b><span>vendu 4,20 € TTC</span></div>
+ <p style="font-size:30px;color:var(--doux);margin-top:30px">Marge par tasse</p>
+ <div style="display:flex;align-items:baseline;gap:30px"><span class="big">3,10 €</span><span class="tag ok" style="font-size:34px;padding:10px 24px">81 %</span></div>
+ <p style="font-family:Fraunces;font-size:44px;margin-top:34px;color:var(--ink)">Rien à changer.</p></div>
+ <div class="pied" style="margin-top:70px"><span class="ex">Exemple chiffré</span><span class="url">2/6</span></div>
+</div><div class="c sq" id="v4-carrousel-3">
+ <div class="marque"><img src="logo.svg">Tasse Nette</div>
+ <div style="margin-top:auto"><div class="th" style="border-color:#d9c3a5"><b style="font-size:76px">Latte</b><span>vendu 4,50 € TTC</span></div>
+ <p style="font-size:30px;color:var(--doux);margin-top:30px">Marge par tasse</p>
+ <div style="display:flex;align-items:baseline;gap:30px"><span class="big">3,30 €</span><span class="tag ok" style="font-size:34px;padding:10px 24px">81 %</span></div>
+ <p style="font-family:Fraunces;font-size:44px;margin-top:34px;color:var(--ink)">Votre meilleure marge.</p></div>
+ <div class="pied" style="margin-top:70px"><span class="ex">Exemple chiffré</span><span class="url">3/6</span></div>
+</div><div class="c sq" id="v4-carrousel-4">
+ <div class="marque"><img src="logo.svg">Tasse Nette</div>
+ <div style="margin-top:auto"><div class="th" style="border-color:#d9c3a5"><b style="font-size:76px">Chaï latte</b><span>vendu 4,80 € TTC</span></div>
+ <p style="font-size:30px;color:var(--doux);margin-top:30px">Marge par tasse</p>
+ <div style="display:flex;align-items:baseline;gap:30px"><span class="big">3,09 €</span><span class="tag ok" style="font-size:34px;padding:10px 24px">71 %</span></div>
+ <p style="font-family:Fraunces;font-size:44px;margin-top:34px;color:var(--ink)">Correct, à surveiller.</p></div>
+ <div class="pied" style="margin-top:70px"><span class="ex">Exemple chiffré</span><span class="url">4/6</span></div>
+</div><div class="c sq" id="v4-carrousel-5">
+ <div class="marque"><img src="logo.svg">Tasse Nette</div>
+ <div style="margin-top:auto"><div class="th" style="border-color:#d9c3a5"><b style="font-size:76px">Matcha latte</b><span>vendu 5,00 € TTC</span></div>
+ <p style="font-size:30px;color:var(--doux);margin-top:30px">Marge par tasse</p>
+ <div style="display:flex;align-items:baseline;gap:30px"><span class="big">2,63 €</span><span class="tag ko" style="font-size:34px;padding:10px 24px">58 %</span></div>
+ <p style="font-family:Fraunces;font-size:44px;margin-top:34px;color:var(--ink)">Prix conseillé : 5,50 €.</p></div>
+ <div class="pied" style="margin-top:70px"><span class="ex">Exemple chiffré</span><span class="url">5/6</span></div>
+</div><div class="c sq" id="v4-carrousel-6" style="background:var(--brun)">
+ <div class="marque" style="color:#fff3e3"><img src="logo.svg" style="box-shadow:none;outline:3px solid #fff3e3">Tasse Nette</div>
+ <h1 style="font-size:96px;margin-top:auto;color:#fff3e3">Et votre carte&nbsp;? <em style="color:#e6b37a">Fiche gratuite</em> en 5 minutes.</h1>
+ <p style="font-size:32px;color:#ead8c0;margin-top:30px;line-height:1.45">Coût, marge et prix conseillé pour chaque boisson. Sans engagement.</p>
+ <div class="pied" style="margin-top:60px"><span class="ex" style="color:#d9bfa0">tassenette.fr/ma-fiche</span><span class="pill" style="background:#fff3e3;color:var(--brun)">Recevoir ma fiche →</span></div>
+</div></body></html>

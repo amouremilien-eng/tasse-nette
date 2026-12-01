@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tasse Nette · Mes prix</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Même univers que les autres onglets : papier, encre café, notes manuscrites. Verdict d'abord, détail par produit ensuite. */
+:root{--bg:#f4ebdd;--paper:#fffaf1;--ink:#3a281d;--soft:#8c7563;--line:#eadcc8;--coffee:#6b4226;--crema:#d39a5c;--milk:#efdcc1;--sage:#6f8c5f;--terra:#c4643f;--kraft:#e8d3b0;--good:#4d6b3f;--bad:#a2482a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;background-image:radial-gradient(circle at 12% 8%,#f9e9cf 0,transparent 35%),radial-gradient(circle at 90% 60%,#efe0c9 0,transparent 40%)}
+.wrap{max-width:1060px;margin:0 auto;padding-block:26px 44px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:balance}
+.hand{font-family:Caveat,cursive;color:var(--terra);font-size:24px;line-height:1}
+.num{font-variant-numeric:tabular-nums}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:18px;color:var(--coffee)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs span{padding:6px 14px;border-radius:99px;font-size:13px;color:var(--soft);background:#fffaf180}.tabs .on{background:var(--coffee);color:var(--paper)}
+.demo{font-size:12px;background:var(--kraft);color:var(--coffee);border-radius:99px;padding:4px 12px}
+.hero{background:var(--paper);border-radius:28px;padding:28px 32px;display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;box-shadow:0 10px 30px -18px #6b422666;margin-bottom:24px}
+.hero h1{font-size:38px;letter-spacing:-.5px;line-height:1.1}.hero h1 em{font-style:italic;color:var(--crema);font-weight:500}
+.hero p{color:var(--soft);margin:10px 0 0;max-width:56ch}
+.verdict{background:var(--milk);border-radius:6px 22px 22px 22px;padding:18px 20px;transform:rotate(-.6deg);box-shadow:0 8px 18px -12px #6b4226aa}
+.verdict b.big{display:block;font-family:Fraunces,serif;font-size:40px;color:var(--terra);line-height:1.05;margin:4px 0}
+.verdict small{color:var(--coffee);display:block}.verdict .why{margin-top:10px;font-size:13.5px}
+.sec{display:flex;align-items:baseline;gap:12px;margin:0 4px 12px;flex-wrap:wrap}.sec h2{font-size:23px}.sec .hand{font-size:21px}
+.sec .meta{margin-left:auto;font-size:12.5px;color:var(--soft)}
+.list{background:var(--paper);border-radius:22px;padding:6px 20px;margin-bottom:26px}
+.row{display:grid;grid-template-columns:minmax(150px,1.1fr) 92px minmax(180px,1.6fr) 104px 96px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.head{padding:10px 0 8px;font-size:11.5px;color:var(--soft);letter-spacing:.05em;text-transform:uppercase}
+.row h3{font-size:17px;line-height:1.2}.row .sub{font-size:12px;color:var(--soft)}
+.you b{font-family:Fraunces,serif;font-size:20px;color:var(--coffee)}.you span{display:block;font-size:11.5px;color:var(--soft)}
+.r{text-align:right}
+.scale{position:relative;height:38px}
+.scale .band{position:absolute;top:15px;height:8px;border-radius:99px;background:var(--kraft)}
+.scale .med{position:absolute;top:10px;width:2px;height:18px;background:var(--coffee);border-radius:2px}
+.scale .dot{position:absolute;top:12px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2.5px solid var(--paper);box-shadow:0 0 0 1.5px currentColor;background:currentColor}
+.scale .lbl{position:absolute;top:28px;font-size:10.5px;color:var(--soft);transform:translateX(-50%);white-space:nowrap}
+.pill{font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap;display:inline-block}
+.good{background:#e3ecd9;color:var(--good)}.mid{background:var(--line);color:var(--soft)}.bad{background:#f6dccf;color:var(--bad)}
+.gap b{display:block;font-size:15px}
+.two{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:26px}
+.box{background:var(--paper);border-radius:22px;padding:20px 22px;min-width:0}
+.box h2{font-size:21px;margin-bottom:8px}
+.script{background:var(--kraft);border-radius:6px 16px 16px 16px;padding:14px 16px;font-size:14.5px;margin-top:10px;position:relative}
+.script .hand{font-size:20px;display:block;margin-bottom:4px}
+.copy{margin-top:10px;font:600 13px Inter,sans-serif;color:var(--paper);background:var(--coffee);border:0;border-radius:99px;padding:8px 14px;cursor:pointer}
+.copy:focus-visible,.drop:focus-within{outline:2px solid var(--crema);outline-offset:2px}
+.drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--kraft);border-radius:18px;padding:22px 16px;color:var(--soft);font-size:13.5px;cursor:pointer;margin-top:6px}
+.drop b{color:var(--coffee);font-size:15px}.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.recu{margin-top:10px;font-size:13px;color:var(--good)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.step{background:var(--paper);border-radius:20px;padding:16px 18px}
+.step .hand{font-size:22px}.step h3{font-size:17px;margin:4px 0}.step p{margin:0;font-size:13.5px;color:var(--soft)}
+.foot{font-size:12.5px;color:var(--soft);padding:0 4px}
+@media (max-width:860px){.hero,.two{grid-template-columns:1fr}.hero h1{font-size:30px}.steps{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr auto;grid-template-areas:"p y" "s s" "g e"}.row.head{display:none}
+ .row>.p{grid-area:p}.row>.you{grid-area:y;text-align:right}.row>.scale{grid-area:s}.row>.gap{grid-area:g}.row>.eur{grid-area:e}}
+</style></head>
+<body><div class="wrap">
+
+<div class="top">
+  <div class="brand">Tasse Nette</div>
+  <div class="tabs"><span>Ma caisse</span><span>Énergie</span><span>Le marché</span><span class="on">Mes prix</span></div>
+  <span class="demo">Exemple · chiffres fictifs</span>
+</div>
+
+<section class="hero">
+  <div>
+    <span class="hand">Centre-Val de Loire · novembre</span>
+    <h1>Ce que vous payez, <em>comparé aux cafés de votre région</em></h1>
+    <p>On lit vos factures et on compare chaque prix à celui que paient les autres cafés de la région. Vous voyez tout de suite où vous êtes bien placé, et où il faut renégocier.</p>
+  </div>
+  <div class="verdict">
+    <span class="hand">À retenir</span>
+    <b class="big num" id="vBig"></b>
+    <small id="vSub"></small>
+    <div class="why" id="vWhy"></div>
+  </div>
+</section>
+
+<div class="sec"><h2>Produit par produit</h2><span class="hand">vous et les autres</span><span class="meta" id="meta"></span></div>
+<div class="list" id="list">
+  <div class="row head"><span>Produit</span><span class="r">Votre prix</span><span>Prix payés dans la région</span><span>Écart</span><span class="r">Par mois</span></div>
+</div>
+
+<div class="two">
+  <div class="box">
+    <h2>Ajouter une facture</h2>
+    <div style="font-size:13.5px;color:var(--soft)">Une photo suffit. On lit les produits et les prix, vous vérifiez en un coup d'œil.</div>
+    <label class="drop" for="file"><input id="file" type="file" accept="image/*,application/pdf" multiple><span><b>Prendre en photo ou déposer une facture</b><br>Lait, café, gobelets, sucre… tous vos fournisseurs</span></label>
+    <div class="recu" id="recu" hidden></div>
+  </div>
+</div>
+
+<div class="sec"><h2>Comment c'est calculé</h2></div>
+<div class="steps">
+  <div class="step"><span class="hand">vos factures</span><h3>On lit chaque ligne</h3><p>Produit, conditionnement, prix hors taxe. Tout est ramené à la même unité : le kilo, le litre ou le carton de 1 000.</p></div>
+  <div class="step"><span class="hand">la région</span><h3>On prend la médiane</h3><p>Le prix du milieu parmi les cafés de la région qui achètent le même produit. La bande montre où se situe la moitié d'entre eux.</p></div>
+  <div class="step"><span class="hand">la règle</span><h3>Personne n'est nommé</h3><p>Aucun prix d'un café en particulier n'est jamais montré. Une médiane n'apparaît qu'à partir de 5 cafés.</p></div>
+</div>
+
+<div class="foot">Exemple de démonstration : café, prix et nombre de cafés fictifs. Prix hors taxe. Une fois branché, les quantités viennent de vos factures et de votre caisse.</div>
+</div>
+
+<script>
+// Données d'exemple. p25 et p75 : la moitié des cafés de la région paient entre ces deux prix.
+const P=[
+ {k:'cafe_grains',n:'Café en grains',s:'assemblage espresso',u:'€/kg',d:2,you:19.5,med:17.8,p25:15.9,p75:21,cafes:18,mois:18,f:'votre torréfacteur'},
+ {k:'lait_entier',n:'Lait entier',s:'UHT, brique 1 L',u:'€/L',d:2,you:1.12,med:.98,p25:.92,p75:1.09,cafes:23,mois:260,f:'votre grossiste'},
+ {k:'avoine_barista',n:'Boisson avoine barista',s:'brique 1 L',u:'€/L',d:2,you:2.45,med:2.6,p25:2.3,p75:2.85,cafes:17,mois:45,f:'votre grossiste'},
+ {k:'gobelet_8oz',n:'Gobelets carton',s:'8 oz, 240 ml',u:'€/1 000',d:0,you:62,med:58,p25:49,p75:71,cafes:21,mois:2.1,f:'votre fournisseur d\'emballages'},
+ {k:'couvercle_8oz',n:'Couvercles',s:'pour gobelets 8 oz',u:'€/1 000',d:0,you:31,med:24,p25:21,p75:29,cafes:19,mois:2.1,f:'votre fournisseur d\'emballages'},
+ {k:'chocolat_poudre',n:'Chocolat en poudre',s:'sac 1 kg',u:'€/kg',d:2,you:10.9,med:11.4,p25:9.8,p75:13.2,cafes:12,mois:9,f:'votre grossiste'},
+ {k:'sucre_buchettes',n:'Sucre en bûchettes',s:'carton',u:'€/kg',d:2,you:4.2,med:3.6,p25:3.1,p75:4.4,cafes:20,mois:6,f:'votre grossiste'},
+];
+const $=id=>document.getElementById(id);
+const SB='https://dbwqlvbkvjamxixkwegq.supabase.co/rest/v1/rpc/medianes',KEY='sb_publishable_jcYvCiPOoIRaX6n7nlKv0Q_gnPJpnb-',REGION='Centre-Val de Loire';
+function render(){document.querySelectorAll('#list .row:not(.head)').forEach(e=>e.remove());
+const fmt=(x,d)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=x=>(x>0?'+':x<0?'−':'')+fmt(Math.abs(x*100),0)+' %';
+P.forEach(p=>{p.gap=p.you/p.med-1;p.eur=(p.you-p.med)*p.mois;p.st=p.gap<=-.03?'good':p.gap<.04?'mid':'bad'});
+const LB={good:'Bien placé',mid:'Dans la moyenne',bad:'Au-dessus'},COL={good:'var(--good)',mid:'var(--soft)',bad:'var(--bad)'};
+$('list').insertAdjacentHTML('beforeend',P.map(p=>{
+ const lo=Math.min(p.p25,p.you)*.92,hi=Math.max(p.p75,p.you)*1.06,x=v=>((v-lo)/(hi-lo)*100).toFixed(1)+'%';
+ return `<div class="row"><div class="p"><h3>${p.n}</h3><div class="sub">${p.s} · ${p.cafes} cafés</div></div>
+ <div class="you r"><b class="num">${fmt(p.you,p.d)}</b><span>${p.u}</span></div>
+ <div class="scale" role="img" aria-label="Votre prix ${fmt(p.you,p.d)}, médiane ${fmt(p.med,p.d)} ${p.u}"><div class="band" style="left:${x(p.p25)};width:calc(${x(p.p75)} - ${x(p.p25)})"></div><div class="med" style="left:${x(p.med)}"></div><span class="lbl num" style="left:${x(p.med)}">médiane ${fmt(p.med,p.d)}</span><div class="dot" style="left:${x(p.you)};color:${COL[p.st]}"></div></div>
+ <div class="gap"><span class="pill ${p.st}">${LB[p.st]}</span><b class="num" style="color:${COL[p.st]}">${pc(p.gap)}</b></div>
+ <div class="eur r num" style="color:${COL[p.st]}">${p.eur>0.5?'+':p.eur<-.5?'−':''}${fmt(Math.abs(p.eur),0)} €</div></div>`}).join(''));
+const over=P.filter(p=>p.eur>0),tot=over.reduce((a,p)=>a+p.eur,0);
+$('vBig').textContent=fmt(tot,0)+' € / mois';
+$('vSub').textContent='payés en plus que la médiane de la région, soit '+fmt(tot*12,0)+' € par an';
+const w=[...P].sort((a,b)=>b.eur-a.eur);
+$('vWhy').innerHTML=`Surtout sur le <b>${w[0].n.toLowerCase()}</b> (${pc(w[0].gap)}) et le <b>${w[1].n.toLowerCase()}</b> (${pc(w[1].gap)}). Bonne nouvelle : vous êtes bien placé sur ${P.filter(p=>p.st=='good').map(p=>p.n.toLowerCase()).join(' et ')}.`;
+$('meta').textContent=`Médianes calculées sur ${Math.min(...P.map(p=>p.cafes))} à ${Math.max(...P.map(p=>p.cafes))} cafés`;
+}
+render();
+(async()=>{try{const r=await Promise.all(P.map(p=>fetch(`${SB}?p_niveau=region&p_produit=${p.k}`,{headers:{apikey:KEY}}).then(x=>x.json())));
+ r.forEach((rows,i)=>{const z=rows.find(x=>x.zone===REGION);if(z)Object.assign(P[i],{med:+z.mediane,p25:+z.p25,p75:+z.p75,cafes:z.nb_cafes})});render()}catch(e){}})();
+$('file').addEventListener('change',e=>{const n=e.target.files.length;if(!n)return;$('recu').hidden=false;$('recu').textContent=`${n} facture${n>1?'s':''} reçue${n>1?'s':''}. Dans la version finale, les prix apparaissent ici en quelques secondes.`});
+</script>
+</body></html>

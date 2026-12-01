@@ -1,0 +1,46 @@
+<title>Tasse Nette pour les cafés</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4ebdd;--paper:#fffaf1;--ink:#3a281d;--soft:#8c7563;--line:#eadcc8;--coffee:#6b4226;--crema:#d39a5c;--terra:#c4643f;--sage:#7f9a6f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#201813;--paper:#2b211b;--ink:#f3e7d8;--soft:#b39f8c;--line:#3d3129;--coffee:#e0a96d;--crema:#e0a96d;--terra:#e8866a;--sage:#9cb68f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#201813;--paper:#2b211b;--ink:#f3e7d8;--soft:#b39f8c;--line:#3d3129;--coffee:#e0a96d;--crema:#e0a96d;--terra:#e8866a;--sage:#9cb68f;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding-block:40px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}h1{font-size:clamp(34px,6vw,54px);line-height:1.05}h1 em{color:var(--terra);font-weight:500}
+h2{font-size:28px;margin-bottom:6px}.hand{font-family:Caveat,cursive;color:var(--terra);font-size:24px}
+.lead{max-width:60ch;color:var(--soft);font-size:18px;margin:14px 0 0}
+section{margin-top:56px}.sub{color:var(--soft);max-width:62ch;margin:0 0 18px}
+.shot{background:var(--paper);border-radius:22px;padding:10px;box-shadow:0 14px 34px -24px #3a281d88}.shot img{border-radius:14px;display:block;width:100%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.cap{font-size:13px;color:var(--soft);padding:8px 6px 2px}.cap b{color:var(--ink)}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}@media(max-width:760px){.offer{grid-template-columns:1fr}}
+.o{background:var(--paper);border-radius:20px;padding:20px}.o h3{font-family:Fraunces,serif;margin:6px 0;font-size:20px}.o p{margin:0;color:var(--soft);font-size:14.5px}.o .i{font-size:26px}
+footer{margin-top:60px;border-top:1px dashed var(--line);padding-top:20px;font-size:14px;color:var(--soft)}
+</style>
+<div class="w">
+<div class="hand">pour les cafés indépendants</div>
+<h1>Le vrai prix de chaque tasse,<br><em>et des clients en plus.</em></h1>
+<p class="lead">Nous sommes deux frères, Emil et Benjamin, passionnés de café. Nous aidons les coffee shops à savoir ce que leur rapporte vraiment chaque boisson, à être trouvés en ligne et à remplir les heures creuses.</p>
+<div class="offer">
+<div class="o"><div class="i">☕</div><h3>Tasse Nette</h3><p>Le tableau de bord qui calcule le coût réel de chaque tasse : grains, lait, gobelet et électricité de la machine (compteur Linky). Branché sur votre caisse, il se met à jour tout seul.</p></div>
+<div class="o"><div class="i">🪴</div><h3>Un site à votre image</h3><p>Carte, horaires, photos, itinéraire. Rapide sur téléphone, mis en ligne et entretenu pour vous.</p></div>
+<div class="o"><div class="i">📣</div><h3>Publicité et suivi</h3><p>Campagnes Instagram et Facebook autour de votre café, et mesure des visites avec Google Tag Manager pour savoir ce qui marche.</p></div>
+</div>
+
+<section><h2>Tasse Nette, le tableau de bord</h2><p class="sub">Ce que vous gardez sur chaque boisson, vos heures de pointe et des conseils chiffrés. Quatre styles au choix, sur des données d'exemple.</p>
+<div class="grid">
+<div class="shot"><img src="images/tableau-creme.jpg" alt="Tableau de bord style Crème"><div class="cap"><b>Crème</b> · chaleureux et illustré</div></div>
+<div class="shot"><img src="images/tableau-ardoise.jpg" alt="Tableau de bord style Ardoise"><div class="cap"><b>Ardoise</b> · tableau noir de bistrot</div></div>
+<div class="shot"><img src="images/tableau-ticket.jpg" alt="Tableau de bord style Ticket"><div class="cap"><b>Ticket</b> · sobre, façon ticket de caisse</div></div>
+<div class="shot"><img src="images/tableau-terrazzo.jpg" alt="Tableau de bord style Terrazzo"><div class="cap"><b>Terrazzo</b> · clair et coloré</div></div>
+</div></section>
+
+<section><h2>Exemple de site</h2><p class="sub">Un café fictif, « Café Lumière ». Chaque site est dessiné pour le lieu : ses couleurs, sa carte, son ambiance.</p>
+<div class="shot"><img src="images/site.jpg" alt="Exemple de site pour un café"></div></section>
+
+<section><h2>Exemple de publicité</h2><p class="sub">Une annonce Instagram ciblée à 2 km du café pour l'heure creuse, et son suivi : personnes touchées, itinéraires demandés, visites du site.</p>
+<div class="shot"><img src="images/pub.jpg" alt="Exemple de publicité Instagram et son suivi"></div></section>
+
+<footer>Emil et Benjamin Amour · amouremilien@gmail.com<br>Entreprise individuelle · SIRET 937 789 477 00018<br>Tous les exemples de cette page sont fictifs.</footer>
+</div>

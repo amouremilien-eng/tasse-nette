@@ -1,0 +1,236 @@
+<title>L'open space Tasse Nette</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a little playful
+   IDEA a real open space seen from above, the team visible at their desks, the coffee corner for those between shifts
+   PICTURE the 3D office, live: who is typing, who waits at the coffee machine
+   COLOUR milk ground, espresso ink, tomato accent, one colour per agent
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT laptop: office left 62%, agent card + journal right; phone: title, office, card, journal */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1ea,#16110e);--panel:light-dark(#fffdf9,#211a16);--ink:light-dark(#2a1d17,#f3e9dd);--mute:light-dark(#76655a,#b9a796);--line:light-dark(#e4d9cc,#3a2f28);--acc:#e2513a;--ok:#2f7d5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 28px;margin-bottom:18px}
+h1{font:700 clamp(30px,4vw,46px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{color:var(--mute);margin:6px 0 0;max-width:60ch}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 26px}
+.kpi b{display:block;font:700 26px/1 "Space Grotesk",sans-serif}
+.kpi span{color:var(--mute);font-size:13px}
+.main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px}
+.fig{position:relative;height:min(68vh,600px);min-height:380px;border-radius:14px;overflow:hidden;background:light-dark(#efe6da,#2a211c);border:1px solid var(--line)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px;font-size:13px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px #0002}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.tag.on i{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 30%,transparent)}
+.tag.sel{outline:2px solid var(--acc)}
+.hint button.lnk{padding:0 0 0 2px}.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--panel) 85%,transparent);padding:3px 8px;border-radius:6px}
+.side{display:flex;flex-direction:column;gap:14px;max-height:min(68vh,600px);min-height:380px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font:700 17px "Space Grotesk",sans-serif}
+.who h2{font:700 20px/1.1 "Space Grotesk",sans-serif;margin:0}
+.who p{margin:2px 0 0;color:var(--mute);font-size:13px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:14px 0 0;font-size:14px}
+dt{color:var(--mute)}dd{margin:0}
+.feed{flex:1;overflow:auto;padding:0}
+.lec{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:13px}
+.lec summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.lec ul{margin:6px 0 0;padding-left:18px;color:var(--mute);max-height:150px;overflow:auto}
+.lec li{margin:3px 0}
+.lec p{margin:6px 0 0;color:var(--mute)}
+.feedhead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+.feedhead h3,.valid h3{font:700 16px "Space Grotesk",sans-serif;margin:0}
+button.lnk{background:none;border:0;color:var(--acc);font:600 13px Inter,sans-serif;cursor:pointer;padding:6px 0}
+.it{padding:11px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:10px 1fr;gap:10px}
+.it .d{width:10px;height:10px;border-radius:50%;margin-top:6px}
+.it .m{font-size:13px;color:var(--mute)}
+.it .t{font-weight:600}
+.it p{margin:2px 0 0;font-size:14px;white-space:pre-line}
+.it a{color:var(--acc);font-size:13px;font-weight:600}
+.empty{padding:22px 16px;color:var(--mute)}
+.valid{margin-top:18px}
+.vlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:10px}
+.vitem{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px}
+.vitem p{margin:4px 0 0;font-size:14px}
+.rule{margin-top:14px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.main{grid-template-columns:1fr}.side{max-height:none}.feed{max-height:460px}.fig{height:62vh;min-height:340px}}
+</style>
+
+<div class="band">
+  <header>
+    <div>
+      <h1>L'open space Tasse Nette</h1>
+      <p class="sub">Dix agents se relaient jour et nuit pour améliorer le site, la pub, les réponses aux cafés, la RH et la conversion. Rien n'est publié, envoyé ou dépensé sans ton accord.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b id="kWork">0</b><span>au travail</span></div>
+      <div class="kpi"><b id="kRep">0</b><span>rapports en 24 h</span></div>
+      <div class="kpi"><b id="kVal">0</b><span>à valider</span></div>
+      <div class="kpi"><b id="kNext">–</b><span id="kNextL">prochain passage</span></div>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="fig" id="fig">
+      <div class="tags" id="tags"></div>
+      <div class="hint">Glisse pour tourner · touche un agent · <button class="lnk" id="pz"></button></div>
+    </div>
+    <div class="side">
+      <div class="card" id="card"></div>
+      <div class="card feed">
+        <div class="feedhead"><h3 id="fTitle">Journal de l'équipe</h3><button class="lnk" id="fAll" hidden>Tout voir</button></div>
+        <div id="feed"><div class="empty">Chargement du journal…</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="valid">
+    <h3>À valider par Emil</h3>
+    <div class="vlist" id="vlist"><div class="empty">Rien en attente.</div></div>
+    <p class="rule">Six agents passent toutes les 6 heures, décalés d'une heure : il y a toujours quelqu'un au travail. Écho lit les réponses des cafés toutes les 2 h en journée, Encre écrit un article le mercredi et Balance lance un test le lundi, Brigade suit les pistes RH à 11 h et 19 h. Les brouillons de mails attendent dans ton Gmail. Chaque agent relit ses leçons avant de travailler et les met à jour après ; le vendredi, Cap en tire les consignes communes. Les propositions de code arrivent en PR brouillon, à fusionner par toi.</p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const Q=h=>[h,h+6,h+12,h+18];
+const AG=[
+ {id:'radar',nom:'Radar',role:'Trafic et conversion',c:'#e2513a',hs:Q(0),m:7},
+ {id:'enchere',nom:'Enchère',role:'Publicité Google Ads',c:'#e9a23b',hs:Q(1),m:7},
+ {id:'vigie',nom:'Vigie',role:'Concurrence et SEO',c:'#2f7d5b',hs:Q(2),m:7},
+ {id:'plume',nom:'Plume',role:'UX et textes du site',c:'#3b6fd8',hs:Q(3),m:7},
+ {id:'meca',nom:'Méca',role:'Qualité technique',c:'#7a4bc2',hs:Q(4),m:7},
+ {id:'cap',nom:'Cap',role:"Chef d'équipe et priorités",c:'#5a3b2b',hs:Q(5),m:7},
+ {id:'encre',nom:'Encre',role:'Rédacteur SEO, un article par semaine',c:'#1f6f78',hs:[10],m:37,d:[3]},
+ {id:'echo',nom:'Écho',role:'Réponses des cafés, brouillons Gmail',c:'#c2477a',hs:[8,10,12,14,16,18,20],m:23},
+ {id:'balance',nom:'Balance',role:'Tests A/B, une variante par semaine',c:'#8a8f2a',hs:[10],m:41,d:[1]},
+ {id:'brigade',nom:'Brigade',role:'Ressources humaines des cafés, pistes et module RH',c:'#b4532a',hs:[11,19],m:13}];
+let running=false,wakeFn=null,paused=false;try{paused=localStorage.getItem('os-pause')==='1'}catch(e){}
+function wake(){wakeFn&&wakeFn()}
+const byId=Object.fromEntries(AG.map(a=>[a.id,a]));
+const ST={};const LE={};let journal=[];let sel='cap';let filt=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---------- horaires (heure de Paris) ---------- */
+function parisNow(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',hour:'numeric',minute:'numeric',weekday:'short',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return {h:+g('hour'),m:+g('minute'),w:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'))}}
+const JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+function nextRun(a){const n=parisNow();const now=n.h*60+n.m;for(let k=0;k<8;k++){const w=(n.w+k)%7;if(a.d&&!a.d.includes(w))continue;const hs=[...a.hs].sort((x,y)=>x-y);for(const H of hs){const d=k*1440+H*60+a.m-now;if(d>0)return {min:d,label:(k?JOURS[w]+' ':'')+H+' h '+String(a.m).padStart(2,'0')}}}return {min:1e9,label:'–'}}
+function working(a){const s=ST[a.id];if(!s||s.statut!=='travaille')return false;const t=Date.parse(s.debut||'');return !isNaN(t)&&Date.now()-t<50*60e3}
+function ago(iso){const t=Date.parse(iso);if(isNaN(t))return '';const m=Math.round((Date.now()-t)/60e3);if(m<1)return "à l'instant";if(m<60)return 'il y a '+m+' min';const h=Math.round(m/60);if(h<24)return 'il y a '+h+' h';return new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}
+const safeUrl=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:null;
+
+/* ---------- panneau ---------- */
+function renderCard(){const a=byId[sel],s=ST[a.id]||{},w=working(a),n=nextRun(a);
+ $('card').innerHTML=`<div class="who"><div class="av" style="background:${a.c}">${esc(a.nom[0])}</div><div><h2>${esc(a.nom)}</h2><p>${esc(a.role)}</p></div></div>
+ <dl><dt>État</dt><dd>${w?'Au travail depuis '+esc(ago(s.debut).replace('il y a ','')):'À la machine à café'}</dd>
+ <dt>${w?'Tâche':'Dernière tâche'}</dt><dd>${esc(s.tache||'Premier passage à venir')}</dd>
+ <dt>Résultat</dt><dd>${esc(s.dernier_resultat||'–')}</dd>
+ <dt>Prochain passage</dt><dd>${w?'En cours':esc(n.label)}</dd></dl>${lecons(a.id)}`;}
+function lecons(id){const l=LE[id];const t=l&&typeof l.texte==='string'?l.texte.trim():'';
+ const lines=t?t.split('\n').filter(Boolean).slice(0,6):[];
+ return `<details class="lec"${lines.length?' open':''}><summary>Ce qu'il a appris${l&&l.maj?' · '+esc(ago(l.maj)):''}</summary>${lines.length?'<ul>'+lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>Rien encore : il note ses leçons à la fin de chaque passage.</p>'}</details>`}
+function renderFeed(){const list=journal.filter(j=>!filt||j.agent===filt).slice(0,40);
+ $('fTitle').textContent=filt?'Journal de '+(byId[filt]?.nom||''):"Journal de l'équipe";$('fAll').hidden=!filt;
+ $('feed').innerHTML=list.length?list.map(j=>{const a=byId[j.agent]||{nom:j.agent,c:'#999'};const u=safeUrl(j.lien);
+  return `<div class="it"><span class="d" style="background:${a.c}"></span><div><div class="m">${esc(a.nom)} · ${esc(ago(j.t))}</div><div class="t">${esc(j.titre)}</div>${j.texte?`<p>${esc(j.texte)}</p>`:''}${u?`<a href="${esc(u)}">Ouvrir</a>`:''}</div></div>`}).join('')
+  :`<div class="empty">${filt?'Pas encore de passage pour cet agent.':'Le journal se remplira au premier passage.'}</div>`;}
+function renderValid(){const v=journal.filter(j=>(j.type==='pr'||j.type==='validation')&&!j.fait).slice(0,9);
+ $('vlist').innerHTML=v.length?v.map(j=>{const a=byId[j.agent]||{nom:j.agent};const u=safeUrl(j.lien);return `<div class="vitem"><div class="m" style="color:var(--mute);font-size:13px">${esc(a.nom)} · ${esc(ago(j.t))}</div><strong>${esc(j.titre)}</strong>${j.texte?`<p>${esc(j.texte)}</p>`:''}${u?`<a href="${esc(u)}" style="color:var(--acc);font-weight:600;font-size:13px">Voir</a>`:''}</div>`}).join(''):'<div class="empty">Rien en attente.</div>';}
+function renderKpis(){const w=AG.filter(working).length;$('kWork').textContent=w+' / '+AG.length;
+ $('kRep').textContent=journal.filter(j=>Date.now()-Date.parse(j.t)<864e5).length;
+ $('kVal').textContent=journal.filter(j=>(j.type==='pr'||j.type==='validation')&&!j.fait).length;
+ const nx=AG.map(a=>({a,n:nextRun(a)})).sort((x,y)=>x.n.min-y.n.min)[0];$('kNext').textContent=nx.n.label;$('kNextL').textContent='prochain : '+nx.a.nom;}
+function renderAll(){renderCard();renderFeed();renderValid();renderKpis();updateTags();wake()}
+const pz=$('pz');const pzT=()=>pz.textContent=paused?'Animer':'Figer';pzT();pz.onclick=()=>{paused=!paused;try{localStorage.setItem('os-pause',paused?'1':'0')}catch(e){}pzT();wake()};
+$('fAll').onclick=()=>{filt=null;renderFeed()};
+function pick(id){sel=id;filt=id;renderAll()}
+
+/* ---------- scène 3D ---------- */
+const fig=$('fig'),tagsEl=$('tags');const ok=!!window.THREE;let R,S,C,people={},screens={};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coffee=[[5.2,-4],[6.8,-3.6],[8.2,-4.3],[5.6,-2.2],[7.2,-1.9],[8.6,-2.6],[5.4,-0.4],[7,-0.1],[8.6,-0.8],[6.2,1.2]];
+const desks=[[-4.6,-3],[-0.8,-3],[3,-3],[-4.6,0.5],[-0.8,0.5],[3,0.5],[-4.6,4],[-0.8,4],[3,4],[6.8,4]];
+if(ok){
+ R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;fig.prepend(R.domElement);
+ S=new THREE.Scene();S.background=new THREE.Color('#e9dfd1');
+ C=new THREE.PerspectiveCamera(36,1,0.1,100);
+ S.add(new THREE.HemisphereLight('#fff6ea','#b49a80',0.75));
+ const sun=new THREE.DirectionalLight('#fff1dc',0.85);sun.position.set(6,12,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12});S.add(sun);
+ const M=c=>new THREE.MeshLambertMaterial({color:c});
+ const box=(w,h,d,c,x,y,z,p=S)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m};
+ // sol en lattes
+ for(let i=0;i<20;i++)box(1,0.1,13,i%2?'#c99a6b':'#c2915f',-9.5+i,-0.05,0);
+ box(7.5,0.02,6.6,'#d8574a',-0.8,0.01,0.6);
+ // murs + fenêtres
+ box(20,4,0.2,'#f4ece1',0,2,-6.5);box(0.2,4,13,'#efe5d8',-10,2,0);
+ for(let i=0;i<4;i++){box(2.6,1.9,0.05,'#bcd9e6',-6.5+i*4.2,2.3,-6.38);box(0.12,1.9,0.08,'#f4ece1',-6.5+i*4.2,2.3,-6.35)}
+ // tableau blanc + courbe
+ box(0.05,1.5,3,'#ffffff',-9.86,2.2,-1);const cv=[0.7,0.9,0.8,1.2,1.1,1.5,1.7];cv.forEach((v,i)=>box(0.06,v*0.5,0.22,'#e2513a',-9.82,1.6+v*0.25,-2.1+i*0.36));
+ // coin café
+ box(3.2,1,1,'#5a3b2b',6.6,0.5,-5.7);box(0.8,0.9,0.6,'#2a2523',6,1.45,-5.7);box(0.3,0.05,0.3,'#e9e1d6',6,1.02,-5.35);
+ const mug=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.1,0.22,16),M('#f6f1ea'));mug.position.set(7.2,1.11,-5.6);S.add(mug);
+ // plantes
+ [[-9,-5.6],[9,4.8],[-9,5],[1.1,-5.8]].forEach(([x,z],k)=>{const pot=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.32,0.7,14),M('#b5603f'));pot.position.set(x,0.35,z);pot.castShadow=true;S.add(pot);for(let j=0;j<3;j++){const l=new THREE.Mesh(new THREE.IcosahedronGeometry(0.55-j*0.1,0),M(j%2?'#3f8a5c':'#2f7d5b'));l.position.set(x+(j-1)*0.18,1+j*0.42,z+(j%2)*0.1);l.rotation.y=k+j;l.castShadow=true;S.add(l)}});
+ // bureaux, écrans, agents
+ AG.forEach((a,i)=>{const [x,z]=desks[i];
+  box(2.4,0.1,1.2,'#e8d6bf',x,1,z);[[-1.1,-0.5],[1.1,-0.5],[-1.1,0.5],[1.1,0.5]].forEach(([dx,dz])=>box(0.08,1,0.08,'#3a2f28',x+dx,0.5,z+dz));
+  const cvs=document.createElement('canvas');cvs.width=160;cvs.height=96;const tex=new THREE.CanvasTexture(cvs);
+  const mon=box(1.3,0.8,0.08,'#2a2523',x,1.6,z-0.4);const scr=new THREE.Mesh(new THREE.PlaneGeometry(1.18,0.68),new THREE.MeshBasicMaterial({map:tex}));scr.position.set(x,1.6,z-0.355);S.add(scr);box(0.1,0.3,0.1,'#2a2523',x,1.2,z-0.4);
+  box(0.9,0.05,0.3,'#3a2f28',x,1.06,z+0.05);
+  const chair=box(0.8,0.12,0.8,'#3a2f28',x,0.6,z+1.05);box(0.8,0.8,0.1,'#3a2f28',x,1.05,z+1.45);
+  screens[a.id]={cvs,tex,ctx:cvs.getContext('2d'),t:0};
+  const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.4,0.95,18),M(a.c));body.position.y=0.95;body.castShadow=true;
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.3,20,16),M('#e8b892'));head.position.y=1.68;head.castShadow=true;
+  const hair=new THREE.Mesh(new THREE.SphereGeometry(0.31,20,16,0,Math.PI*2,0,Math.PI/2.2),M(i%2?'#2a1d17':'#6b4429'));hair.position.y=1.72;hair.rotation.x=-0.25;
+  const armL=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.14,0.6),M(a.c));armL.position.set(-0.3,1.15,-0.3);const armR=armL.clone();armR.position.x=0.3;
+  const legs=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.5,0.4),M('#3d3a46'));legs.position.y=0.3;
+  [body,head,hair,armL,armR,legs].forEach(m=>{m.userData.id=a.id;g.add(m)});
+  const cup=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.08,0.18,12),M('#f6f1ea'));cup.position.set(0.35,1.2,-0.25);g.add(cup);
+  g.position.set(coffee[i][0],0,coffee[i][1]);S.add(g);
+  people[a.id]={g,head,armL,armR,cup,desk:[x,z],cafe:coffee[i],pos:new THREE.Vector3(coffee[i][0],0,coffee[i][1]),seed:i*1.7};
+  const t=document.createElement('div');t.className='tag';t.innerHTML='<i></i><span></span>';t.querySelector('span').textContent=a.nom;t.onclick=()=>pick(a.id);tagsEl.appendChild(t);people[a.id].tag=t;});
+ // caméra orbitale
+ let th=0.62,ph=0.92,rad=21,drag=null;const tgt=new THREE.Vector3(1.4,0.6,0);
+ const place=()=>{C.position.set(tgt.x+rad*Math.sin(th)*Math.sin(ph),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.cos(th)*Math.sin(ph));C.lookAt(tgt);wake()};
+ const cnv=R.domElement;cnv.addEventListener('pointerdown',e=>{drag={x:e.clientX,th,moved:0}});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(dx));th=drag.th-dx*0.006;th=Math.max(-0.4,Math.min(1.5,th));place()});
+ addEventListener('pointerup',e=>{wake();if(drag&&drag.moved<5&&e.target===cnv){const r=cnv.getBoundingClientRect();const ray=new THREE.Raycaster();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},C);const hit=ray.intersectObjects(S.children,true).find(h=>h.object.userData.id);if(hit)pick(hit.object.userData.id)}drag=null});
+ place();
+ const size=()=>{const W=fig.clientWidth,H=fig.clientHeight;R.setSize(W,H,false);C.aspect=W/H;rad=Math.max(21,21*1.45/(W/H));place();C.updateProjectionMatrix()};const ro=new ResizeObserver(size);ro.observe(fig);size();
+ const v=new THREE.Vector3();
+ function drawScreen(a,on,dt){const s=screens[a.id];s.t+=dt;if(s.t<(on?0.35:99)&&s.init)return;s.init=1;s.t=0;const c=s.ctx;c.fillStyle=on?'#1d1714':'#2a2523';c.fillRect(0,0,160,96);
+  if(on){for(let r=0;r<9;r++){c.fillStyle=r%3?'#6f625a':a.c;c.fillRect(8+(r%4)*6,8+r*9,20+Math.random()*100,4)}c.fillStyle=a.c;c.fillRect(120,70,30,18)}else{c.fillStyle='#4a3f39';c.beginPath();c.arc(80,48,10,0,7);c.fill()}s.tex.needsUpdate=true}
+ let last=performance.now(),quiet=0;
+ function frame(now){running=false;if(document.hidden)return;if(now-last<66){running=true;requestAnimationFrame(frame);return}const dt=Math.min(0.1,(now-last)/1000);last=now;let busy=!!drag;const W=fig.clientWidth,H=fig.clientHeight;
+  AG.forEach(a=>{const p=people[a.id],on=working(a);const [tx,tz]=on?[p.desk[0],p.desk[1]+1.05]:p.cafe;const dest=new THREE.Vector3(tx,0,tz);
+   const d=dest.clone().sub(p.pos);const walk=d.length()>0.05;if(walk){busy=true;p.pos.add(d.clampLength(0,dt*(reduce||paused?50:3.2)))}if(on&&!paused&&!reduce)busy=true;
+   p.g.position.copy(p.pos);const k=now/1000+p.seed;
+   if(walk){p.g.rotation.y=Math.atan2(d.x,d.z);p.g.position.y=Math.abs(Math.sin(k*9))*0.12}
+   else if(on){p.g.rotation.y=Math.PI;p.g.position.y=0.18;p.armL.position.y=1.15+(reduce?0:Math.sin(k*22)*0.03);p.armR.position.y=1.15+(reduce?0:Math.cos(k*19)*0.03);p.head.rotation.x=reduce?0:Math.sin(k*1.3)*0.06}
+   else{p.g.rotation.y=Math.atan2(6.6-p.pos.x,-5.7-p.pos.z)+Math.sin(k*0.4)*0.4;p.g.position.y=0;p.armL.position.y=p.armR.position.y=1.15;p.head.rotation.x=0}
+   p.cup.visible=!on;drawScreen(a,on,dt);
+   v.set(p.pos.x,2.45,p.pos.z).project(C);p.tag.style.left=((v.x+1)/2*W)+'px';p.tag.style.top=((1-v.y)/2*H)+'px';});
+  R.render(S,C);quiet=busy?0:quiet+dt;if(quiet<1){running=true;requestAnimationFrame(frame)}}
+ wakeFn=()=>{if(!running&&!document.hidden){running=true;last=performance.now()-70;requestAnimationFrame(frame)}};
+ document.addEventListener('visibilitychange',wake);wake();
+}else{fig.insertAdjacentHTML('afterbegin','<div class="empty">La vue 3D ne peut pas se charger ici.</div>')}
+function updateTags(){if(!ok)return;AG.forEach(a=>{const t=people[a.id].tag;t.classList.toggle('on',working(a));t.classList.toggle('sel',a.id===sel)})}
+
+/* ---------- données ---------- */
+renderAll();setInterval(renderAll,60e3);
+(async()=>{const db=await window.claude?.use?.('db');if(!db){$('feed').innerHTML='<div class="empty">Ouvre cette page sur claude.ai, connecté, pour voir le travail des agents.</div>';return}
+ const tm=setTimeout(()=>{$('feed').innerHTML='<div class="empty">Le journal tarde à répondre.</div>'},10e3);
+ db.collection('data/team/agents').onSnapshot(s=>{clearTimeout(tm);s.docs.forEach(d=>{ST[d.id]=d.data()||{}});renderAll()},()=>{});
+ db.collection('data/team/lecons').onSnapshot(s=>{s.docs.forEach(d=>{LE[d.id]=d.data()||{}});renderCard()},()=>{});
+ db.collection('data/team/journal').orderBy('t','desc').limit(80).onSnapshot(s=>{clearTimeout(tm);journal=s.docs.map(d=>({id:d.id,...d.data()})).filter(j=>typeof j.t==='string');renderAll()},()=>{clearTimeout(tm);$('feed').innerHTML='<div class="empty">Journal indisponible pour le moment.</div>'});
+})();
+}
+</script>

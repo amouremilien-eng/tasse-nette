@@ -1,0 +1,11 @@
+---
+name: suivi-ga4-pilotage
+description: Mesure GA4/GTM de tassenette.fr et page /pilotage/ (tableau de bord trafic + parcours)
+metadata:
+  type: project
+  modified: 2026-11-30T18:30:00.000Z
+---
+
+GTM GTM-WHS7TCMX, GA4 G-V8ZNW6YMJG, chargés seulement après consentement (assets/suivi.js). Import GTM v2 : /mnt/project-files/coffee-shops/12-site/gtm-import-tasse-nette-v2.json (ajoute contact_clic, clic_cta, demande_contact, prix_ajoute, boisson, sujet).
+Page /pilotage/ + api/ga4.js (PR #2, 30/11/2026). Parcours : visite → page outil/guide → clic_inscription/contact_clic/clic_cta → sign_up/demande_contact. Publié dans GTM (version 8, 30/11). Les pages vues viennent de la balise existante « Visits All Pages » (ne pas en ajouter une autre). Propriété GA4 566198669 (compte 417704123). Projet Google Cloud « tasse-nette », compte de service tasse-nette@tasse-nette.iam.gserviceaccount.com (lecteur GA4, Data API activée). Projet vide « tasse-nette-pilotage » créé par erreur. Vercel : GA4_PROPERTY_ID posé ; GA4_SERVICE_ACCOUNT et PILOTAGE_CLE à coller par Emil (secrets). 30/11 soir (PR #3, en prod) : blocs « Nouveaux et habitués » et « Les contacts » (api/contacts.js, besoin de SUPABASE_SECRET_KEY à coller par Emil). Origine (canal + 1re page) jointe aux inscriptions via sessionStorage ; pas pour les partenaires (migration de colonnes refusée par le garde-fou, à refaire avec l'accord d'Emil). 30/11 17 h (PR #4, en prod) : GA4 chargé seulement sur www.tassenette.fr ; Vercel Web Analytics sans cookie ajouté (à activer par Emil dans l'onglet Analytics) + api/vercel.js (VERCEL_TOKEN à coller). Colonnes origine/page_entree ajoutées à demandes_partenaires avec l'accord d'Emil. Trafic réel au 30/11 : ~17 visites (site lancé le 29/11, pas de SEO). Consent Mode avancé écarté (envoie des données à Google sans accord, non exempté CNIL). Diagnostic GTM : « 100 % consentement refusé », à vérifier. Sans elles : données d'exemple. FAQ : événement faq_ouverte (param libelle = question) ; dimension perso GA4 « Libellé » (customEvent:libelle) créée le 30/11 ; bloc « Les questions de la FAQ » dans /pilotage/ (PR #6).
+**Why:** suivre trafic et conversion. **How to apply:** ne jamais demander la clé JSON à Emil ; il la colle lui-même dans Vercel.
