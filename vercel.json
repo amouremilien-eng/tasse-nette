@@ -93,8 +93,7 @@
       "maxDuration": 60
     },
     "api/caisse.js": {
-      "maxDuration": 30,
-      "includeFiles": "caisse/recettes.json"
+      "maxDuration": 30
     }
   }
 }

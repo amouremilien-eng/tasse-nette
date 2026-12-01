@@ -8,7 +8,7 @@
 const C = require('./_caisses/commun');
 const CAISSES = require('./_caisses');
 const { rapport } = require('./_caisses/rapport');
-const RECETTES = require('../caisse/recettes.json');
+const RECETTES = require('./_caisses/recettes-defaut.json') // copie de caisse/recettes.json (les fichiers hors de api/ ne sont pas embarqués);
 
 const versCaisse = (res, q) => { res.statusCode = 302; res.setHeader('Location', C.SITE + '/caisse/?' + new URLSearchParams(q)); res.end(); };
 
