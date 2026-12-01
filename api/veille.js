@@ -72,7 +72,7 @@ async function claude(q, k) {
 }
 
 // Rang = ordre d'apparition dans la réponse ; insensible à la casse et aux accents.
-const plat = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const plat = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘]/g, "'").toLowerCase();
 function analyser(texte, marques) {
   const t = plat(texte);
   return marques.map((m) => ({ marque: m, pos: t.indexOf(plat(m)) })).filter((x) => x.pos >= 0)
