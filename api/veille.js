@@ -41,7 +41,7 @@ async function perplexity(q, k) {
 }
 
 async function gemini(q, k) {
-  const j = await json('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+  const j = await json('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent', {
     method: 'POST', headers: { 'x-goog-api-key': k, 'content-type': 'application/json' },
     body: JSON.stringify({ systemInstruction: { parts: [{ text: CONSIGNE }] }, contents: [{ parts: [{ text: q }] }], tools: [{ google_search: {} }] }),
   });
