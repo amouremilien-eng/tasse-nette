@@ -130,6 +130,13 @@ tr.sc[aria-selected=true] td{background:#fbf0e1}tr.sc[aria-selected=true] td:fir
 .vrai{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:12.5px;color:var(--soft);background:#fffdf8}
 .vrai h3{font-size:14.5px;color:var(--ink);margin-bottom:4px}.vrai ol{margin:6px 0 0;padding-left:18px}.vrai li{margin:2px 0}
 
+.flux{display:grid;gap:2px;max-height:360px;overflow:auto}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-bottom:1px solid var(--line2);font-size:12.5px;text-decoration:none}
+.it b{font-weight:600;overflow:hidden;text-overflow:ellipsis}.it small{grid-column:1/-1;color:var(--soft);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it time{color:var(--faint);font-size:11.5px;white-space:nowrap}
+a.it:hover b{color:var(--crema-t)}
+.pastille{font-size:10.5px;border-radius:5px;padding:1px 6px;background:var(--line2);color:var(--soft);margin-right:6px;font-weight:600}.pastille.r{background:var(--terra-l);color:var(--terra)}.pastille.v{background:var(--sage-l);color:var(--sage)}
+.attente{color:var(--faint);font-size:12.5px;padding:10px 0}.attente code{background:var(--line2);border-radius:5px;padding:1px 5px;font-size:11.5px;color:var(--ink)}
+.onglets{margin-left:auto;display:flex;gap:2px;background:var(--line2);border-radius:8px;padding:2px}.onglets button{border:0;background:none;font-size:11.5px;padding:3px 9px;border-radius:6px;color:var(--soft)}.onglets button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:600}
 @media (max-width:1180px){.grille{grid-template-columns:1fr}.pan{position:static;grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.k:nth-child(4){border-left:0}.k:nth-child(n+4){border-top:1px solid var(--line)}}
 @media (max-width:820px){
   .app{grid-template-columns:1fr;padding:0;gap:0}
@@ -150,6 +157,7 @@ tr.sc[aria-selected=true] td{background:#fbf0e1}tr.sc[aria-selected=true] td:fir
   <button class="nav" data-vue="sources"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Sources citées</button>
   <button class="nav" data-vue="essai"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5z"/></svg>Tester une question</button>
   <h4>Tendances du métier</h4>
+  <button class="nav" data-vue="signaux"><svg viewBox="0 0 24 24"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg>Signaux du terrain<em>en direct</em></button>
   <button class="nav" data-vue="recherches"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Recherches<em>12</em></button>
   <button class="nav" data-vue="boissons"><svg viewBox="0 0 24 24"><path d="M5 8h12v5a6 6 0 0 1-12 0V8zM17 10h2a2 2 0 0 1 0 4h-2M8 3v2M11 3v2M14 3v2"/></svg>Boissons et prix<em>10</em></button>
   <button class="nav" data-vue="cours"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8M15 7h5v5"/></svg>Cours des matières</button>
@@ -208,6 +216,33 @@ tr.sc[aria-selected=true] td{background:#fbf0e1}tr.sc[aria-selected=true] td:fir
       </form>
       <div class="vide" id="vide">Les réponses s’afficheront ici, IA par IA.</div>
       <div class="res" id="res"></div>
+    </div>
+  </section>
+
+  <!-- ===== Signaux du terrain (vraies données) ===== -->
+  <section id="v-signaux" data-v hidden>
+    <div class="tete"><div><h1>Signaux du terrain</h1><p>Vraies données, relevées en direct dans les sources publiques. Ce qui bouge chez les cafés avant que ça se voie.</p></div></div>
+    <div class="kpis" id="kSig" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+    <div class="deux">
+      <div class="carte"><div class="ct"><h2>Nouveaux cafés</h2><span class="sous">Créations au Bodacc, 60 derniers jours</span></div><div class="flux" id="sCrea"></div></div>
+      <div class="carte"><div class="ct"><h2>À reprendre ou en difficulté</h2><span class="sous">Ventes de fonds et procédures, 60 jours</span></div><div class="flux" id="sDiff"></div></div>
+    </div>
+    <div class="deux">
+      <div class="carte"><div class="ct"><h2>La presse</h2><div class="onglets" id="ongPresse"><button data-p="metier" aria-pressed="true">Métier</button><button data-p="concurrents">Concurrents</button><button data-p="prix">Prix du café</button></div></div><div class="flux" id="sPresse"></div></div>
+      <div class="carte"><div class="ct"><h2>Cafés actifs par département</h2><span class="sous">Sirene, code 56.30Z</span></div><div id="sDept"></div></div>
+    </div>
+    <div class="carte" style="margin-bottom:16px"><div class="ct"><h2>La météo de la semaine</h2><span class="sous">Température max · au-dessus de 22° le cold brew et le glacé décollent</span></div><div class="defil"><table id="sMeteo" class="heat"></table></div></div>
+    <div class="deux">
+      <div class="carte"><div class="ct"><h2>Ce dont parlent les baristas</h2><span class="sous">Reddit, top de la semaine</span></div><div class="flux" id="sReddit"></div></div>
+      <div class="carte"><div class="ct"><h2>Vidéos qui montent</h2><span class="sous">YouTube France, 30 jours</span></div><div class="flux" id="sYt"></div></div>
+    </div>
+    <div class="deux">
+      <div class="carte"><div class="ct"><h2>Pubs des concurrents</h2><span class="sous">Bibliothèque publicitaire Meta, pubs actives</span></div><div class="flux" id="sPubs"></div></div>
+      <div class="carte"><div class="ct"><h2>Cafés qui recrutent</h2><span class="sous">Offres « barista », France Travail, 7 jours</span></div><div class="flux" id="sEmploi"></div></div>
+    </div>
+    <div class="deux">
+      <div class="carte"><div class="ct"><h2>Cafés les plus suivis</h2><select id="villeP" class="btn" style="margin-left:auto"><option>Tours</option><option>Nevers</option><option>Bourges</option><option>Paris</option><option>Lyon</option><option>Bordeaux</option><option>Nantes</option><option>Toulouse</option><option>Marseille</option></select></div><div class="flux" id="sPlaces"></div></div>
+      <div class="carte"><div class="ct"><h2>Ce que tapent les gens pour nous trouver</h2><span class="sous">Search Console, 28 jours</span></div><div class="flux" id="sSc"></div></div>
     </div>
   </section>
 
@@ -368,11 +403,11 @@ function sources() {
 }
 
 function fil() {
-  const noms = { position: 'Position dans les IA', sources: 'Sources citées', essai: 'Tester une question', recherches: 'Recherches', boissons: 'Boissons et prix', cours: 'Cours des matières', donnees: 'Sources de données' };
+  const noms = { position: 'Position dans les IA', sources: 'Sources citées', essai: 'Tester une question', recherches: 'Recherches', boissons: 'Boissons et prix', cours: 'Cours des matières', donnees: 'Sources de données', signaux: 'Signaux du terrain' };
   const parMarche = ['position', 'sources'].includes(VUE);
   $('#fil').innerHTML = `<b style="font-weight:600">☕ Tasse Nette</b><span>›</span>${parMarche ? esc(MARCHES[M].titre) + '<span>›</span>' : ''}<b>${noms[VUE]}</b>`;
   $('.chips').hidden = !parMarche;
-  $('#note').hidden = VUE === 'cours' || VUE === 'donnees';
+  $('#note').hidden = ['cours', 'donnees', 'signaux'].includes(VUE);
   $('#noteTxt').textContent = VUE === 'recherches' ? 'Courbes de démonstration. Google Trends n’a pas d’API publique : on les relèvera chaque semaine depuis le navigateur.' : VUE === 'boissons' ? 'Prix médians fictifs tant que la base Tasse Nette compte moins de 5 cafés par zone.' : 'Elles montrent la forme du tableau. Les vraies mesures arrivent dès qu’une IA est reliée (voir « Tester une question »).';
 }
 
@@ -381,7 +416,7 @@ function aller(v, push = true) {
   $$('.nav[data-vue]').forEach((b) => b.setAttribute('aria-current', b.dataset.vue === v));
   $$('.nav[data-marche]').forEach((b) => b.setAttribute('aria-current', ['position', 'sources'].includes(v) && b.dataset.marche === M));
   if (push) history.replaceState(null, '', '#' + v + (['position', 'sources'].includes(v) ? '-' + M : ''));
-  fil(); if (v === 'cours') cours(); if (v === 'essai') preparerEssai();
+  fil(); if (v === 'cours') cours(); if (v === 'signaux') signaux(); if (v === 'essai') preparerEssai();
   scrollTo(0, 0);
 }
 const depart = () => MARCHES[M].q.findIndex((q) => q[0] === MARCHES[M].detail.pour);
@@ -488,25 +523,25 @@ const DONNEES = [
   ['IA', 'Google AI Overviews / AI Mode', 'Les réponses IA en haut de Google', 'La porte d’entrée n°1 des recherches locales', 'Chaque semaine', 'Via SerpApi, ≈ 50 €/mois', 2],
   ['IA', 'Questions tapées par les vrais utilisateurs', 'Privées chez OpenAI, Google, etc.', '—', '—', '—', 3],
   ['Recherche', 'Google Trends', 'Intérêt pour matcha, cold brew, pistache… par région', 'Une boisson monte sur Google 3 à 6 mois avant d’arriver sur les cartes', 'Chaque semaine', 'Gratuit (pas d’API, relevé depuis le navigateur)', 2],
-  ['Recherche', 'Google Search Console', 'Les mots tapés pour arriver sur tassenette.fr', 'Les vraies questions des gérants', 'Chaque jour', 'Gratuit', 2],
+  ['Recherche', 'Google Search Console', 'Les mots tapés pour arriver sur tassenette.fr', 'Les vraies questions des gérants', 'Chaque jour', 'Gratuit', 1],
   ['Recherche', 'Google Analytics 4 + Vercel', 'Visites, pages, parcours jusqu’à l’inscription', 'Ce qui intéresse vraiment les cafés', 'En direct', 'Gratuit', 0],
-  ['Cafés', 'Insee Sirene (NAF 56.30Z)', 'Chaque café qui ouvre ou ferme, avec sa date et son adresse', 'Contacter un nouveau café dans la semaine de son ouverture', 'Chaque jour', 'Gratuit (API ouverte)', 2],
-  ['Cafés', 'Bodacc', 'Ventes de fonds, redressements, liquidations', 'Repérer les cafés en difficulté ou qui changent de main', 'Chaque jour', 'Gratuit (API ouverte)', 2],
-  ['Cafés', 'Google Places (API officielle)', 'Notes, nombre d’avis, horaires, nouveaux lieux', 'Mesurer la montée d’un café avant qu’il soit connu', 'Chaque semaine', '≈ 0 à 30 €/mois (crédit gratuit)', 2],
+  ['Cafés', 'Insee Sirene (NAF 56.30Z)', 'Nombre de cafés actifs par département', 'Contacter un nouveau café dans la semaine de son ouverture', 'Chaque jour', 'Gratuit (API ouverte)', 0],
+  ['Cafés', 'Bodacc', 'Créations, ventes de fonds, redressements, liquidations', 'Contacter un nouveau café dès son ouverture, repérer ceux qui changent de main', 'Chaque jour', 'Gratuit (API ouverte)', 0],
+  ['Cafés', 'Google Places (API officielle)', 'Notes, nombre d’avis, horaires, nouveaux lieux', 'Mesurer la montée d’un café avant qu’il soit connu', 'Chaque semaine', '≈ 0 à 30 €/mois (crédit gratuit)', 1],
   ['Cafés', 'OpenStreetMap', 'Carte de tous les cafés de France, gratuite', 'Base de prospection complète par ville', 'Chaque mois', 'Gratuit', 2],
-  ['Cafés', 'France Travail (offres d’emploi)', 'Cafés qui recrutent des baristas', 'Signal de croissance ou d’ouverture prochaine', 'Chaque jour', 'Gratuit (API ouverte)', 2],
+  ['Cafés', 'France Travail (offres d’emploi)', 'Cafés qui recrutent des baristas', 'Signal de croissance ou d’ouverture prochaine', 'Chaque jour', 'Gratuit (API ouverte)', 1],
   ['Prix', 'Cours ICE arabica, cacao, sucre (FRED)', 'Cours à terme chaque semaine', 'Prévenir les cafés d’une hausse 2 à 3 mois avant leurs fournisseurs', 'Chaque semaine', 'Gratuit', 0],
   ['Prix', 'Eurostat / Insee (lait, papier, prix en café)', 'Prix de production et prix au comptoir', 'Savoir si les prix des cafés suivent les coûts', 'Chaque mois', 'Gratuit', 0],
   ['Prix', 'Catalogues de torréfacteurs et grossistes', 'Prix affichés des grains, laits végétaux, gobelets', 'Voir les hausses fournisseurs dès qu’elles sont en ligne', 'Chaque lundi', 'Gratuit (robot déjà en place)', 0],
   ['Prix', 'Factures et caisses des cafés (SumUp…)', 'Vrais prix d’achat et vraies ventes par boisson', 'La donnée que personne d’autre n’a', 'Chaque jour', 'Gratuit, avec l’accord du café', 1],
-  ['Concurrents', 'Bibliothèque publicitaire Meta', 'Toutes les pubs d’Inpulse, Koust, Zelty… et leurs textes', 'Voir leurs messages et leurs tests avant qu’ils marchent', 'Chaque semaine', 'Gratuit (API officielle)', 2],
+  ['Concurrents', 'Bibliothèque publicitaire Meta', 'Toutes les pubs d’Inpulse, Koust, Zelty… et leurs textes', 'Voir leurs messages et leurs tests avant qu’ils marchent', 'Chaque semaine', 'Gratuit (API officielle)', 1],
   ['Concurrents', 'Sites et prix des concurrents', 'Nouvelles fonctions, changements de prix', 'Réagir le jour même', 'Chaque semaine', 'Gratuit (pages publiques)', 2],
   ['Concurrents', 'INPI (marques déposées)', 'Nouvelles marques « café », « coffee », « barista »', 'Connaître un lancement avant son ouverture', 'Chaque mois', 'Gratuit (données ouvertes)', 2],
-  ['Social', 'YouTube Data API', 'Vidéos et vues sur les boissons, l’ouverture d’un café', 'Les formats qui montent chez les jeunes gérants', 'Chaque semaine', 'Gratuit', 2],
-  ['Social', 'Reddit (r/barista, r/cafe…)', 'Questions et plaintes des baristas et gérants', 'Les problèmes à résoudre avant les autres', 'Chaque semaine', 'Gratuit (API limitée)', 2],
+  ['Social', 'YouTube Data API', 'Vidéos et vues sur les boissons, l’ouverture d’un café', 'Les formats qui montent chez les jeunes gérants', 'Chaque semaine', 'Gratuit', 1],
+  ['Social', 'Reddit (r/barista, r/cafe…)', 'Questions et plaintes des baristas et gérants', 'Les problèmes à résoudre avant les autres', 'Chaque semaine', 'Gratuit (API limitée)', 0],
   ['Social', 'Instagram et TikTok (hashtags)', 'Boissons et cafés qui buzzent', 'Le signal le plus précoce sur les boissons', 'Chaque semaine', 'Accès officiel très limité ; Apify ≈ 30 €/mois', 2],
-  ['Social', 'Presse métier (flux RSS)', 'L’Hôtellerie Restauration, Néorestauration, Snacking…', 'Ouvertures, levées de fonds, tendances', 'Chaque jour', 'Gratuit', 2],
-  ['Contexte', 'Météo (Open-Meteo)', 'Température et pluie par ville', 'Expliquer les ventes (cold brew quand il fait chaud)', 'Chaque jour', 'Gratuit', 2],
+  ['Social', 'Presse (Google Actualités)', 'Articles sur les coffee shops, les concurrents, le prix du café', 'Ouvertures, levées de fonds, tendances', 'Chaque jour', 'Gratuit', 0],
+  ['Contexte', 'Météo (Open-Meteo)', 'Température et pluie par ville', 'Expliquer les ventes (cold brew quand il fait chaud)', 'Chaque jour', 'Gratuit', 0],
   ['Contexte', 'Enedis (Linky)', 'Consommation électrique au pas de 30 min', 'Le coût d’électricité par tasse', 'Chaque jour', 'Gratuit, avec l’accord du café', 1],
   ['Contexte', 'Réponses aux mails de prospection (Gmail)', 'Qui répond, objections, intérêts', 'Ajuster l’offre au fil des réponses', 'Deux fois par jour', 'Gratuit', 0],
 ];
@@ -514,18 +549,65 @@ const ETATS = [['Reliée', 'yes'], ['Prête, clé à poser', 'na'], ['À branche
 function donnees() {
   const n = (e) => DONNEES.filter((d) => d[6] === e).length;
   $('#nbSrc').textContent = DONNEES.length;
-  $('#kpiSrc').innerHTML = [['Nouvelles sources externes', n(1) + n(2), 'En plus de ce qu’on a déjà'], ['Prêtes', n(1), 'Il manque une clé ou un accord'], ['À brancher', n(2), 'La plupart gratuites'], ['Déjà en place', n(0), 'En bas de la liste']].map(([a, b, c]) => `<div class="k"><span>${a}</span><b>${b}</b><p>${c}</p></div>`).join('');
+  $('#kpiSrc').innerHTML = [['Sources repérées', DONNEES.length - 1, 'Hors questions privées des IA'], ['Prêtes', n(1), 'Il manque une clé ou un accord'], ['À brancher', n(2), 'La plupart gratuites'], ['Reliées', n(0), 'Elles tournent déjà']].map(([a, b, c]) => `<div class="k"><span>${a}</span><b>${b}</b><p>${c}</p></div>`).join('');
   let fam = '';
-  const liste = DONNEES.filter((d) => d[6] !== 0).concat(DONNEES.filter((d) => d[6] === 0).map((d) => ['Déjà en place', ...d.slice(1)]));
+  const liste = DONNEES.filter((d) => d[6] !== 0).concat(DONNEES.filter((d) => d[6] === 0).map((d) => ['Reliées', ...d.slice(1)]));
   $('#tabD').innerHTML = `<thead><tr><th>Source</th><th>Ce qu’elle donne</th><th>L’avance gagnée</th><th>Rythme</th><th>Coût</th><th>État</th></tr></thead><tbody>` + liste.map((d) => {
     const g = d[0] !== fam ? `<tr class="groupe"><td colspan="6"><b style="color:var(--ink)">${(fam = d[0])}</b></td></tr>` : '';
     return g + `<tr${d[6] === 3 ? ' style="opacity:.55"' : ''}><td><b>${esc(d[1])}</b></td><td>${esc(d[2])}</td><td style="color:var(--soft)">${esc(d[3])}</td><td style="white-space:nowrap">${esc(d[4])}</td><td style="color:var(--soft)">${esc(d[5])}</td><td><span class="etat ${ETATS[d[6]][1]}" style="white-space:nowrap">${ETATS[d[6]][0]}</span></td></tr>`;
   }).join('') + '</tbody>';
 }
 
+// ---------- Signaux du terrain (vraies données via /api/signaux) ----------
+const dfr = (d) => d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '';
+const attente = (el, t) => ($(el).innerHTML = `<div class="attente">${t}</div>`);
+const CLES = { youtube: '<code>YOUTUBE_API_KEY</code>', pubs: '<code>META_ADS_TOKEN</code>', emploi: '<code>FT_CLIENT_ID</code> et <code>FT_CLIENT_SECRET</code>', places: '<code>GOOGLE_PLACES_KEY</code>', recherches: 'l’accès du compte de service dans Search Console' };
+async function sig(s, extra = '') {
+  const r = await fetch('/api/signaux?s=' + s + extra, { headers: { 'x-cle': lireCle() } });
+  if (r.status === 503) throw { cle: CLES[s] || 'le mot de passe d’équipe' };
+  if (r.status === 401) throw { msg: 'Mot de passe d’équipe à saisir dans « Tester une question ».' };
+  if (!r.ok) throw { msg: 'Source momentanément indisponible.' };
+  return r.json();
+}
+const echec = (el) => (e) => attente(el, e.cle ? `À relier : ajouter ${e.cle} dans Vercel.` : e.msg || 'Source momentanément indisponible.');
+const item = (titre, droite, sous, lien) => `<${lien ? `a href="${esc(lien)}" target="_blank" rel="noopener"` : 'div'} class="it"><b>${titre}</b><time>${droite}</time>${sous ? `<small>${sous}</small>` : ''}</${lien ? 'a' : 'div'}>`;
+let SIG = false, PRESSE = null;
+function signaux() {
+  if (SIG) return; SIG = true;
+  const k = { crea: '…', ventes: '…', diff: '…', presse: '…' };
+  const kp = () => ($('#kSig').innerHTML = [['Nouveaux cafés', k.crea, 'Créations publiées au Bodacc, 60 jours'], ['Fonds à vendre', k.ventes, 'Cafés qui changent de main'], ['En difficulté', k.diff, 'Redressements et liquidations'], ['Articles de la semaine', k.presse, 'Presse sur les coffee shops']].map(([a, b, c]) => `<div class="k"><span>${a}</span><b>${b}</b><p>${c}</p></div>`).join(''));
+  kp(); ['#sCrea', '#sDiff', '#sPresse', '#sDept', '#sReddit', '#sYt', '#sPubs', '#sEmploi', '#sPlaces', '#sSc'].forEach((el) => attente(el, 'Chargement…'));
+  sig('bodacc').then((j) => {
+    k.crea = j.creations.total; k.ventes = j.ventes.total; k.diff = j.difficultes.total; kp();
+    $('#sCrea').innerHTML = j.creations.lignes.map((l) => item(esc(l.nom || '—'), dfr(l.date), `${esc(l.ville || '')} ${esc(l.cp || '')} · ${esc(l.activite)}`)).join('') || '<div class="attente">Aucune création trouvée.</div>';
+    $('#sDiff').innerHTML = [...j.ventes.lignes.map((l) => ['v', l]), ...j.difficultes.lignes.map((l) => ['r', l])].sort((a, b) => (b[1].date > a[1].date ? 1 : -1))
+      .map(([t, l]) => item(`<span class="pastille ${t === 'r' ? 'r' : ''}">${t === 'r' ? 'Procédure' : 'Vente'}</span>${esc(l.nom || '—')}`, dfr(l.date), `${esc(l.ville || '')} · ${esc(l.quoi || l.activite)}`)).join('') || '<div class="attente">Rien sur la période.</div>';
+  }).catch((e) => { echec('#sCrea')(e); echec('#sDiff')(e); k.crea = k.ventes = k.diff = '—'; kp(); });
+  sig('presse').then((j) => { PRESSE = j; k.presse = (j.metier || []).length; kp(); presse('metier'); }).catch((e) => { echec('#sPresse')(e); k.presse = '—'; kp(); });
+  sig('entreprises').then((j) => { const mx = Math.max(...j.lignes.map((l) => l.actifs || 0));
+    $('#sDept').innerHTML = j.lignes.map((l) => `<div class="rang" style="grid-template-columns:minmax(0,1fr) 90px 60px"><span class="n">${esc(l.nom)} <span style="color:var(--faint)">${l.dept}</span></span><div class="b"><i style="width:${(l.actifs || 0) / mx * 100}%"></i></div><span class="v">${l.actifs == null ? '—' : l.actifs.toLocaleString('fr-FR')}</span></div>`).join(''); }).catch(echec('#sDept'));
+  sig('meteo').then((j) => {
+    const js = j.lignes[0].jours;
+    $('#sMeteo').innerHTML = `<thead><tr><th>Ville</th>${js.map((d) => `<th style="text-align:center">${new Date(d).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' })}</th>`).join('')}</tr></thead><tbody>` +
+      j.lignes.map((v) => `<tr><td><b>${esc(v.ville)}</b></td>${v.tmax.map((t, i) => `<td class="h" style="background:${t >= 22 ? 'rgba(180,112,44,.75)' : t >= 15 ? 'rgba(211,154,92,.35)' : 'rgba(120,140,150,.14)'};color:${t >= 22 ? '#fffaf1' : 'var(--ink)'}">${Math.round(t)}°${v.pluie[i] >= 2 ? ' ☂' : ''}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  }).catch((e) => attente('#sMeteo', 'Météo momentanément indisponible.'));
+  sig('reddit').then((j) => { $('#sReddit').innerHTML = j.lignes.map((l) => item(esc(l.titre), '▲ ' + l.score, `r/${l.sub} · ${l.coms} commentaires`, l.lien)).join('') || '<div class="attente">Reddit ne répond pas aux serveurs pour l’instant.</div>'; }).catch(echec('#sReddit'));
+  sig('youtube').then((j) => { $('#sYt').innerHTML = j.lignes.map((l) => item(esc(l.titre), dfr(l.date), `${esc(l.terme)} · ${esc(l.chaine)}`, l.lien)).join(''); }).catch(echec('#sYt'));
+  sig('pubs').then((j) => { $('#sPubs').innerHTML = j.lignes.map((c) => item(esc(c.concurrent), c.actives == null ? '—' : c.actives + ' pub' + (c.actives > 1 ? 's' : ''), c.pubs[0] ? esc(c.pubs[0].texte) : 'Aucune pub active', c.pubs[0] && c.pubs[0].lien)).join(''); }).catch(echec('#sPubs'));
+  sig('emploi').then((j) => { $('#sEmploi').innerHTML = j.lignes.map((l) => item(esc(l.titre), dfr(l.date), `${esc(l.employeur)} · ${esc(l.lieu)}`, l.lien)).join('') || '<div class="attente">Aucune offre cette semaine.</div>'; }).catch(echec('#sEmploi'));
+  const pl = () => sig('places', '&ville=' + encodeURIComponent($('#villeP').value)).then((j) => { $('#sPlaces').innerHTML = j.lignes.map((l) => item(esc(l.nom), `★ ${l.note || '—'} · ${(l.avis || 0).toLocaleString('fr-FR')} avis`, esc(l.adresse || ''), l.lien)).join(''); }).catch(echec('#sPlaces'));
+  pl(); $('#villeP').onchange = pl;
+  sig('recherches').then((j) => { $('#sSc').innerHTML = j.lignes.map((l) => item(esc(l.requete), `${l.clics} clics · ${l.impressions} vues`, 'Position moyenne ' + l.position)).join('') || '<div class="attente">Pas encore de recherches enregistrées.</div>'; }).catch(echec('#sSc'));
+}
+function presse(k) {
+  $$('#ongPresse button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.p === k));
+  $('#sPresse').innerHTML = (PRESSE && PRESSE[k] || []).map((a) => item(esc(a.titre), dfr(a.date), esc(a.source), a.lien)).join('') || '<div class="attente">Aucun article.</div>';
+}
+$('#ongPresse').onclick = (e) => { const b = e.target.closest('button'); if (b && PRESSE) presse(b.dataset.p); };
+
 // ---------- Démarrage ----------
 recherches(); boissons(); donnees();
-const h = location.hash.slice(1).split('-'), vues = ['position', 'sources', 'essai', 'recherches', 'boissons', 'cours', 'donnees'];
+const h = location.hash.slice(1).split('-'), vues = ['position', 'sources', 'essai', 'recherches', 'boissons', 'cours', 'donnees', 'signaux'];
 if (MARCHES[h[1]]) M = h[1];
 SEL = depart(); kpis(); tableau(); detail(); ou(); sources();
 aller(vues.includes(h[0]) ? h[0] : 'position', false);
