@@ -16,6 +16,7 @@
 <script src="/assets/vendor/supabase-js-2.45.4/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"></script>
 <script src="/assets/compte.js"></script>
 <script src="/assets/suivi.js"></script>
+<script src="/assets/moteur.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -238,8 +239,13 @@ function detail(ligne) { const i = +ligne.dataset.i, b = B[i], ouvert = ligne.ne
 function calculer() {
  const pc = num($('pc').value), pl = num($('pl').value), pg = num($('pg').value), emp = num($('emp').value), tj = Math.max(1, num($('tj').value) || 1);
  const elec = num($('mach').value) * num($('kwh').value) / tj;
- const L = B.filter((b) => b.on && b.prix > 0).map((b) => { const mat = b.g * pc / 1000 + b.ml * pl / 1000 + b.autre + pg * emp, cout = mat + elec, ht = b.prix / TVA, marge = ht - cout;
-  return { ...b, cout, ht, marge, taux: ht ? marge / ht : 0, ratio: ht ? cout / ht : 1 }; });
+ // Coûts calculés par le moteur générique (assets/moteur.js), commun à tous les métiers.
+ const actives = B.filter((b) => b.on && b.prix > 0), res = TNMoteur.analyser({ tva: TVA - 1,
+  ingredients: { cafe: { prix: pc, par: 'kg' }, lait: { prix: pl, par: 'L' }, gobelet: { prix: pg, par: 'piece' } },
+  produits: actives.map((b, i) => ({ id: 'p' + i, nom: b.nom, prixTTC: b.prix, autre: b.autre, composants: [
+   { ingredient: 'cafe', quantite: b.g, unite: 'g' }, { ingredient: 'lait', quantite: b.ml, unite: 'ml' }, { ingredient: 'gobelet', quantite: 1, part: emp }] })),
+  partages: [{ nom: 'Électricité', montant: elec, repartition: 'volume', volume: 1 }] });
+ const L = actives.map((b, i) => { const r = res.produits[i]; return { ...b, cout: r.cout, ht: r.ht, marge: r.marge, taux: r.taux, ratio: r.ratio }; });
  $('f-nom').textContent = $('cafe').value.trim() || 'Votre café';
  $('t-elec').textContent = (elec * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' c';
  if (!L.length) { $('t-marge').textContent = '–'; $('t-taux').textContent = '–'; $('prio').innerHTML = '<li class="vide" style="display:block;border:0;background:none">Cochez au moins une boisson et indiquez son prix.</li>'; $('tab').innerHTML = ''; return hyp(pc, pl, pg, emp, elec); }

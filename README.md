@@ -39,3 +39,16 @@ Tableau de bord GA4 réservé à l'équipe (trafic + parcours visite → outil �
 - `SUPABASE_SECRET_KEY` : clé secrète Supabase, pour la liste des contacts (`api/contacts.js` : inscriptions cafés + demandes partenaires).
 
 Sans ces variables, la page affiche des données d'exemple. Ouvrir `/pilotage/` marque le navigateur comme interne : `assets/suivi.js` n'y charge plus GTM.
+
+## Moteur de coût par produit (`assets/moteur.js`)
+
+Calcul générique, valable pour tout commerce qui transforme ce qu'il vend (café, boulangerie, bar, glacier…) :
+coût complet = matière (recette × prix d'achat, pertes comprises) + coûts partagés répartis (électricité, personnel d'un créneau…),
+puis marge, prix conseillé et impact d'une hausse d'un prix d'achat.
+
+- `TNMoteur.analyser({ ingredients, produits, partages, ventes, tva })` : coût, marge et taux par produit, 3 conseils de prix.
+- `TNMoteur.impact(entree, 'cafe', 0.15)` : ce que coûte une hausse de 15 % du café, par produit et sur la période.
+- Coûts partagés répartis au volume ou au temps de préparation (`secondes`), pour le personnel par créneau.
+- Profils de démarrage : `assets/moteur/profils.json` (coffee shop, boulangerie, bar à cocktails).
+- La fiche de rentabilité (`/ma-fiche/`) l'utilise déjà, avec des résultats identiques à l'ancien calcul.
+- Tests : `node --test tests/*.test.js`.
