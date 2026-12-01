@@ -84,7 +84,9 @@ async function claude(q, k) {
 const plat = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘]/g, "'").toLowerCase();
 function analyser(texte, marques) {
   const t = plat(texte);
-  return marques.map((m) => ({ marque: m, pos: t.indexOf(plat(m)) })).filter((x) => x.pos >= 0)
+  // Mot entier seulement : « Lomi » ne doit pas être trouvé dans un autre mot.
+  const pos = (m) => { const r = new RegExp('(^|[^a-z0-9])' + plat(m).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z0-9])').exec(t); return r ? r.index + r[1].length : -1; };
+  return marques.map((m) => ({ marque: m, pos: pos(m) })).filter((x) => x.pos >= 0)
     .sort((a, b) => a.pos - b.pos).map((x, i) => ({ marque: x.marque, rang: i + 1 }));
 }
 const domaine = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return String(u).slice(0, 80); } };
