@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veille · Tasse Nette</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Même papier que le site : un carnet de comptoir, rangé comme un bon tableur. */
+:root{--bg:#f1e7d8;--side:#ede1cf;--paper:#fffaf1;--ink:#3a281d;--soft:#7b6757;--faint:#a8957f;--line:#eadcc8;--line2:#f2e8d9;--coffee:#6b4226;--crema:#d39a5c;--crema-t:#b4702c;--milk:#f6e6cf;--sage:#4f6e42;--sage-l:#e3ead9;--terra:#a75333;--terra-l:#f7e1d3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;letter-spacing:-.2px}
+.num,td,.k b{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.hand{font-family:Caveat,cursive;color:var(--terra);font-size:20px;line-height:1}
+
+/* Cadre : barre latérale + feuille */
+.app{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh;gap:10px;padding:10px}
+.side{background:var(--side);border-radius:16px;padding:14px 10px;display:flex;flex-direction:column;gap:2px;position:sticky;top:10px;height:calc(100vh - 20px);overflow:auto}
+.logo{display:flex;align-items:center;gap:9px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:12px;text-decoration:none}
+.logo img{width:22px;height:22px}.logo b{font:700 15px Fraunces,serif;color:var(--coffee)}.logo small{margin-left:auto;color:var(--faint);font-size:11px}
+.side h4{margin:14px 10px 4px;font:500 11.5px Inter,sans-serif;color:var(--faint)}
+.nav{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;padding:6px 10px;border-radius:8px;color:var(--soft);text-align:left;font-size:13px;text-decoration:none}
+.nav svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover{background:#fffaf180;color:var(--ink)}
+.nav[aria-current=true]{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 1px 0 var(--line)}
+.nav em{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--faint)}
+.side .bas{margin-top:auto;padding:10px;border-top:1px solid var(--line);display:flex;gap:9px;align-items:center;font-size:12.5px}
+.side .bas i{width:28px;height:28px;border-radius:50%;background:var(--coffee);color:var(--paper);display:grid;place-items:center;font:700 12px Fraunces,serif;font-style:normal}
+.side .bas small{display:block;color:var(--faint);font-size:11.5px}
+
+.feuille{background:var(--paper);border-radius:16px;border:1px solid var(--line);min-width:0;padding:0 26px 30px}
+.barre{display:flex;align-items:center;gap:8px;min-height:52px;border-bottom:1px solid var(--line2);margin:0 -26px 20px;padding:0 26px;flex-wrap:wrap}
+.fil{display:flex;gap:7px;align-items:center;color:var(--soft);font-size:12.5px;flex-wrap:wrap}.fil b{color:var(--ink);font-weight:500}.fil span{color:var(--faint)}
+.chips{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:4px 10px;font-size:12px;color:var(--soft);display:inline-flex;align-items:center;gap:6px}
+.chip b{color:var(--ink);font-weight:600}
+.tete{display:flex;align-items:flex-end;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.tete h1{font-size:25px}.tete p{margin:3px 0 0;color:var(--soft);font-size:12.5px}.tete p .m{color:var(--crema-t);font-weight:600}
+.actions{margin-left:auto;display:flex;gap:8px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.btn.noir{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn:hover{border-color:var(--crema)}
+.note{font-size:12.5px;background:var(--milk);color:var(--coffee);border-radius:10px;padding:8px 12px;margin-bottom:16px;display:flex;gap:8px;align-items:center}
+.note b{font-weight:600}
+
+/* Indicateurs */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.k{padding:12px 14px;border-left:1px solid var(--line)}.k:first-child{border-left:0}
+.k span{font-size:12px;color:var(--soft)}
+.k b{display:flex;align-items:baseline;gap:7px;font:700 25px Fraunces,serif;margin:3px 0 2px}
+.k b small{font:600 11.5px Inter,sans-serif}.k b small.up{color:var(--sage)}.k b small.down{color:var(--terra)}
+.k b.alerte{color:var(--terra)}.k b em{font:500 12px Inter,sans-serif;color:var(--soft);font-style:normal}
+.k p{margin:0;font-size:11.5px;color:var(--faint)}
+
+/* Tableau principal + panneau */
+.grille{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
+.carte{border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0;background:var(--paper)}
+.carte h2{font-size:15.5px}.carte .sous{color:var(--soft);font-size:12px}
+.ct{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}.ct .droite{margin-left:auto;color:var(--faint);font-size:11.5px}
+.defil{overflow-x:auto;margin:0 -16px;padding:0 16px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{font-weight:500;color:var(--faint);text-align:left;padding:6px 6px;border-bottom:1px solid var(--line2);white-space:nowrap;font-size:11.5px}
+td{padding:7px 4px;border-bottom:1px solid var(--line2);vertical-align:middle}
+th.r,td.r{text-align:right}
+.groupe td{color:var(--soft);font-size:11.5px;padding:8px 6px;background:#fbf4e8}
+.groupe i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.groupe .att{color:var(--crema-t);font-weight:600}.groupe .ok{color:var(--sage);font-weight:600}
+tr.sc{cursor:pointer}tr.sc:hover td{background:#fcf6ec}
+tr.sc[aria-selected=true] td{background:#fbf0e1}tr.sc[aria-selected=true] td:first-child{box-shadow:inset 3px 0 0 var(--coffee)}
+.qn{font-weight:600;min-width:150px}.qn small{display:block;font-weight:400;color:var(--faint);font-size:11px}
+.m5{min-width:84px;padding:3px 6px;border-radius:7px}
+.m5 .l{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}.m5 .l span{color:var(--soft)}
+.m5 .b{height:3px;background:var(--line2);border-radius:2px;margin-top:4px}.m5 .b i{display:block;height:100%;background:#c9b49b;border-radius:2px}
+.m5.moi{background:var(--terra-l)}.m5.moi .l{color:var(--terra);font-weight:600}.m5.moi .b i{background:var(--crema-t)}
+.vous b{display:block;font-size:13.5px}.vous small{color:var(--faint);font-size:11px}.vous.lead small{color:var(--sage)}
+.fant b{display:block;color:var(--terra)}.fant small{color:var(--faint);font-size:11px}
+.pied{margin-top:10px;color:var(--soft);font-size:11.5px}.pied b{color:var(--ink)}
+
+/* Panneau détail */
+.pan{display:grid;gap:14px;position:sticky;top:10px}
+.pan .ct{margin-bottom:4px}.badge{margin-left:auto;font-size:11px;font-weight:600;color:var(--terra);background:var(--terra-l);border-radius:6px;padding:2px 7px;white-space:nowrap}.badge.ok{color:var(--sage);background:var(--sage-l)}
+.etapes{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0 6px}.etapes i{height:3px;border-radius:2px;background:var(--line)}.etapes i.f{background:var(--ink)}.etapes i.c{background:var(--crema)}
+.etl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint);margin-bottom:10px}.etl b{color:var(--ink);font-weight:600}
+.rep{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px}
+.rep .h{display:flex;justify-content:space-between;color:var(--faint);font-size:11.5px;margin-bottom:6px}
+.rep q{display:block;font-weight:600;quotes:none;margin-bottom:4px}
+.rep p{margin:0;color:var(--soft)}.rep p u{text-decoration-color:var(--crema);text-underline-offset:2px;color:var(--ink)}
+.rep h5{margin:10px 0 4px;font:500 11.5px Inter,sans-serif;color:var(--faint)}
+.src{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:12px}.src span{color:var(--faint);font-size:11.5px;white-space:nowrap}.src.moi{background:var(--terra-l);margin:0 -6px;padding:3px 6px;border-radius:6px}.src.moi span{color:var(--terra)}
+.cause{font-size:12px;color:var(--soft);margin:10px 0}.cause b{color:var(--faint);font-weight:500;margin-right:8px}
+.reco{border:1px solid var(--crema);border-radius:10px;padding:10px 12px;font-size:12.5px;background:#fffdf8}
+.reco .t{color:var(--crema-t);font-weight:600;font-size:11.5px;margin-bottom:4px}
+.reco .who{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:11.5px;color:var(--soft)}.reco .who i{width:20px;height:20px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font:700 10px Inter;font-style:normal}.reco .who span{margin-left:auto}
+.boutons{display:flex;gap:8px;margin-top:10px}
+.rang{display:grid;grid-template-columns:minmax(0,1fr) 56px 34px 44px;gap:8px;align-items:center;font-size:12px;padding:4px 0}
+.rang .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rang .p{color:var(--soft)}.rang .p b{color:var(--crema-t)}
+.rang .b{height:4px;background:var(--line2);border-radius:2px}.rang .b i{display:block;height:100%;background:var(--crema-t);border-radius:2px}
+.rang .v{text-align:right}
+.sep{height:1px;background:var(--line2);margin:6px 0}
+
+/* Sources */
+.typ{font-size:11px;border-radius:6px;padding:2px 7px;background:var(--line2);color:var(--soft);white-space:nowrap}
+.etat{font-size:11.5px;font-weight:600}.etat.no{color:var(--terra)}.etat.yes{color:var(--sage)}.etat.na{color:var(--faint);font-weight:400}
+
+/* Tendances */
+.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+.tu{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tu .h{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:600}.tu .h small{font-weight:600}
+.tu b{display:block;font:700 22px Fraunces,serif;margin-top:2px}.tu b em{font:500 11.5px Inter;color:var(--faint);font-style:normal}
+.tu svg{width:100%;height:46px;display:block;margin-top:6px}
+.up{color:var(--sage)}.down{color:var(--terra)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.courbe svg{width:100%;height:220px;display:block}
+.heat td.h{text-align:center;font-size:11.5px;border-radius:4px;border:2px solid var(--paper)}
+
+/* Tester une question */
+.essai textarea{width:100%;min-height:78px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:#fffdf8;resize:vertical}
+.essai .opts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.essai label{display:flex;gap:6px;align-items:center;font-size:12.5px}
+.essai input[type=text],.essai input[type=password]{border:1px solid var(--line);border-radius:9px;padding:7px 10px;font:inherit;background:#fffdf8;width:100%}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.res .rep p{white-space:pre-wrap;max-height:260px;overflow:auto;color:var(--ink)}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.tags span{font-size:11px;border-radius:6px;padding:2px 7px;background:var(--line2)}.tags span.moi{background:var(--terra-l);color:var(--terra);font-weight:600}
+.msg{font-size:12.5px;color:var(--terra);margin-top:8px}
+.vide{color:var(--soft);font-size:12.5px;padding:14px;border:1px dashed var(--line);border-radius:10px;margin-top:14px}
+.vrai{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:12.5px;color:var(--soft);background:#fffdf8}
+.vrai h3{font-size:14.5px;color:var(--ink);margin-bottom:4px}.vrai ol{margin:6px 0 0;padding-left:18px}.vrai li{margin:2px 0}
+
+@media (max-width:1180px){.grille{grid-template-columns:1fr}.pan{position:static;grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.k:nth-child(4){border-left:0}.k:nth-child(n+4){border-top:1px solid var(--line)}}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr;padding:0;gap:0}
+  .side{position:static;height:auto;border-radius:0;flex-direction:row;overflow-x:auto;padding:8px 16px;gap:4px;align-items:center}
+  .side h4,.side .bas,.logo small,.nav em{display:none}.logo{margin:0 6px 0 0;flex:none}.nav{white-space:nowrap;width:auto;flex:none}
+  .feuille{border-radius:0;border:0;padding:0 16px 24px}.barre{margin:0 -16px 16px;padding:8px 16px}
+  .chips{margin-left:0}.kpis{grid-template-columns:1fr 1fr}.k{border-left:0;border-top:1px solid var(--line)}.k:nth-child(-n+2){border-top:0}.k:nth-child(even){border-left:1px solid var(--line)}
+  .pan,.deux{grid-template-columns:1fr}.actions{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Menu">
+  <a class="logo" href="/"><img src="/favicon.svg" alt=""><b>Tasse Nette</b><small>Veille</small></a>
+  <h4>Visibilité dans les IA</h4>
+  <button class="nav" data-vue="position"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg>Position dans les IA</button>
+  <button class="nav" data-vue="sources"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Sources citées</button>
+  <button class="nav" data-vue="essai"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5z"/></svg>Tester une question</button>
+  <h4>Tendances du métier</h4>
+  <button class="nav" data-vue="recherches"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Recherches<em>12</em></button>
+  <button class="nav" data-vue="boissons"><svg viewBox="0 0 24 24"><path d="M5 8h12v5a6 6 0 0 1-12 0V8zM17 10h2a2 2 0 0 1 0 4h-2M8 3v2M11 3v2M14 3v2"/></svg>Boissons et prix<em>10</em></button>
+  <button class="nav" data-vue="cours"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8M15 7h5v5"/></svg>Cours des matières</button>
+  <button class="nav" data-vue="donnees"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>Sources de données<em id="nbSrc"></em></button>
+  <h4>Marchés suivis</h4>
+  <button class="nav" data-marche="outils"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15v-3M12 15V9M16 15v-5"/></svg>Outils pour cafés<em>10</em></button>
+  <button class="nav" data-marche="tours"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg>Coffee shops · Tours<em>8</em></button>
+  <div class="bas"><i>E</i><div>Emil<small>Tasse Nette</small></div></div>
+</nav>
+
+<main class="feuille">
+  <div class="barre">
+    <div class="fil" id="fil"></div>
+    <div class="chips"><span class="chip">◷ <b>30 derniers jours</b></span><span class="chip"><b id="nbIA">5</b> IA</span><span class="chip"><b id="nbZones">6</b> zones</span></div>
+  </div>
+  <div class="note" id="note"><b>Données d’exemple.</b><span id="noteTxt">Elles montrent la forme du tableau. Les vraies mesures arrivent dès qu’une IA est reliée (voir « Tester une question »).</span></div>
+
+  <!-- ===== Position dans les IA ===== -->
+  <section id="v-position" data-v>
+    <div class="tete"><div><h1>Position dans les IA</h1><p id="resume"></p></div>
+      <div class="actions"><button class="btn" id="export">⤓ Exporter</button><button class="btn noir" data-aller="essai">＋ Tester une question</button></div></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grille">
+      <div class="carte">
+        <div class="ct"><h2>Qui les IA citent, question par question</h2><span class="sous">Les 5 noms les plus cités et leur part des réponses</span><span class="droite">Trié par votre rang, du plus faible</span></div>
+        <div class="defil"><table id="tab"></table></div>
+        <div class="pied" id="pied"></div>
+      </div>
+      <div class="pan">
+        <div class="carte" id="detail"></div>
+        <div class="carte"><div class="ct"><h2>Où vous vous classez</h2><span class="droite">Zones et IA</span></div><div id="ou"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Sources ===== -->
+  <section id="v-sources" data-v hidden>
+    <div class="tete"><div><h1>Sources citées</h1><p>Les sites sur lesquels les IA s’appuient pour répondre. Être cité ici, c’est entrer dans la réponse.</p></div></div>
+    <div class="carte"><div class="defil"><table id="tabSrc"></table></div><div class="pied">« Vous cite » : la page parle de vous. Une source très citée qui ne vous nomme pas est la première porte à frapper.</div></div>
+  </section>
+
+  <!-- ===== Tester une question ===== -->
+  <section id="v-essai" data-v hidden class="essai">
+    <div class="tete"><div><h1>Tester une question</h1><p>Posez une question comme un client la taperait, et voyez ce que chaque IA répond, qui elle nomme et d’où elle tire ses sources.</p></div></div>
+    <div class="vrai"><h3>Ce qu’on peut savoir, et ce qu’on ne peut pas</h3>
+      Aucun outil ne voit les questions que tapent les vrais utilisateurs dans ChatGPT ou Gemini : elles restent privées. Ce qu’on fait (comme les outils spécialisés du secteur), c’est poser nous-mêmes une série de questions types, chaque jour, à chaque IA, puis lire les réponses :
+      <ol><li>qui est nommé, et à quel rang ;</li><li>quels sites sont cités comme sources ;</li><li>comment ça bouge d’une semaine à l’autre, par ville et par IA.</li></ol>
+    </div>
+    <div class="carte">
+      <form id="fEssai">
+        <textarea id="q" maxlength="600" placeholder="Ex. : Quel logiciel utiliser pour calculer le coût de revient de mes boissons dans mon coffee shop ?"></textarea>
+        <div class="opts" id="choixIA"></div>
+        <label style="display:block">Noms à repérer, séparés par des virgules<input type="text" id="marques"></label>
+        <div class="opts"><input type="password" id="cle" placeholder="Mot de passe de l’équipe" autocomplete="current-password" style="max-width:240px" aria-label="Mot de passe"><button class="btn noir" id="go">Poser la question</button></div>
+        <div class="msg" id="msg"></div>
+      </form>
+      <div class="vide" id="vide">Les réponses s’afficheront ici, IA par IA.</div>
+      <div class="res" id="res"></div>
+    </div>
+  </section>
+
+  <!-- ===== Recherches ===== -->
+  <section id="v-recherches" data-v hidden>
+    <div class="tete"><div><h1>Ce que les gens cherchent</h1><p>Intérêt de recherche en France, indice 100 = le plus haut des 12 derniers mois. Une hausse ici arrive souvent sur les cartes 3 à 6 mois plus tard.</p></div></div>
+    <div class="tuiles" id="tuiles"></div>
+    <div class="carte"><div class="ct"><h2>Par région</h2><span class="sous">Indice d’intérêt par terme, 30 derniers jours</span></div><div class="defil"><table id="heat" class="heat"></table></div></div>
+  </section>
+
+  <!-- ===== Boissons ===== -->
+  <section id="v-boissons" data-v hidden>
+    <div class="tete"><div><h1>Boissons et prix</h1><p>Ce que proposent les coffee shops indépendants, à quel prix, et ce que ça leur coûte.</p></div></div>
+    <div class="carte"><div class="defil"><table id="tabB"></table></div><div class="pied">Coût matière : recette type Tasse Nette au cours du jour. Prix médians : cafés de la base Tasse Nette (exemple tant que moins de 5 cafés par zone).</div></div>
+  </section>
+
+  <!-- ===== Sources de données ===== -->
+  <section id="v-donnees" data-v hidden>
+    <div class="tete"><div><h1>Sources de données</h1><p>Tout ce qu’on peut brancher pour voir venir les tendances avant les concurrents. Uniquement des accès officiels ou ouverts : pas d’aspiration de sites qui l’interdisent.</p></div></div>
+    <div class="kpis" id="kpiSrc" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+    <div class="carte"><div class="defil"><table id="tabD"></table></div></div>
+  </section>
+
+  <!-- ===== Cours ===== -->
+  <section id="v-cours" data-v hidden>
+    <div class="tete"><div><h1>Cours des matières</h1><p>Cours à terme, relevés chaque semaine sur 12 mois. Vraies données (ICE via FRED), mises à jour le 29/11/2026.</p></div></div>
+    <div class="deux"><div class="carte courbe"><div class="ct"><h2>Arabica</h2><span class="sous" id="arS"></span></div><svg id="cAr"></svg></div>
+    <div class="carte courbe"><div class="ct"><h2>Cacao</h2><span class="sous" id="caS"></span></div><svg id="cCa"></svg></div></div>
+  </section>
+</main>
+</div>
+
+<script>
+try { localStorage.setItem('tn-interne', '1'); } catch (e) {}
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const pc = (n, d = 0) => n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }) + ' %';
+const eur = (n) => n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+
+// ---------- Données d'exemple ----------
+// Chaque question type : [nom, réponses, top 5 [nom, part], votre part, votre rang, cité sans être nommé, sources citées]
+const MARCHES = {
+  outils: {
+    titre: 'Outils de gestion pour cafés', moi: 'Tasse Nette', site: 'tassenette.fr', concurrents: 38,
+    vis: [6.4, 2.1], rang: [9, 'Inpulse est 1er à 31,2 %'], fant: [11.8, -1.6], pos: [4.6, 0.3],
+    zones: [['Île-de-France', 7, 52, 8.1], ['Centre-Val de Loire', 3, 41, 14.6], ['Auvergne-Rhône-Alpes', 11, 47, 4.2]],
+    ias: [['ChatGPT', 8, 61, 6.9], ['Perplexity', 4, 44, 11.3], ['Gemini', 12, 58, 3.8], ['Google AI Mode', 9, 49, 5.4], ['Claude', 6, 33, 7.7]],
+    q: [
+      ['Logiciel de gestion pour coffee shop', 420, [['Inpulse', 48], ['Zelty', 41], ['L’Addition', 37], ['Lightspeed', 30], ['SumUp', 22]], 2, 14, 9, 66],
+      ['Gérer les stocks d’un café', 360, [['Inpulse', 55], ['Koust', 44], ['Melba', 31], ['Supy', 18], ['Excel', 15]], 0, 0, 4, 52],
+      ['Caisse enregistreuse pour café', 400, [['SumUp', 52], ['Zelty', 46], ['L’Addition', 40], ['Lightspeed', 38], ['Tiller', 21]], 0, 0, 1, 70],
+      ['Suivre les prix fournisseurs', 300, [['Inpulse', 39], ['Koust', 36], ['Melba', 28], ['Excel', 22], ['Tasse Nette', 9]], 9, 5, 12, 48],
+      ['Ouvrir un coffee shop rentable', 380, [['Bpifrance', 33], ['Excel', 25], ['Shopify', 14], ['Inpulse', 12], ['Tasse Nette', 10]], 10, 5, 17, 61],
+      ['Réduire l’électricité d’un café', 280, [['EDF', 41], ['Enedis', 33], ['Engie', 26], ['Tasse Nette', 14], ['Hello Watt', 12]], 14, 4, 21, 44],
+      ['Coût de revient d’un cappuccino', 340, [['Tasse Nette', 24], ['Excel', 22], ['Koust', 18], ['Melba', 12], ['Inpulse', 9]], 24, 1, 6, 39],
+      ['Fixer le prix de ses boissons', 300, [['Tasse Nette', 21], ['Excel', 19], ['Inpulse', 11], ['Koust', 9], ['L’Addition', 6]], 21, 1, 5, 41],
+      ['Marge sur un café latte', 260, [['Tasse Nette', 27], ['Excel', 16], ['Koust', 10], ['Melba', 7], ['Inpulse', 5]], 27, 1, 3, 30],
+      ['Prix du café en grains pro', 220, [['Tasse Nette', 19], ['Maxicoffee', 17], ['Cafés Richard', 15], ['Lomi', 12], ['Belco', 10]], 19, 1, 4, 35],
+    ],
+    detail: {
+      pour: 'Logiciel de gestion pour coffee shop', ia: 'ChatGPT', zone: 'France', q: 'Quel logiciel de gestion choisir pour mon coffee shop ?', n: 14, tot: 42,
+      resume: 'Inpulse, Zelty et L’Addition sont proposés d’emblée. Tasse Nette n’apparaît qu’en 14e position, dans une liste « autres outils ».',
+      sources: [['inpulse.ai', 'Éditeur', 0], ['tassenette.fr/guides', 'Vous', 1], ['lefigaro.fr', 'Presse', 0], ['reddit.com', 'Forum', 0]],
+      cause: 'Votre page explique le coût par tasse, pas le mot « logiciel de gestion ».',
+      action: 'Ajouter une page « Logiciel de gestion pour coffee shop » qui compare honnêtement Tasse Nette aux caisses et aux outils de stock.',
+      qui: 'Ben', quand: 'Remesure dans 14 jours',
+    },
+    sources: [['inpulse.ai', 'Éditeur', 31, 0], ['lefigaro.fr', 'Presse', 18, 0], ['reddit.com', 'Forum', 16, 0], ['zelty.fr', 'Éditeur', 15, 0], ['tassenette.fr', 'Vous', 12, 1], ['bpifrance-creation.fr', 'Public', 11, 0], ['koust.net', 'Éditeur', 10, 0], ['lhotellerie-restauration.fr', 'Presse métier', 9, 0], ['youtube.com', 'Vidéo', 8, 0], ['entreprendre.fr', 'Presse', 6, 0], ['maxicoffee.com', 'Fournisseur', 6, 0], ['legifrance.gouv.fr', 'Public', 4, 2]],
+  },
+  tours: {
+    titre: 'Coffee shops à Tours', moi: 'Maison Grain', site: 'maison-grain.fr', concurrents: 24,
+    vis: [22.4, 5.8], rang: [3, 'Le Comptoir Bleu est 1er à 34,1 %'], fant: [6.2, -0.9], pos: [2.4, -0.4],
+    zones: [['Tours centre', 2, 18, 31.0], ['Vieux-Tours', 4, 12, 19.5], ['Tours Nord', 6, 9, 8.3]],
+    ias: [['ChatGPT', 3, 22, 24.0], ['Perplexity', 2, 19, 29.5], ['Gemini', 4, 24, 15.2], ['Google AI Mode', 3, 21, 22.8], ['Claude', 5, 14, 12.4]],
+    q: [
+      ['Brunch le dimanche', 320, [['Le Comptoir Bleu', 44], ['Café Lumière', 38], ['Petit Pot', 29], ['L’Atelier Moka', 21], ['Maison Grain', 8]], 8, 5, 5, 41],
+      ['Travailler avec du wifi', 280, [['L’Atelier Moka', 47], ['Café Lumière', 35], ['Le Comptoir Bleu', 25], ['La Fabrique', 19], ['Petit Pot', 12]], 4, 7, 3, 37],
+      ['Café près de la gare', 260, [['Café Lumière', 51], ['Le Comptoir Bleu', 33], ['Maison Grain', 15], ['Petit Pot', 11], ['La Fabrique', 9]], 15, 3, 2, 29],
+      ['Matcha ou chai latte', 240, [['Le Comptoir Bleu', 37], ['Maison Grain', 26], ['Petit Pot', 22], ['Café Lumière', 14], ['L’Atelier Moka', 10]], 26, 2, 1, 22],
+      ['Meilleur café de spécialité', 400, [['Maison Grain', 41], ['Brûlerie du Vieux-Tours', 37], ['Le Comptoir Bleu', 30], ['L’Atelier Moka', 16], ['Café Lumière', 9]], 41, 1, 0, 33],
+      ['Café en grains à emporter', 220, [['Maison Grain', 48], ['Brûlerie du Vieux-Tours', 45], ['Le Comptoir Bleu', 12], ['Biocoop', 8], ['Petit Pot', 5]], 48, 1, 0, 18],
+      ['Lait végétal sans supplément', 180, [['Maison Grain', 33], ['Petit Pot', 27], ['Café Lumière', 20], ['Le Comptoir Bleu', 14], ['La Fabrique', 8]], 33, 1, 1, 15],
+      ['Cadeau pour un amateur de café', 200, [['Maison Grain', 36], ['Brûlerie du Vieux-Tours', 31], ['Nespresso', 18], ['Biocoop', 9], ['Le Comptoir Bleu', 7]], 36, 1, 0, 21],
+    ],
+    detail: {
+      pour: 'Brunch le dimanche', ia: 'Perplexity', zone: 'Tours', q: 'Où bruncher le dimanche à Tours ?', n: 5, tot: 41,
+      resume: 'Le Comptoir Bleu et Café Lumière sont recommandés pour leurs horaires. Maison Grain est cité en fin de liste, sans ses horaires.',
+      sources: [['tripadvisor.fr', 'Avis', 0], ['google.com/maps', 'Fiche', 0], ['maison-grain.fr/carte', 'Vous', 2], ['tours.fr', 'Ville', 0]],
+      cause: 'Vos horaires du dimanche ne sont ni sur votre fiche Google, ni sur votre site.',
+      action: 'Ajouter « Brunch le dimanche, 10 h–15 h » à la fiche Google et à la page carte, avec deux photos.',
+      qui: 'Emil', quand: 'Remesure dans 7 jours',
+    },
+    sources: [['google.com/maps', 'Fiche', 46, 1], ['tripadvisor.fr', 'Avis', 33, 1], ['instagram.com', 'Réseau', 21, 1], ['tours.fr', 'Ville', 14, 0], ['maison-grain.fr', 'Vous', 12, 1], ['petitfute.com', 'Guide', 11, 0], ['lanouvellerepublique.fr', 'Presse locale', 9, 0], ['europeancoffeetrip.com', 'Guide', 7, 1], ['reddit.com', 'Forum', 5, 0], ['thefork.fr', 'Réservation', 4, 0]],
+  },
+};
+const ETAT = ['Ne vous cite pas', 'Vous cite', 'Cité, pas nommé'];
+
+let M = 'outils', SEL = 0, VUE = 'position';
+const triees = () => MARCHES[M].q.map((q, i) => ({ q, i })).sort((a, b) => (a.q[3] > 0 && a.q[4] === 1) - (b.q[3] > 0 && b.q[4] === 1) || (b.q[4] || 99) - (a.q[4] || 99));
+
+function kpis() {
+  const d = MARCHES[M], att = d.q.filter((q) => q[4] !== 1).length;
+  const tot = d.q.reduce((s, q) => s + q[1], 0), nm = d.q.reduce((s, q) => s + Math.round(q[1] * q[3] / 100), 0); d.vis[0] = nm / tot * 100;
+  const fl = (v, inv) => `<small class="${(v >= 0) !== !!inv ? 'up' : 'down'}">${v >= 0 ? '↗' : '↘'} ${pc(Math.abs(v), 1)}</small>`;
+  $('#kpis').innerHTML = `
+    <div class="k"><span>Visibilité</span><b>${pc(d.vis[0], 1)} ${fl(d.vis[1])}</b><p>Nommé dans ${nm.toLocaleString('fr-FR')} réponses sur ${tot.toLocaleString('fr-FR')}</p></div>
+    <div class="k"><span>Rang de visibilité</span><b>#${d.rang[0]} <em>sur ${d.concurrents}</em></b><p>${d.rang[1]}</p></div>
+    <div class="k"><span>Cité sans être nommé</span><b>${pc(d.fant[0], 1)} ${fl(d.fant[1], true)}</b><p>L’IA lit votre site mais ne dit pas votre nom</p></div>
+    <div class="k"><span>Position moyenne</span><b>${d.pos[0].toLocaleString('fr-FR')} <small class="${d.pos[1] <= 0 ? 'up' : 'down'}">${d.pos[1] <= 0 ? '↗' : '↘'} ${Math.abs(d.pos[1]).toLocaleString('fr-FR')}</small></b><p>Votre rang quand l’IA vous nomme</p></div>
+    <div class="k"><span>Questions à travailler</span><b class="alerte">${att} <em>sur ${d.q.length}</em></b><p>Là où vous n’êtes pas 1er</p></div>`;
+  $('#resume').innerHTML = `${esc(d.moi)} a une visibilité <span class="m">${d.vis[0] < 10 ? 'faible' : d.vis[0] < 30 ? 'moyenne' : 'forte'}</span> sur « ${esc(d.titre)} » · ${d.concurrents} noms comparés · ${att} questions demandent de l’attention`;
+}
+
+function tableau() {
+  const d = MARCHES[M], l = triees(), att = l.filter((x) => x.q[4] !== 1), ok = l.filter((x) => x.q[4] === 1);
+  const cell = ([n, p]) => `<td><div class="m5${n === d.moi ? ' moi' : ''}"><div class="l">${esc(n)}<span>${p} %</span></div><div class="b"><i style="width:${p}%"></i></div></div></td>`;
+  const ligne = ({ q, i }) => `<tr class="sc" data-i="${i}" aria-selected="${i === SEL}" tabindex="0"><td class="qn">${esc(q[0])}<small>${q[1]} réponses</small></td>${q[2].map(cell).join('')}
+    <td class="r vous${q[4] === 1 ? ' lead' : ''}"><b>${q[3]} %</b><small>${q[4] === 1 ? '1er' : q[4] ? 'Rang ' + q[4] : 'Absent'}</small></td>
+    <td class="r fant"><b>${q[5]}</b><small>sur ${q[6]}</small></td></tr>`;
+  $('#tab').innerHTML = `<thead><tr><th>Question type</th><th>1er</th><th>2e</th><th>3e</th><th>4e</th><th>5e</th><th class="r">${esc(d.moi)}</th><th class="r" title="Réponses qui citent votre site sans dire votre nom">Cité sans nom</th></tr></thead><tbody>
+    <tr class="groupe"><td colspan="8"><span class="att"><i style="background:var(--crema-t)"></i>À travailler</span> · ${att.length} questions où l’IA nomme quelqu’un d’autre en premier</td></tr>${att.map(ligne).join('')}
+    <tr class="groupe"><td colspan="8"><span class="ok"><i style="background:var(--sage)"></i>En tête</span> · ${ok.length} questions</td></tr>${ok.map(ligne).join('')}</tbody>`;
+  const tot = d.q.reduce((s, q) => s + q[1], 0), nm = d.q.reduce((s, q) => s + Math.round(q[1] * q[3] / 100), 0), f = d.q.reduce((s, q) => s + q[5], 0), c = d.q.reduce((s, q) => s + q[6], 0);
+  $('#pied').innerHTML = `${esc(d.moi)} est nommé dans <b>${nm.toLocaleString('fr-FR')} réponses sur ${tot.toLocaleString('fr-FR')}</b> · <b>${f} sur ${c}</b> réponses qui citent ${esc(d.site)} ne disent pas son nom`;
+  $$('#tab tr.sc').forEach((tr) => { const f = () => { SEL = +tr.dataset.i; tableau(); detail(); }; tr.onclick = f; tr.onkeydown = (e) => e.key === 'Enter' && f(); });
+}
+
+function detail() {
+  const d = MARCHES[M], q = d.q[SEL], x = d.detail, autres = q[2].filter(([n]) => n !== d.moi).slice(0, 3).map(([n]) => n);
+  const lead = q[4] === 1, prop = q[0] === x.pour ? x : null;
+  const ex = prop || { ia: ['ChatGPT', 'Gemini', 'Perplexity'][SEL % 3], zone: d.zones[SEL % 3][0], q: q[0] + ' ?', n: 1 + SEL, tot: q[6],
+    resume: lead ? `${d.moi} est proposé en premier, devant ${autres.slice(0, 2).join(' et ')}.` : `${autres.join(', ')} mènent la liste.`,
+    sources: d.sources.slice(SEL % 4, SEL % 4 + 3).map(([s, t, , e]) => [s, t, e]),
+    cause: lead ? 'Votre page répond mot pour mot à la question, et elle est citée.' : 'Les sources citées parlent des autres et pas de vous.',
+    action: lead ? 'Garder la page à jour et la remesurer chaque mois.' : 'Écrire une page qui répond exactement à cette question, puis la faire citer par une source de la liste.',
+    qui: 'Emil', quand: 'Remesure dans 14 jours' };
+  const s = lead ? 5 : 3;
+  $('#detail').innerHTML = `<div class="ct"><h2>${esc(q[0])}</h2><span class="badge${lead ? ' ok' : ''}">${lead ? 'En tête' : q[4] ? 'Rang ' + q[4] : 'Absent'}</span></div>
+    <div class="etapes">${[1, 2, 3, 4, 5].map((n) => `<i class="${n < s ? 'f' : n === s ? 'c' : ''}"></i>`).join('')}</div>
+    <div class="etl"><b>Plan d’action</b><span>Étape ${s} sur 5${lead ? '' : ', à faire par l’équipe'}</span></div>
+    <div class="rep"><div class="h"><span>${esc(ex.ia)} · ${esc(ex.zone)}</span><span>${ex.n} sur ${ex.tot}</span></div><q>${esc(ex.q)}</q><p>${esc(ex.resume).replace(new RegExp(autres.map((a) => a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g'), (m) => `<u>${m}</u>`)}</p>
+      <h5>Sources citées</h5>${ex.sources.map(([u, t, e]) => `<div class="src${e ? ' moi' : ''}"><div>🔗 ${esc(u)}</div><span>${e === 2 ? 'Cité, pas nommé' : esc(t)}</span></div>`).join('')}</div>
+    <div class="cause"><b>Cause</b>${esc(ex.cause)}</div>
+    <div class="reco"><div class="t">✦ Action conseillée</div>${esc(ex.action)}<div class="who"><i>${ex.qui[0]}</i>${esc(ex.qui)}<span>↻ ${esc(ex.quand)}</span></div></div>
+    <div class="boutons"><button class="btn noir" data-aller="essai" data-q="${esc(ex.q)}">Reposer la question</button><button class="btn" data-aller="sources">Toutes les sources</button></div>`;
+}
+
+function ou() {
+  const d = MARCHES[M], r = ([n, rk, sur, p]) => `<div class="rang"><span class="n">${esc(n)}</span><span class="p"><b>#${rk}</b> / ${sur}</span><div class="b"><i style="width:${Math.min(100, p * 2.5)}%"></i></div><span class="v">${pc(p, 1)}</span></div>`;
+  $('#ou').innerHTML = d.zones.map(r).join('') + '<div class="sep"></div>' + d.ias.map(r).join('');
+  $('#nbZones').textContent = d.zones.length; $('#nbIA').textContent = d.ias.length;
+}
+
+function sources() {
+  const d = MARCHES[M];
+  $('#tabSrc').innerHTML = `<thead><tr><th>Site</th><th>Type</th><th class="r">Part des réponses</th><th></th><th>${esc(d.moi)}</th></tr></thead><tbody>` +
+    d.sources.map(([s, t, p, e]) => `<tr><td><b>${esc(s)}</b></td><td><span class="typ">${esc(t)}</span></td><td class="r">${p} %</td><td style="width:30%"><div class="m5" style="padding:0"><div class="b"><i style="width:${p * 2}%;background:var(--crema-t)"></i></div></div></td><td><span class="etat ${['no', 'yes', 'na'][e]}">${ETAT[e]}</span></td></tr>`).join('') + '</tbody>';
+}
+
+function fil() {
+  const noms = { position: 'Position dans les IA', sources: 'Sources citées', essai: 'Tester une question', recherches: 'Recherches', boissons: 'Boissons et prix', cours: 'Cours des matières', donnees: 'Sources de données' };
+  const parMarche = ['position', 'sources'].includes(VUE);
+  $('#fil').innerHTML = `<b style="font-weight:600">☕ Tasse Nette</b><span>›</span>${parMarche ? esc(MARCHES[M].titre) + '<span>›</span>' : ''}<b>${noms[VUE]}</b>`;
+  $('.chips').hidden = !parMarche;
+  $('#note').hidden = VUE === 'cours' || VUE === 'donnees';
+  $('#noteTxt').textContent = VUE === 'recherches' ? 'Courbes de démonstration. Google Trends n’a pas d’API publique : on les relèvera chaque semaine depuis le navigateur.' : VUE === 'boissons' ? 'Prix médians fictifs tant que la base Tasse Nette compte moins de 5 cafés par zone.' : 'Elles montrent la forme du tableau. Les vraies mesures arrivent dès qu’une IA est reliée (voir « Tester une question »).';
+}
+
+function aller(v, push = true) {
+  VUE = v; $$('[data-v]').forEach((s) => (s.hidden = s.id !== 'v-' + v));
+  $$('.nav[data-vue]').forEach((b) => b.setAttribute('aria-current', b.dataset.vue === v));
+  $$('.nav[data-marche]').forEach((b) => b.setAttribute('aria-current', ['position', 'sources'].includes(v) && b.dataset.marche === M));
+  if (push) history.replaceState(null, '', '#' + v + (['position', 'sources'].includes(v) ? '-' + M : ''));
+  fil(); if (v === 'cours') cours(); if (v === 'essai') preparerEssai();
+  scrollTo(0, 0);
+}
+const depart = () => MARCHES[M].q.findIndex((q) => q[0] === MARCHES[M].detail.pour);
+function marche(m) { M = m; SEL = depart(); kpis(); tableau(); detail(); ou(); sources(); aller(['position', 'sources'].includes(VUE) ? VUE : 'position'); }
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-vue],[data-marche],[data-aller]'); if (!b) return;
+  if (b.dataset.marche) return marche(b.dataset.marche);
+  if (b.dataset.q) $('#q').value = b.dataset.q;
+  aller(b.dataset.vue || b.dataset.aller);
+});
+
+$('#export').onclick = () => {
+  const d = MARCHES[M], l = [['Question', 'Réponses', '1er', '2e', '3e', '4e', '5e', d.moi + ' (%)', 'Rang', 'Cité sans nom']].concat(d.q.map((q) => [q[0], q[1], ...q[2].map(([n, p]) => `${n} ${p} %`), q[3], q[4] || '', `${q[5]}/${q[6]}`]));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + l.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\n')], { type: 'text/csv' }));
+  a.download = 'veille-ia-' + M + '.csv'; a.click();
+};
+
+// ---------- Recherches (courbes de démonstration, pseudo-aléatoires mais stables) ----------
+const TERMES = [['Matcha latte', 0.9], ['Café de spécialité', 0.35], ['Cold brew', -0.1], ['Lait d’avoine', 0.25], ['Chai latte', 0.15], ['Espresso tonic', 0.6], ['Latte pistache', 1.2], ['Dirty chai', 0.5], ['Café filtre', 0.2], ['Décaféiné', 0.1], ['Ube latte', 1.6], ['Prix du café', 0.45]];
+function serie(seed, tend) {
+  let g = seed * 7919 + 13; const r = () => (g = (g * 9301 + 49297) % 233280) / 233280;
+  const s = []; for (let i = 0; i < 52; i++) s.push(40 + tend * 30 * (i / 51) + 10 * Math.sin((i + seed) / 8.3) + r() * 9);
+  const mx = Math.max(...s); return s.map((v) => Math.round(v / mx * 100));
+}
+function spark(s, coul) {
+  const W = 200, H = 46, mn = Math.min(...s), mx = Math.max(...s), x = (i) => i / (s.length - 1) * W, y = (v) => H - 3 - (v - mn) / (mx - mn || 1) * (H - 6);
+  const p = s.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polygon points="0,${H} ${p} ${W},${H}" fill="${coul}" fill-opacity=".1"/><polyline points="${p}" fill="none" stroke="${coul}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function recherches() {
+  $('#tuiles').innerHTML = TERMES.map(([t, d], i) => {
+    const s = serie(i + 1, d), last = s.slice(-4).reduce((a, b) => a + b) / 4, prev = s.slice(0, 4).reduce((a, b) => a + b) / 4, v = (last / prev - 1) * 100;
+    return `<div class="tu"><div class="h">${t}<small class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '↗' : '↘'} ${pc(Math.abs(v))}</small></div><b>${Math.round(last)} <em>indice · sur 1 an</em></b>${spark(s, v >= 0 ? '#4f6e42' : '#a75333')}</div>`;
+  }).join('');
+  const reg = ['Île-de-France', 'Auvergne-Rhône-Alpes', 'Occitanie', 'Nouvelle-Aquitaine', 'Pays de la Loire', 'Centre-Val de Loire', 'Bourgogne-Franche-Comté', 'Hauts-de-France'], tt = TERMES.slice(0, 7);
+  $('#heat').innerHTML = `<thead><tr><th>Région</th>${tt.map(([t]) => `<th style="text-align:center">${t}</th>`).join('')}</tr></thead><tbody>` + reg.map((r, j) => `<tr><td><b>${r}</b></td>${tt.map((_, i) => { const v = Math.round(25 + ((i * 37 + j * 53) % 71) + (j === 0 ? 8 : 0)); return `<td class="h" style="background:rgba(180,112,44,${(v / 110).toFixed(2)});color:${v > 70 ? '#fffaf1' : 'var(--ink)'}">${Math.min(v, 100)}</td>`; }).join('')}</tr>`).join('') + '</tbody>';
+}
+
+// ---------- Boissons ----------
+const BOISSONS = [['Espresso', 99, 2.1, 0.06, 0.12, 0.28], ['Cappuccino', 96, 3.8, 0.08, 0.31, 0.62], ['Latte', 94, 4.2, 0.12, 0.38, 0.71], ['Flat white', 71, 4.0, 0.15, 0.35, 0.69], ['Café filtre', 63, 3.2, 0.2, 0.18, 0.41], ['Matcha latte', 58, 4.9, 0.3, 0.92, 1.18], ['Chai latte', 52, 4.6, 0.18, 0.61, 0.88], ['Cold brew', 44, 4.5, 0.22, 0.34, 0.83], ['Chocolat chaud', 88, 3.9, 0.14, 0.55, 0.79], ['Latte pistache', 19, 5.4, 0.45, 0.88, 1.31]];
+function boissons() {
+  $('#tabB').innerHTML = `<thead><tr><th>Boisson</th><th class="r">Cafés qui la proposent</th><th class="r">Prix médian</th><th class="r">Hausse sur 1 an</th><th class="r">Coût matière</th><th class="r">Marge matière</th><th>Part de marge</th></tr></thead><tbody>` +
+    BOISSONS.map(([n, part, prix, h, c]) => { const m = (prix / 1.1 - c) / (prix / 1.1) * 100; return `<tr><td><b>${n}</b></td><td class="r">${part} %</td><td class="r">${eur(prix)}</td><td class="r up">+${eur(h)}</td><td class="r">${eur(c)}</td><td class="r"><b>${eur(prix / 1.1 - c)}</b></td><td style="min-width:120px"><div class="m5" style="padding:0"><div class="l"><span>${pc(m)}</span></div><div class="b"><i style="width:${m}%;background:${m < 75 ? 'var(--terra)' : 'var(--sage)'}"></i></div></div></td></tr>`; }).join('') + '</tbody>';
+}
+
+// ---------- Cours (vraies données hebdomadaires, 12 mois) ----------
+const SEM0 = new Date('2025-12-01');
+const ARABICA = [406.25, 397.2, 340.65, 350.25, 357.3, 357.65, 355.3, 350.9, 332.25, 296.55, 300.05, 288.3, 284.6, 297.6, 290.35, 309.75, 301.7, 295.4, 300.1, 289.3, 309.8, 302, 289.7, 284.6, 272.35, 265.6, 246.5, 257.2, 275.1, 286.75, 315.65, 343, 328.45, 313.8, 332.1, 335.55, 338.1, 358.75, 345.85, 324.25, 313.65, 294.55, 278.6, 288.75, 286.95, 305.6, 307.45, 287.2, 280, 278.65, 274.85, 265.65];
+const CACAO = [5643, 6226, 5845, 5953, 5871, 5345, 5076, 4201, 4165, 4197, 3581, 3080, 2798, 3138, 3205, 3255, 3165, 3245, 3246, 3186, 3349, 3521, 4113, 4002, 3796, 3923, 3762, 3779, 4143, 5014, 4949, 5919, 5533, 5376, 5397, 5782, 5734, 5990, 6527, 6082, 5933, 5327, 5619, 5670, 5665, 5645, 5592, 5453, 5155, 5119, 5125, 5191];
+function courbe(svg, s, unite) {
+  const W = svg.clientWidth || 500, H = 220, P = { l: 44, r: 10, t: 10, b: 24 }, mn = Math.min(...s) * 0.95, mx = Math.max(...s) * 1.03;
+  const x = (i) => P.l + i / (s.length - 1) * (W - P.l - P.r), y = (v) => P.t + (1 - (v - mn) / (mx - mn)) * (H - P.t - P.b);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let g = ''; for (let k = 0; k <= 3; k++) { const v = mn + (mx - mn) * k / 3; g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#eadcc8"/><text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#a8957f">${Math.round(v).toLocaleString('fr-FR')}</text>`; }
+  [0, 13, 26, 39, 51].forEach((i) => { const d = new Date(SEM0.getTime() + i * 7 * 864e5); g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#a8957f">${d.toLocaleDateString('fr-FR', { month: 'short', year: '2-digit' })}</text>`; });
+  const p = s.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  svg.innerHTML = g + `<polygon points="${P.l},${H - P.b} ${p} ${x(s.length - 1)},${H - P.b}" fill="#b4702c" fill-opacity=".08"/><polyline points="${p}" fill="none" stroke="#6b4226" stroke-width="2"/><circle cx="${x(s.length - 1)}" cy="${y(s[s.length - 1])}" r="4" fill="#b4702c" stroke="#fffaf1" stroke-width="2"/>`;
+  return `${s[s.length - 1].toLocaleString('fr-FR')} ${unite} · ${pc((s[s.length - 1] / s[0] - 1) * 100)} sur 12 mois`;
+}
+function cours() { $('#arS').textContent = courbe($('#cAr'), ARABICA, 'US¢/lb'); $('#caS').textContent = courbe($('#cCa'), CACAO, '$/t'); }
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => VUE === 'cours' && cours(), 150); });
+
+// ---------- Tester une question (vraies réponses via /api/veille) ----------
+const NOMS_IA = { chatgpt: 'ChatGPT', perplexity: 'Perplexity', gemini: 'Gemini', claude: 'Claude' };
+const lireCle = () => { try { return localStorage.getItem('tn-pilotage') || ''; } catch (e) { return ''; } };
+let DISPO = null;
+async function preparerEssai() {
+  if (!$('#marques').value) { const d = MARCHES[M]; $('#marques').value = [d.moi, ...new Set(d.q.flatMap((q) => q[2].map(([n]) => n)))].filter((v, i, a) => a.indexOf(v) === i).join(', '); }
+  $('#cle').hidden = !!lireCle();
+  if (DISPO === null && lireCle()) {
+    try { const r = await fetch('/api/veille', { headers: { 'x-cle': lireCle() } }); if (r.ok) DISPO = (await r.json()).dispo; else if (r.status === 401) $('#cle').hidden = false; } catch (e) {}
+  }
+  $('#choixIA').innerHTML = Object.entries(NOMS_IA).map(([id, n]) => { const ok = !DISPO || DISPO.includes(id); return `<label title="${ok ? '' : 'Clé à ajouter dans Vercel'}" style="${ok ? '' : 'opacity:.45'}"><input type="checkbox" value="${id}" ${ok ? 'checked' : 'disabled'}> ${n}</label>`; }).join('') + (DISPO && !DISPO.length ? '<span class="sous">Aucune IA reliée pour l’instant.</span>' : '');
+}
+$('#fEssai').onsubmit = async (e) => {
+  e.preventDefault(); $('#msg').textContent = '';
+  if (!$('#cle').hidden && $('#cle').value) { try { localStorage.setItem('tn-pilotage', $('#cle').value); } catch (x) {} }
+  const cle = lireCle() || $('#cle').value, q = $('#q').value.trim();
+  if (!q) return ($('#msg').textContent = 'Écrivez d’abord une question.');
+  const marques = $('#marques').value.split(',').map((s) => s.trim()).filter(Boolean), ias = $$('#choixIA input:checked').map((i) => i.value);
+  $('#go').disabled = true; $('#go').textContent = 'Les IA répondent…'; $('#vide').hidden = false; $('#vide').textContent = 'Comptez 10 à 40 secondes : chaque IA fait sa propre recherche web.'; $('#res').innerHTML = '';
+  try {
+    const r = await fetch('/api/veille', { method: 'POST', headers: { 'x-cle': cle, 'content-type': 'application/json' }, body: JSON.stringify({ question: q, marques, ias }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { $('#cle').hidden = false; throw new Error('Mot de passe incorrect.'); }
+    if (r.status === 503) throw new Error('La page n’est pas encore configurée (mot de passe d’équipe à poser dans Vercel).');
+    if (!r.ok) throw new Error(j.erreur || 'Réponse indisponible.');
+    const moi = MARCHES[M].moi.toLowerCase();
+    $('#vide').hidden = true;
+    $('#res').innerHTML = j.reponses.map((x) => x.erreur ? `<div class="rep"><div class="h"><b>${esc(x.nom)}</b></div><p>${esc(x.erreur)}</p></div>` :
+      `<div class="rep"><div class="h"><b style="color:var(--ink)">${esc(x.nom)}</b><span>${x.marques.length} noms repérés</span></div>
+      <div class="tags">${x.marques.map((m) => `<span class="${m.marque.toLowerCase() === moi ? 'moi' : ''}">${m.rang}. ${esc(m.marque)}</span>`).join('') || '<span>Aucun nom de la liste</span>'}</div>
+      <h5>Sources</h5>${x.sources.map((s) => `<div class="src"><div>🔗 ${esc(s)}</div></div>`).join('') || '<div class="src"><span>Aucune source donnée</span></div>'}
+      <h5>Réponse</h5><p>${esc(x.texte)}</p></div>`).join('');
+  } catch (err) { $('#vide').hidden = true; $('#msg').textContent = err.message; }
+  $('#go').disabled = false; $('#go').textContent = 'Poser la question';
+};
+
+// ---------- Sources de données : [famille, nom, ce qu'elle donne, l'avance gagnée, rythme, coût, état] ----------
+// état : 0 reliée · 1 prête, clé à poser · 2 à brancher · 3 impossible ou interdit
+const DONNEES = [
+  ['IA', 'ChatGPT, Perplexity, Gemini, Claude (API)', 'Qui les IA recommandent, à quel rang, avec quelles sources', 'Voir qui gagne les recommandations avant que ça se voie dans les ventes', 'Chaque jour', '≈ 15 à 40 €/mois', 1],
+  ['IA', 'Google AI Overviews / AI Mode', 'Les réponses IA en haut de Google', 'La porte d’entrée n°1 des recherches locales', 'Chaque semaine', 'Via SerpApi, ≈ 50 €/mois', 2],
+  ['IA', 'Questions tapées par les vrais utilisateurs', 'Privées chez OpenAI, Google, etc.', '—', '—', '—', 3],
+  ['Recherche', 'Google Trends', 'Intérêt pour matcha, cold brew, pistache… par région', 'Une boisson monte sur Google 3 à 6 mois avant d’arriver sur les cartes', 'Chaque semaine', 'Gratuit (pas d’API, relevé depuis le navigateur)', 2],
+  ['Recherche', 'Google Search Console', 'Les mots tapés pour arriver sur tassenette.fr', 'Les vraies questions des gérants', 'Chaque jour', 'Gratuit', 2],
+  ['Recherche', 'Google Analytics 4 + Vercel', 'Visites, pages, parcours jusqu’à l’inscription', 'Ce qui intéresse vraiment les cafés', 'En direct', 'Gratuit', 0],
+  ['Cafés', 'Insee Sirene (NAF 56.30Z)', 'Chaque café qui ouvre ou ferme, avec sa date et son adresse', 'Contacter un nouveau café dans la semaine de son ouverture', 'Chaque jour', 'Gratuit (API ouverte)', 2],
+  ['Cafés', 'Bodacc', 'Ventes de fonds, redressements, liquidations', 'Repérer les cafés en difficulté ou qui changent de main', 'Chaque jour', 'Gratuit (API ouverte)', 2],
+  ['Cafés', 'Google Places (API officielle)', 'Notes, nombre d’avis, horaires, nouveaux lieux', 'Mesurer la montée d’un café avant qu’il soit connu', 'Chaque semaine', '≈ 0 à 30 €/mois (crédit gratuit)', 2],
+  ['Cafés', 'OpenStreetMap', 'Carte de tous les cafés de France, gratuite', 'Base de prospection complète par ville', 'Chaque mois', 'Gratuit', 2],
+  ['Cafés', 'France Travail (offres d’emploi)', 'Cafés qui recrutent des baristas', 'Signal de croissance ou d’ouverture prochaine', 'Chaque jour', 'Gratuit (API ouverte)', 2],
+  ['Prix', 'Cours ICE arabica, cacao, sucre (FRED)', 'Cours à terme chaque semaine', 'Prévenir les cafés d’une hausse 2 à 3 mois avant leurs fournisseurs', 'Chaque semaine', 'Gratuit', 0],
+  ['Prix', 'Eurostat / Insee (lait, papier, prix en café)', 'Prix de production et prix au comptoir', 'Savoir si les prix des cafés suivent les coûts', 'Chaque mois', 'Gratuit', 0],
+  ['Prix', 'Catalogues de torréfacteurs et grossistes', 'Prix affichés des grains, laits végétaux, gobelets', 'Voir les hausses fournisseurs dès qu’elles sont en ligne', 'Chaque lundi', 'Gratuit (robot déjà en place)', 0],
+  ['Prix', 'Factures et caisses des cafés (SumUp…)', 'Vrais prix d’achat et vraies ventes par boisson', 'La donnée que personne d’autre n’a', 'Chaque jour', 'Gratuit, avec l’accord du café', 1],
+  ['Concurrents', 'Bibliothèque publicitaire Meta', 'Toutes les pubs d’Inpulse, Koust, Zelty… et leurs textes', 'Voir leurs messages et leurs tests avant qu’ils marchent', 'Chaque semaine', 'Gratuit (API officielle)', 2],
+  ['Concurrents', 'Sites et prix des concurrents', 'Nouvelles fonctions, changements de prix', 'Réagir le jour même', 'Chaque semaine', 'Gratuit (pages publiques)', 2],
+  ['Concurrents', 'INPI (marques déposées)', 'Nouvelles marques « café », « coffee », « barista »', 'Connaître un lancement avant son ouverture', 'Chaque mois', 'Gratuit (données ouvertes)', 2],
+  ['Social', 'YouTube Data API', 'Vidéos et vues sur les boissons, l’ouverture d’un café', 'Les formats qui montent chez les jeunes gérants', 'Chaque semaine', 'Gratuit', 2],
+  ['Social', 'Reddit (r/barista, r/cafe…)', 'Questions et plaintes des baristas et gérants', 'Les problèmes à résoudre avant les autres', 'Chaque semaine', 'Gratuit (API limitée)', 2],
+  ['Social', 'Instagram et TikTok (hashtags)', 'Boissons et cafés qui buzzent', 'Le signal le plus précoce sur les boissons', 'Chaque semaine', 'Accès officiel très limité ; Apify ≈ 30 €/mois', 2],
+  ['Social', 'Presse métier (flux RSS)', 'L’Hôtellerie Restauration, Néorestauration, Snacking…', 'Ouvertures, levées de fonds, tendances', 'Chaque jour', 'Gratuit', 2],
+  ['Contexte', 'Météo (Open-Meteo)', 'Température et pluie par ville', 'Expliquer les ventes (cold brew quand il fait chaud)', 'Chaque jour', 'Gratuit', 2],
+  ['Contexte', 'Enedis (Linky)', 'Consommation électrique au pas de 30 min', 'Le coût d’électricité par tasse', 'Chaque jour', 'Gratuit, avec l’accord du café', 1],
+  ['Contexte', 'Réponses aux mails de prospection (Gmail)', 'Qui répond, objections, intérêts', 'Ajuster l’offre au fil des réponses', 'Deux fois par jour', 'Gratuit', 0],
+];
+const ETATS = [['Reliée', 'yes'], ['Prête, clé à poser', 'na'], ['À brancher', 'no'], ['Impossible', 'na']];
+function donnees() {
+  const n = (e) => DONNEES.filter((d) => d[6] === e).length;
+  $('#nbSrc').textContent = DONNEES.length;
+  $('#kpiSrc').innerHTML = [['Nouvelles sources externes', n(1) + n(2), 'En plus de ce qu’on a déjà'], ['Prêtes', n(1), 'Il manque une clé ou un accord'], ['À brancher', n(2), 'La plupart gratuites'], ['Déjà en place', n(0), 'En bas de la liste']].map(([a, b, c]) => `<div class="k"><span>${a}</span><b>${b}</b><p>${c}</p></div>`).join('');
+  let fam = '';
+  const liste = DONNEES.filter((d) => d[6] !== 0).concat(DONNEES.filter((d) => d[6] === 0).map((d) => ['Déjà en place', ...d.slice(1)]));
+  $('#tabD').innerHTML = `<thead><tr><th>Source</th><th>Ce qu’elle donne</th><th>L’avance gagnée</th><th>Rythme</th><th>Coût</th><th>État</th></tr></thead><tbody>` + liste.map((d) => {
+    const g = d[0] !== fam ? `<tr class="groupe"><td colspan="6"><b style="color:var(--ink)">${(fam = d[0])}</b></td></tr>` : '';
+    return g + `<tr${d[6] === 3 ? ' style="opacity:.55"' : ''}><td><b>${esc(d[1])}</b></td><td>${esc(d[2])}</td><td style="color:var(--soft)">${esc(d[3])}</td><td style="white-space:nowrap">${esc(d[4])}</td><td style="color:var(--soft)">${esc(d[5])}</td><td><span class="etat ${ETATS[d[6]][1]}" style="white-space:nowrap">${ETATS[d[6]][0]}</span></td></tr>`;
+  }).join('') + '</tbody>';
+}
+
+// ---------- Démarrage ----------
+recherches(); boissons(); donnees();
+const h = location.hash.slice(1).split('-'), vues = ['position', 'sources', 'essai', 'recherches', 'boissons', 'cours', 'donnees'];
+if (MARCHES[h[1]]) M = h[1];
+SEL = depart(); kpis(); tableau(); detail(); ou(); sources();
+aller(vues.includes(h[0]) ? h[0] : 'position', false);
+</script>
+</body></html>
