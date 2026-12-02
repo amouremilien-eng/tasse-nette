@@ -9,6 +9,7 @@
 
 ## Guides
 - [Quel logiciel pour calculer la marge d'un coffee shop ?](https://www.tassenette.fr/guides/logiciel-marge-coffee-shop/)
+- [Coefficient multiplicateur d'un coffee shop, boisson par boisson](https://www.tassenette.fr/guides/coefficient-multiplicateur-coffee-shop/)
 - [Prix de vente d'un café en coffee shop : marge et méthode](https://www.tassenette.fr/guides/prix-de-vente-cafe-coffee-shop/)
 - [Coût de revient d'un cappuccino](https://www.tassenette.fr/guides/cout-de-revient-cappuccino/)
 - [Prix du café en grains professionnel au kilo](https://www.tassenette.fr/guides/prix-cafe-en-grains-professionnel/)
