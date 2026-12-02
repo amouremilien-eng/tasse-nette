@@ -1,0 +1,123 @@
+/* Tasse Nette · effets de l'accueil (récit au défilement, grains en relief, origines).
+   Sans JavaScript ou avec « réduire les animations », tout reste lisible et statique. */
+html,body{overflow-x:clip}
+.fx-plein{width:100vw;margin-left:calc(50% - 50vw);position:relative}
+
+/* Grains flottants : profondeur de champ (les plus proches sont flous) */
+.fx-grains{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:visible}
+.fx-g{position:absolute;width:var(--w,64px);height:auto;left:var(--x);top:var(--y);filter:blur(var(--b,0)) drop-shadow(0 14px 14px rgba(58,40,29,.22));transform:translate3d(0,var(--ty,0px),0) rotate(var(--r,0deg));will-change:transform;opacity:.96}
+.hero{position:relative}.hero>*{position:relative;z-index:1}.hero>.fx-grains{position:absolute;z-index:0}
+@media(max-width:760px){.hero .fx-g:first-child{display:none}}
+
+/* Titres qui sortent du flou */
+.fx-net{opacity:0;filter:blur(10px);transform:translateY(14px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.fx-net.fx-in{opacity:1;filter:none;transform:none}
+
+/* Récit en trois temps : 01 le café, 02 tout le reste, 03 le résultat */
+.fx-recit{height:320vh;border-top:1px solid var(--line)}
+.fx-scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.fx-tasse{position:absolute;width:min(78vh,92vw);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--s,1.6)) rotate(var(--rot,0deg));filter:blur(var(--fb,6px));opacity:var(--fo,.5);will-change:transform,filter}
+.fx-tasse img{width:100%;height:100%;display:block}
+.fx-etapes{position:relative;z-index:2;width:min(1080px,100%);padding:0 max(16px,4vw);display:grid;grid-template-columns:1fr minmax(0,330px);gap:32px;align-items:center}
+.fx-etape{grid-area:1/1;transition:opacity .6s,filter .6s,transform .6s cubic-bezier(.2,.7,.2,1);opacity:0;filter:blur(12px);transform:translateY(24px)}
+.fx-etape.on{opacity:1;filter:none;transform:none}
+.fx-etape .num{font:italic 500 15px Fraunces,serif;color:var(--crema-t)}
+.fx-etape h2{font-size:clamp(34px,6vw,64px);margin:6px 0 10px;line-height:1.02}.fx-etape h2 em{color:var(--crema-t);font-weight:500}
+.fx-etape p{color:var(--soft);max-width:40ch;font-size:17px;margin:0 0 18px}
+.fx-fiche{grid-area:1/2;background:rgba(255,250,241,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:18px 18px 14px;box-shadow:0 30px 60px -36px rgba(58,40,29,.55);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.fx-fiche h3{font-size:19px;margin:0 0 2px}.fx-fiche small{color:var(--soft);font-size:12px}
+.fx-fiche ul{list-style:none;margin:12px 0 0;padding:0;font-size:14px}
+.fx-fiche li{display:flex;justify-content:space-between;padding:7px 0;border-top:1px dashed var(--line);opacity:.25;transition:opacity .5s,transform .5s;transform:translateX(8px)}
+.fx-fiche li.on{opacity:1;transform:none}.fx-fiche li b{font-variant-numeric:tabular-nums;color:var(--coffee)}
+.fx-fiche li.tot{border-top:1.5px solid var(--coffee);font-weight:600}
+.fx-points{position:absolute;right:max(16px,3vw);top:50%;transform:translateY(-50%);display:grid;gap:10px;z-index:3}
+.fx-points i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}.fx-points i.on{background:var(--coffee);transform:scale(1.4)}
+@media(max-width:760px){.fx-etapes{grid-template-columns:1fr;gap:18px;align-content:center}.fx-fiche{grid-area:2/1}.fx-etape p{font-size:15.5px}.fx-points{display:none}}
+
+/* Terminal de paiement : la carte touche, la vente arrive dans le tableau */
+.fx-tpe-zone{position:relative}
+.fx-tpe{position:absolute;left:-34px;bottom:-58px;width:118px;z-index:3;filter:drop-shadow(0 24px 22px rgba(58,40,29,.35))}
+.fx-tpe .corps{background:linear-gradient(160deg,#4a4a4c,#232325);border-radius:18px;padding:9px 9px 16px}
+.fx-tpe .ecran{background:#101011;border-radius:10px;height:92px;display:grid;place-items:center;text-align:center;color:#fff;font:600 19px Inter,sans-serif;position:relative;overflow:hidden}
+.fx-tpe .ecran small{display:block;font:500 9.5px Inter,sans-serif;color:#b9b2aa;margin-top:3px}
+.fx-tpe .ok{position:absolute;inset:0;background:#3e7a4f;display:grid;place-items:center;opacity:0;transition:opacity .3s}
+.fx-tpe .ok svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .5s .15s}
+.fx-tpe.paye .ok{opacity:1}.fx-tpe.paye .ok svg{stroke-dashoffset:0}
+.fx-tpe .bas{height:16px;margin:8px 14px 0;border-radius:4px;background:#3b3b3e}
+.fx-carte{position:absolute;width:96px;height:62px;border-radius:9px;background:linear-gradient(135deg,#d9925a,#a85f30 60%,#8a4a24);left:52px;top:-40px;transform:translate(70px,-30px) rotate(18deg);opacity:0;box-shadow:0 12px 18px -10px rgba(0,0,0,.45);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.fx-carte::before{content:"";position:absolute;left:12px;top:20px;width:18px;height:14px;border-radius:3px;background:linear-gradient(135deg,#f3d8a6,#c9a46a)}
+.fx-tpe.touche .fx-carte{opacity:1;transform:translate(-6px,8px) rotate(-8deg)}
+.fx-tpe.paye .fx-carte{opacity:0;transform:translate(60px,-40px) rotate(10deg)}
+.tdb-barres i{transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.fx-pouls{animation:fx-pouls .7s cubic-bezier(.2,.7,.2,1)}@keyframes fx-pouls{40%{transform:scale(1.12);color:var(--crema-t)}}
+@media(max-width:1000px){.fx-tpe{position:relative;left:auto;bottom:auto;margin:0 auto 18px;width:104px}.fx-tpe-zone{display:flex;flex-direction:column}}
+
+/* Bandeau qui glisse avec le défilement */
+.fx-defile{padding:46px 0 40px;overflow:hidden;border-top:1px solid var(--line);user-select:none}
+.fx-ligne{white-space:nowrap;font:700 clamp(40px,8vw,104px)/1.05 Fraunces,serif;color:var(--ink);transform:translate3d(var(--dx,0px),0,0);will-change:transform}
+.fx-ligne.b{font-style:italic;font-weight:500;color:var(--crema-t)}
+.fx-ligne span{opacity:.18}.fx-ligne span.v{opacity:1}
+
+/* Cartes des outils : légère inclinaison suivant la souris */
+.cards a{transform-style:preserve-3d;will-change:transform}
+
+/* Le même grain, trois prix de revient */
+.fx-grain-s{height:260vh;border-top:1px solid var(--line)}
+.fx-grain-s .fx-scene{align-content:center;gap:0}
+.fx-grain-t{position:absolute;top:13vh;left:0;right:0;text-align:center;padding:0 16px;z-index:2}
+.fx-grain-t .hand{display:block}.fx-grain-t h2{font-size:clamp(28px,4.6vw,46px);margin:4px 0 0}.fx-grain-t h2 em{color:var(--crema-t);font-weight:500}
+.fx-tourne{width:min(46vh,72vw);aspect-ratio:1;background:url(/assets/effets/grain-tourne.webp) 0 0/4000% 100% no-repeat;filter:drop-shadow(0 40px 36px rgba(58,40,29,.35));transform:scale(var(--gs,.9)) translateY(5vh)}
+.fx-prix{position:absolute;z-index:2;background:rgba(255,250,241,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:12px 14px;box-shadow:0 20px 40px -26px rgba(58,40,29,.6);min-width:180px;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.fx-prix.on{opacity:1;transform:none}
+.fx-prix b{font:600 16px Fraunces,serif;color:var(--coffee);display:block}
+.fx-prix span{font-size:12.5px;color:var(--soft);display:block}
+.fx-prix strong{font:700 24px Fraunces,serif;color:var(--ink);font-variant-numeric:tabular-nums;display:block;margin-top:4px}
+.fx-prix strong small{font:500 12px Inter,sans-serif;color:var(--soft)}
+.fx-prix.p1{left:max(16px,calc(50% - 470px));top:40vh}.fx-prix.p2{right:max(16px,calc(50% - 470px));top:34vh}.fx-prix.p3{right:max(16px,calc(50% - 420px));top:62vh}
+.fx-grain-n{position:absolute;bottom:6vh;left:0;right:0;text-align:center;font-size:13px;color:var(--soft);padding:0 16px;opacity:0;transition:opacity .5s}.fx-grain-n.on{opacity:1}
+@media(max-width:760px){.fx-prix{min-width:0;padding:9px 11px}.fx-prix strong{font-size:19px}.fx-prix.p1{left:12px;top:auto;bottom:28vh}.fx-prix.p2{right:12px;top:32vh}.fx-prix.p3{right:12px;top:auto;bottom:14vh}.fx-tourne{width:min(40vh,64vw)}}
+
+/* Le bon café, au bon prix : les origines */
+.fx-origines{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+@media(max-width:760px){.fx-origines{grid-template-columns:1fr 1fr}}
+.fx-origines button{background:none;border:0;padding:10px 6px 14px;border-radius:22px;cursor:pointer;font:inherit;color:var(--ink);text-align:center;transition:background .3s}
+.fx-origines button:hover,.fx-origines button:focus-visible{background:rgba(255,250,241,.7)}
+.fx-origines img{width:min(170px,100%);height:auto;aspect-ratio:1;display:block;margin:0 auto 4px;filter:drop-shadow(0 22px 18px rgba(58,40,29,.3));transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s}
+.fx-origines button:hover img{transform:translateY(-10px) rotate(-14deg) scale(1.06);filter:drop-shadow(0 34px 24px rgba(58,40,29,.28))}
+.fx-origines b{font:600 19px Fraunces,serif;display:block}.fx-origines span{font-size:12.5px;color:var(--soft)}
+.fx-boite{border:0;padding:0;border-radius:28px;width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:var(--paper);color:var(--ink);box-shadow:0 40px 90px -30px rgba(30,18,10,.6);overflow:auto}
+.fx-boite::backdrop{background:rgba(58,40,29,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.fx-boite[open]{animation:fx-boite .5s cubic-bezier(.2,.8,.2,1)}@keyframes fx-boite{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.fx-boite .in{display:grid;grid-template-columns:.9fr 1.1fr}@media(max-width:640px){.fx-boite .in{grid-template-columns:1fr}}
+.fx-boite .vis{background:radial-gradient(circle at 50% 45%,#fff6e8,#ead8bf);display:grid;place-items:center;padding:28px;min-height:240px}
+.fx-boite .vis img{width:min(260px,70%);height:auto;animation:fx-flotte 5s ease-in-out infinite;filter:drop-shadow(0 30px 24px rgba(58,40,29,.35))}
+@keyframes fx-flotte{50%{transform:translateY(-10px) rotate(-6deg)}}
+.fx-boite .txt{padding:26px 26px 22px;position:relative}
+.fx-boite .txt .hand{font-size:20px}.fx-boite h3{font-size:34px;margin:2px 0 8px}
+.fx-boite p{color:var(--soft);font-size:15px;margin:0 0 12px}
+.fx-notes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.fx-notes span{font-size:12.5px;background:#f1e4d0;border-radius:999px;padding:4px 10px}
+.fx-boite dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0 0 16px;font-size:14px}.fx-boite dt{font-size:11.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}.fx-boite dd{margin:0}
+.fx-calc{background:#f6ede0;border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.fx-calc b{display:block;font:700 22px Fraunces,serif;color:var(--coffee);font-variant-numeric:tabular-nums}.fx-calc span{font-size:11.5px;color:var(--soft)}
+.fx-boite .ferme{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#f1e4d0;cursor:pointer;font-size:18px;line-height:1;color:var(--ink)}
+.fx-boite .note{font-size:12px;color:var(--soft);margin:10px 0 0}
+
+/* Dernier appel : une tasse et quelques grains */
+.final{position:relative;overflow:hidden}
+.final>*{position:relative;z-index:1}
+.fx-final-tasse{position:absolute!important;z-index:0!important;right:-90px;top:50%;width:360px;height:auto;transform:translateY(-50%) rotate(var(--fr,0deg));opacity:.22;pointer-events:none}
+@media(max-width:700px){.fx-final-tasse{width:260px;right:-110px;opacity:.16}}
+
+/* Sans JavaScript ou « réduire les animations » : tout est posé, rien ne bouge. */
+html:not(.fx-on) .fx-recit,html:not(.fx-on) .fx-grain-s{height:auto}
+html:not(.fx-on) .fx-scene{position:relative;height:auto;padding:56px 0;overflow:visible}
+html:not(.fx-on) .fx-tasse{display:none}
+html:not(.fx-on) .fx-etape{position:static;opacity:1;filter:none;transform:none;grid-area:auto;margin-bottom:20px}
+html:not(.fx-on) .fx-etapes{grid-template-columns:1fr}
+html:not(.fx-on) .fx-fiche{grid-area:auto}
+html:not(.fx-on) .fx-fiche li{opacity:1;transform:none}
+html:not(.fx-on) .fx-grain-t,html:not(.fx-on) .fx-prix,html:not(.fx-on) .fx-grain-n{position:static;opacity:1;transform:none;margin:10px auto}
+html:not(.fx-on) .fx-points{display:none}
+html:not(.fx-on) .fx-tourne{transform:none;margin:20px auto}
+html:not(.fx-on) .fx-ligne{transform:none}
+html:not(.fx-on) .fx-net{opacity:1;filter:none;transform:none}

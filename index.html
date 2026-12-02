@@ -154,7 +154,8 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
 .sumup .btn{white-space:nowrap}
 @media(max-width:760px){.sumup{grid-template-columns:1fr;padding:20px}.sumup .logo-c{display:none}.sumup .btn{text-align:center}}
 </style>
-<script src="/assets/anim.js" defer></script></head><body>
+<link rel="stylesheet" href="/assets/effets.css">
+<script src="/assets/anim.js" defer></script><script src="/assets/effets.js" defer></script></head><body>
 <header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="#outils">Les outils</a><a href="/guides/">Guides</a><a href="/connexion/" id="nav-compte">Se connecter</a></nav></header>
 <main class="wrap">
 <div class="hero">
@@ -182,7 +183,34 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
   <div class="t-marge"><span>Marge</span><b>3,25 €</b><i>85 %</i></div>
   <figcaption>Exemple, prix d'achat moyens HT</figcaption>
  </figure>
+ <div class="fx-grains" aria-hidden="true" data-fx-grains>
+  <img class="fx-g" src="/assets/effets/grain-0.webp" alt="" style="--x:-7%;--y:6%;--w:92px;--b:5px;--r:-20deg" data-p=".35">
+  <img class="fx-g" src="/assets/effets/grain-3.webp" alt="" style="--x:47%;--y:-4%;--w:46px;--b:1.5px;--r:30deg" data-p=".12">
+  <img class="fx-g" src="/assets/effets/grain-1.webp" alt="" style="--x:96%;--y:58%;--w:110px;--b:7px;--r:60deg" data-p=".5">
+  <img class="fx-g" src="/assets/effets/grain-4.webp" alt="" style="--x:40%;--y:92%;--w:58px;--b:0px;--r:-50deg" data-p=".2">
+ </div>
 </div>
+
+<section class="fx-recit fx-plein" id="recit" aria-label="Comment se calcule le coût d'une tasse" data-fx-recit>
+ <div class="fx-scene">
+  <div class="fx-tasse" aria-hidden="true"><img src="/assets/effets/tasse.webp" alt="" loading="lazy" width="640" height="640"></div>
+  <div class="fx-grains" aria-hidden="true" data-fx-grains>
+   <img class="fx-g" src="/assets/effets/grain-2.webp" alt="" style="--x:8%;--y:18%;--w:120px;--b:8px;--r:20deg" data-p=".6" loading="lazy">
+   <img class="fx-g" src="/assets/effets/grain-5.webp" alt="" style="--x:84%;--y:12%;--w:70px;--b:2px;--r:-35deg" data-p=".3" loading="lazy">
+   <img class="fx-g" src="/assets/effets/grain-0.webp" alt="" style="--x:78%;--y:80%;--w:140px;--b:10px;--r:80deg" data-p=".8" loading="lazy">
+  </div>
+  <div class="fx-etapes">
+   <div class="fx-etape on" data-e="0"><span class="num">01 · Le café</span><h2>18 grammes de grains,<br><em>0,34 €.</em></h2><p>Le premier poste d'un cappuccino : la dose de café, au prix où vous l'achetez, pas au prix du catalogue.</p></div>
+   <div class="fx-etape" data-e="1"><span class="num">02 · Tout le reste</span><h2>Lait, gobelet, électricité :<br><em>0,23 €.</em></h2><p>Ce que l'on oublie toujours : 15 cl de lait, un gobelet, et le courant de la machine pour chaque tasse.</p></div>
+   <div class="fx-etape" data-e="2"><span class="num">03 · Le résultat</span><h2>Coût de la tasse :<br><em>0,57 €.</em></h2><p>Vendu 4,20 € TTC, votre cappuccino vous laisse 3,25 € de marge. Combien laissent les autres boissons de votre carte ?</p><a class="btn" href="/ma-fiche/" data-tn-emplacement="recit">Faire le calcul avec mes prix</a></div>
+   <div class="fx-fiche" aria-hidden="true">
+    <h3>Cappuccino</h3><small>vendu 4,20 € TTC · exemple</small>
+    <ul><li data-l="0"><span>Café · 18 g</span><b>0,34 €</b></li><li data-l="1"><span>Lait · 15 cl</span><b>0,16 €</b></li><li data-l="1"><span>Gobelet</span><b>0,06 €</b></li><li data-l="1"><span>Électricité machine</span><b>0,01 €</b></li><li data-l="2" class="tot"><span>Coût de la tasse</span><b>0,57 €</b></li></ul>
+   </div>
+  </div>
+  <div class="fx-points" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+ </div>
+</section>
 
 <section class="sumup" aria-labelledby="sumup-t">
  <div class="logo-c" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 11h3M13 11h3M8 15h3M13 15h3"/></svg></div>
@@ -243,6 +271,8 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
     <button type="button" style="--t:#24364f" data-m="#24364f" data-m2="#8fa6c4" aria-pressed="false" aria-label="Bleu nuit"></button>
     <button type="button" style="--t:#b4553a" data-m="#b4553a" data-m2="#ebb196" aria-pressed="false" aria-label="Terracotta"></button>
    </div></div>
+   <div class="fx-tpe-zone">
+   <div class="fx-tpe" aria-hidden="true" data-fx-tpe><div class="fx-carte"></div><div class="corps"><div class="ecran"><div>4,20 €<small>Cappuccino · sans contact</small></div><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div><div class="bas"></div></div></div>
    <div class="tdb" id="tdb" aria-label="Exemple de tableau de bord personnalisé">
     <div class="tdb-haut"><span class="tdb-logo" id="tdb-logo">VC</span><div style="min-width:0"><b id="tdb-titre">Votre café</b><small>Aujourd'hui · mis à jour à 16 h 42</small></div><span class="live">● En direct</span></div>
     <div class="tdb-corps">
@@ -253,11 +283,17 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
      </div>
     </div>
    </div>
+   </div>
    <p class="va-note">Exemple avec des chiffres fictifs. Tapez le nom de votre café et choisissez une couleur.</p>
   </div>
  </div>
  <div class="va-cta"><a class="btn" href="/ma-fiche/" data-tn-emplacement="valeur">Commencer par ma fiche gratuite</a><a class="vers-essai" href="mailto:amouremilien@gmail.com?subject=Mon%20tableau%20de%20bord%20Tasse%20Nette&amp;body=Bonjour%2C%0A%0ANom%20du%20caf%C3%A9%20%3A%20%0AVille%20%3A%20%0A" data-tn-emplacement="valeur_tdb">Demander mon tableau de bord personnalisé</a></div>
 </section>
+
+<div class="fx-defile fx-plein" aria-hidden="true" data-fx-defile>
+ <div class="fx-ligne" data-v="-1"><span>Café · </span><span class="v">Lait · Gobelet · Électricité · </span><span>Café · Lait · </span><span class="v">Gobelet · Électricité · </span><span>Café · Lait</span></div>
+ <div class="fx-ligne b" data-v="1"><span>au centime près · </span><span class="v">chaque tasse · </span><span>au centime près · </span><span class="v">chaque tasse · </span><span>au centime près</span></div>
+</div>
 
 <section class="s" id="outils">
  <span class="hand">Tout est gratuit</span>
@@ -270,6 +306,30 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
   <a href="/energie/"><b>Énergie</b><span>Repérer ce qui consomme pour rien, la nuit comme le jour, lu sur votre compteur Linky.</span></a>
   <a href="/carte/"><b>La carte des prix</b><span>Situer votre café : le prix médian payé par les cafés, département par département.</span></a>
  </div>
+</section>
+
+<section class="fx-grain-s fx-plein" aria-labelledby="grain-t" data-fx-grain>
+ <div class="fx-scene">
+  <div class="fx-grain-t"><span class="hand">Prix du café en grains, en France</span><h2 id="grain-t">Le même grain, <em>trois prix de revient.</em></h2></div>
+  <div class="fx-tourne" role="img" aria-label="Un grain de café qui tourne sur lui-même"></div>
+  <div class="fx-prix p1"><b>Mélange pour bars</b><span>11 à 14 € le kilo HT</span><strong>0,23 € <small>la dose de 18 g</small></strong></div>
+  <div class="fx-prix p2"><b>Café de torréfacteur</b><span>14 à 22 € le kilo HT</span><strong>0,32 € <small>la dose de 18 g</small></strong></div>
+  <div class="fx-prix p3"><b>Café de spécialité</b><span>22 à 65 € le kilo HT</span><strong>0,72 € <small>la dose à 40 €/kg</small></strong></div>
+  <p class="fx-grain-n">Fourchettes nationales indicatives (voir <a href="/guides/prix-cafe-en-grains-professionnel/">notre guide</a>). Avec votre compte, comparez votre prix aux cafés de votre département.</p>
+ </div>
+</section>
+
+<section class="s" id="origines" aria-labelledby="orig-t">
+ <span class="hand">Ce que coûte une origine</span>
+ <h2 id="orig-t">Le bon café, <em style="color:var(--crema-t);font-weight:500">au bon prix.</em></h2>
+ <p>Choisissez un grain : nous traduisons son prix au kilo en coût par tasse, et en marge sur un espresso vendu 2 €.</p>
+ <div class="fx-origines" data-fx-origines>
+  <button type="button" data-o="ethiopie"><img src="/assets/effets/origine-ethiopie.webp" alt="" loading="lazy" width="440" height="440"><b>Éthiopie</b><span>Floral, agrumes</span></button>
+  <button type="button" data-o="bresil"><img src="/assets/effets/origine-bresil.webp" alt="" loading="lazy" width="440" height="440"><b>Brésil</b><span>Chocolat, noisette</span></button>
+  <button type="button" data-o="colombie"><img src="/assets/effets/origine-colombie.webp" alt="" loading="lazy" width="440" height="440"><b>Colombie</b><span>Caramel, fruits rouges</span></button>
+  <button type="button" data-o="inde"><img src="/assets/effets/origine-inde.webp" alt="" loading="lazy" width="440" height="440"><b>Inde</b><span>Épicé, corsé</span></button>
+ </div>
+ <dialog class="fx-boite" id="fx-boite" aria-labelledby="fx-b-nom"><div class="in"><div class="vis"><img id="fx-b-img" alt="" width="440" height="440"></div><div class="txt"><button type="button" class="ferme" aria-label="Fermer">×</button><span class="hand" id="fx-b-type"></span><h3 id="fx-b-nom"></h3><p id="fx-b-desc"></p><div class="fx-notes" id="fx-b-notes"></div><dl id="fx-b-dl"></dl><div class="fx-calc" id="fx-b-calc"></div><p class="note">Prix torréfié HT indicatifs, à titre d'exemple. Le vôtre dépend du torréfacteur, du lot et des volumes.</p></div></div></dialog>
 </section>
 
 <section class="s" id="engagements">
@@ -314,7 +374,7 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
 <div data-tn-question></div>
 </section>
 
-<div class="final"><h2>Votre carte, boisson par boisson,<br class="br-l">sur une page.</h2><div><a class="btn" href="/ma-fiche/" data-tn-emplacement="bas">Faire ma fiche gratuite</a><small>Cinq minutes, sans compte.</small></div></div>
+<div class="final"><img class="fx-final-tasse" src="/assets/effets/tasse.webp" alt="" aria-hidden="true" loading="lazy" width="640" height="640"><h2>Votre carte, boisson par boisson,<br class="br-l">sur une page.</h2><div><a class="btn" href="/ma-fiche/" data-tn-emplacement="bas">Faire ma fiche gratuite</a><small>Cinq minutes, sans compte.</small></div></div>
 <footer><a href="/ma-fiche/">Fiche de rentabilité</a><a href="/cout-de-revient/">Coût de revient par boisson</a><a href="/guides/cout-de-revient-cappuccino/">Coût de revient d'un cappuccino</a><a href="/guides/prix-cafe-en-grains-professionnel/">Prix du café en grains</a><a href="/guides/prix-de-vente-cafe-coffee-shop/">Prix de vente d'un café</a><a href="/guides/prix-lait-gobelets-professionnel/">Prix du lait et des gobelets</a><a href="/guides/consommation-electrique-machine-espresso/">Consommation d'une machine espresso</a><a href="/carte/">Carte des prix</a><a href="/partenaires/">Torréfacteurs partenaires</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="#" data-tn-cookies>Gérer les cookies</a></footer>
 </main>
 <div class="colle" id="colle"><span>Gratuit, en 5 minutes.<br>Sans compte.</span><a class="btn" href="/ma-fiche/" data-tn-emplacement="mobile_barre">Faire ma fiche</a></div>
