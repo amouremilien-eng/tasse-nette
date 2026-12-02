@@ -84,53 +84,34 @@
     a.addEventListener('pointerleave', () => { a.style.transform = ''; });
   });
 
-  /* ——— Tout ce qui suit le défilement ——— */
-  const hero = $('[data-fx-hero]'), recit = $('[data-fx-recit]'), grain = $('[data-fx-grain]'), defile = $('[data-fx-defile]'), fin = $('.final.fx-plein');
-  const R = recit && { verse: recit.querySelector('.fx-r-verse'), latte: recit.querySelector('.fx-r-latte'), etapes: $$('.fx-etape', recit), lignes: $$('.fx-fiche li', recit), points: $$('.fx-points i', recit) };
-  const G = grain && { z: grain.querySelector('.fx-tourne-z'), t: grain.querySelector('.fx-tourne'), pts: $$('.fx-pt', grain), fin: grain.querySelector('.fx-grain-fin') };
-  const lignes = defile ? $$('.fx-ligne', defile) : [];
-  const bords = $$('.fx-bords img'), tdb3d = $('.fx-tdb-3d'), finFond = fin && fin.querySelector('.fx-fin-fond');
-  let M = {}, vh = innerHeight;
-  const haut = el => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
-  const mesure = () => {
-    vh = innerHeight;
-    const zone = el => el ? { t: haut(el), h: el.offsetHeight } : null;
-    M = { recit: zone(recit), grain: zone(grain), defile: zone(defile), demo: zone(demo), fin: zone(fin),
-      bords: bords.map(b => zone(b.closest('section'))), lw: lignes.map(l => l.scrollWidth) };
-    tic || (tic = requestAnimationFrame(maj));
-  };
-  let etape = -1, frame = -1, tic = 0, joue = null;
-  const pres = z => z && scrollY + vh > z.t - 200 && scrollY < z.t + z.h + 200;
-  const maj = () => {
-    tic = 0; const y = scrollY;
-    if (hero && y < vh * 1.3) { const p = borne(y / (vh * .9));
-      hero.style.setProperty('--hs', (1 + p * 1.4).toFixed(3)); hero.style.setProperty('--hy', (p * vh * .3).toFixed(1) + 'px'); hero.style.setProperty('--ho', (1 - p * 1.2).toFixed(3)); }
-    if (R && pres(M.recit)) { const p = borne((y - M.recit.t) / (M.recit.h - vh)), e = p < .36 ? 0 : p < .68 ? 1 : 2;
-      const sv = borne((p - .26) / .12);
-      R.verse.style.opacity = (1 - sv).toFixed(3); R.verse.style.transform = `translate3d(0,${(-sv * 8).toFixed(2)}vh,0) scale(${(1 + sv * .15).toFixed(3)})`;
-      R.latte.style.opacity = sv.toFixed(3); R.latte.style.transform = `scale(${(1.35 - borne((p - .3) / .7) * .45).toFixed(3)}) rotate(${(p * 30).toFixed(2)}deg)`;
-      const j = p < .34 && p >= 0; if (j !== joue) { joue = j; recit.classList.toggle('fx-joue', j); }
-      if (e !== etape) { etape = e; R.etapes.forEach((x, i) => x.classList.toggle('on', i === e)); R.points.forEach((x, i) => x.classList.toggle('on', i === e)); R.lignes.forEach(li => li.classList.toggle('on', +li.dataset.l <= e)); }
-    } else if (joue) { joue = false; recit.classList.remove('fx-joue'); }
-    if (G && M.grain && scrollY + vh * 2 > M.grain.t) grain.classList.add('fx-charge');
-    if (G && pres(M.grain)) { const p = borne((y - M.grain.t) / (M.grain.h - vh));
-      const f = Math.floor(borne(p / .72) * 35.99 * 1.5) % 36;
-      if (f !== frame) { frame = f; G.t.style.backgroundPosition = `${(f % 6) * 20}% ${Math.floor(f / 6) * 20}%`; }
-      G.pts.forEach((x, i) => x.classList.toggle('on', p > .1 + i * .19 && p < .74));
-      const s = borne((p - .72) / .2);
-      G.z.style.setProperty('--gs', (1 - s * .55).toFixed(3)); G.z.style.setProperty('--gy', (-s * vh * .42).toFixed(1) + 'px'); G.z.style.setProperty('--go', (1 - s * 1.1).toFixed(3));
-      G.fin.classList.toggle('on', p > .8);
-    }
-    if (pres(M.defile)) { const k = (y + vh - M.defile.t) / (vh + M.defile.h);
-      lignes.forEach((l, i) => { const v = +l.dataset.v, w = M.lw[i] * .5; l.style.setProperty('--dx', ((v > 0 ? -.5 : -.05) * w + k * .45 * w * v).toFixed(1) + 'px'); }); }
-    if (tdb3d && pres(M.demo)) { const p = borne((y + vh - M.demo.t) / (vh * .9));
-      tdb3d.style.setProperty('--tx', (16 - p * 12).toFixed(2) + 'deg'); tdb3d.style.setProperty('--ty', (-14 + p * 10).toFixed(2) + 'deg'); }
-    bords.forEach((b, i) => { const z = M.bords[i]; if (!pres(z)) return; const c = (y + vh / 2 - (z.t + z.h / 2)), pv = +b.dataset.p || .3;
-      b.style.setProperty('--py', (-c * pv).toFixed(1) + 'px'); b.style.setProperty('--pr', (c * pv * .12).toFixed(1) + 'deg'); });
-    if (finFond && pres(M.fin)) { const p = (y + vh - M.fin.t) / (vh + M.fin.h); finFond.style.setProperty('--fy', ((1 - p) * 60).toFixed(1) + 'px'); }
-  };
-  addEventListener('scroll', () => { if (!tic) tic = requestAnimationFrame(maj); }, { passive: true });
-  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(mesure, 120); });
-  addEventListener('load', mesure); document.fonts && document.fonts.ready.then(mesure);
-  mesure();
+  /* ——— Scènes qui jouent seules, en fond (le défilement n'est jamais piloté) ——— */
+  const vu = (el, f, marge = '0px') => el && new IntersectionObserver(([e]) => f(e.isIntersecting), { rootMargin: marge, threshold: .2 }).observe(el);
+
+  // Récit : 01 → 02 → 03 en boucle, tant qu'il est à l'écran
+  const recit = $('[data-fx-recit]');
+  if (recit) {
+    const etapes = $$('.fx-etape', recit), lignes = $$('.fx-fiche li', recit), points = $$('.fx-points i', recit);
+    let e = 0, t = 0;
+    const montre = n => { e = n; recit.dataset.e = n; recit.classList.toggle('fx-joue', n === 0);
+      etapes.forEach((x, i) => x.classList.toggle('on', i === n)); points.forEach((x, i) => x.classList.toggle('on', i === n));
+      lignes.forEach(li => li.classList.toggle('on', +li.dataset.l <= n)); };
+    montre(0);
+    const suite = () => { montre((e + 1) % 3); t = setTimeout(suite, e === 2 ? 6000 : 4200); };
+    points.forEach((pt, i) => { pt.style.cursor = 'pointer'; pt.addEventListener('click', () => { clearTimeout(t); montre(i); t = setTimeout(suite, 6000); }); });
+    vu(recit, v => { clearTimeout(t); recit.classList.toggle('fx-joue', v && e === 0); if (v) t = setTimeout(suite, 4200); });
+  }
+
+  // Le même grain : il tourne seul, les trois prix s'affichent l'un après l'autre
+  const grain = $('[data-fx-grain]');
+  if (grain) {
+    const tg = grain.querySelector('.fx-tourne'), pts = $$('.fx-pt', grain);
+    let raf = 0, t0 = 0, f0 = -1, tp = 0, k = 0;
+    const tour = n => { const f = Math.floor((n - t0) / 70) % 36; if (f !== f0) { f0 = f; tg.style.backgroundPosition = `${(f % 6) * 20}% ${Math.floor(f / 6) * 20}%`; } raf = requestAnimationFrame(tour); };
+    const prix = () => { pts.forEach((x, i) => x.classList.toggle('on', i < k)); k = k >= 3 ? 0 : k + 1; tp = setTimeout(prix, k === 0 ? 4000 : 1400); };
+    vu(grain, () => grain.classList.add('fx-charge'), '600px');
+    vu(grain, v => { cancelAnimationFrame(raf); clearTimeout(tp); if (v) { t0 = performance.now(); raf = requestAnimationFrame(tour); k = 1; prix(); } });
+  }
+
+  // Bandeau : contenu doublé pour une boucle sans à-coup
+  $$('[data-fx-defile] .fx-ligne').forEach(l => { l.innerHTML += l.innerHTML; });
 })();
