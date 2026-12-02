@@ -17,7 +17,7 @@ summary{transition:color .2s}summary:hover{color:var(--coffee)}
 @keyframes tn-ouvre{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .tn-bump{animation:tn-bump .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes tn-bump{40%{transform:scale(1.08);color:var(--crema-t,#ba7932)}}
-.res b,.k b{display:inline-block}
+.k b{transform-origin:left center}
 .tn-vapeur{display:inline-block;vertical-align:-4px;margin-right:6px}
 .tn-vapeur path{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;opacity:0;animation:tn-vap 3.2s ease-in-out infinite}
 .tn-vapeur path:nth-child(2){animation-delay:1s}.tn-vapeur path:nth-child(3){animation-delay:2s}
