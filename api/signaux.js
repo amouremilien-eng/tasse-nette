@@ -112,9 +112,33 @@ async function recherches() {
   return { lignes: (j.rows || []).map((r) => ({ requete: r.keys[0], clics: r.clicks, impressions: r.impressions, position: Math.round(r.position * 10) / 10 })) };
 }
 
-const OUVERTES = { bodacc, entreprises, presse, meteo };
+// Séries FRED utiles à un coffee shop (une série absente ou en erreur est simplement ignorée)
+const FRED = [
+  ['Café', 'PCOFFOTMUSDM', 'Arabica', 'US¢/lb'], ['Café', 'PCOFFROBUSDM', 'Robusta', 'US¢/lb'],
+  ['Café', 'CP0121EZ19M086NEST', 'Café, thé, cacao en rayon (zone euro)', 'indice'],
+  ['Boissons et pâtisserie', 'PCOCOUSDM', 'Cacao', '$/t'], ['Boissons et pâtisserie', 'PSUGAISAUSDM', 'Sucre (mondial)', 'US¢/lb'],
+  ['Boissons et pâtisserie', 'PTEAUSDM', 'Thé', 'US¢/kg'],
+  ['Boissons et pâtisserie', 'PWHEAMTUSDM', 'Blé', '$/t'], ['Boissons et pâtisserie', 'PSOYBUSDM', 'Soja (laits végétaux)', '$/t'],
+  ['Boissons et pâtisserie', 'PORANGUSDM', 'Oranges (jus)', '$/lb'], ['Boissons et pâtisserie', 'PBANSOPUSDM', 'Bananes (smoothies)', '$/t'],
+  ['Boissons et pâtisserie', 'CP0114EZ19M086NEST', 'Lait, fromage et œufs (zone euro)', 'indice'],
+  ['Énergie et change', 'PNGASEUUSDM', 'Gaz naturel (Europe)', '$/MMBtu'], ['Énergie et change', 'POILBREUSDM', 'Pétrole Brent (transport)', '$/baril'],
+  ['Énergie et change', 'CP0451EZ19M086NEST', 'Électricité des ménages (zone euro)', 'indice'], ['Énergie et change', 'EXUSEU', 'Euro en dollars', '$ pour 1 €'],
+  ['Marché', 'CP0110EZ19M086NEST', 'Alimentation (zone euro)', 'indice'], ['Marché', 'CP1111EZ19M086NEST', 'Prix en cafés et restaurants (zone euro)', 'indice'],
+  ['Marché', 'CP1111FRM086NEST', 'Prix en cafés et restaurants (France)', 'indice'],
+];
+async function cours() {
+  const n = Object.keys(process.env).find((k) => /^FRED/i.test(k)); const k = n && process.env[n].trim();
+  if (!k) throw new Error('Clé FRED absente');
+  const r = await Promise.allSettled(FRED.map(async ([groupe, id, nom, unite]) => ({ groupe, id, nom, unite, points: (await get(`https://api.stlouisfed.org/fred/series/observations?series_id=${id}&api_key=${k}&file_type=json&frequency=m&observation_start=${jours(800)}`)).observations.filter((o) => o.value !== '.').map((o) => [o.date, +(+o.value).toFixed(2)]) })));
+  r.forEach((x, i) => x.status === 'rejected' && console.error('fred', FRED[i][1], x.reason.message));
+  const series = r.filter((x) => x.status === 'fulfilled' && x.value.points.length > 2).map((x) => x.value);
+  if (!series.length) throw new Error('FRED vide');
+  return { series };
+}
+
+const OUVERTES = { bodacc, entreprises, presse, meteo, cours };
 const A_CLE = { youtube, pubs, emploi, places, recherches };
-const DUREE = { meteo: 3 * 3600, presse: 3600 };
+const DUREE = { meteo: 3 * 3600, presse: 3600, cours: 12 * 3600 };
 
 module.exports = async (req, res) => {
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return res.status(405).end(); }

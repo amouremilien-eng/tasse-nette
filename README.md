@@ -39,3 +39,33 @@ Tableau de bord GA4 réservé à l'équipe (trafic + parcours visite → outil �
 - `SUPABASE_SECRET_KEY` : clé secrète Supabase, pour la liste des contacts (`api/contacts.js` : inscriptions cafés + demandes partenaires).
 
 Sans ces variables, la page affiche des données d'exemple. Ouvrir `/pilotage/` marque le navigateur comme interne : `assets/suivi.js` n'y charge plus GTM.
+
+## Brancher les caisses (`/caisse/` + `api/caisse.js`)
+
+Le café connecté clique « Brancher SumUp » (ou Zettle), autorise Tasse Nette chez sa caisse, et ses vraies ventes remplacent l'exemple. Lecture seule. Les jetons sont chiffrés (AES-256-GCM) avant d'être enregistrés dans la table `caisses_connectees` (migration `20261201200000`), que seule la clé secrète peut lire.
+
+Adresse de retour à déclarer chez chaque caisse : `https://www.tassenette.fr/api/caisse?action=retour`
+
+Variables Vercel :
+
+- `CAISSE_CLE` : 32 caractères aléatoires ou plus (`openssl rand -base64 32`). La changer débranche toutes les caisses.
+- `SUPABASE_SECRET_KEY` : déjà utilisée par `/pilotage/`.
+- SumUp : `SUMUP_CLIENT_ID`, `SUMUP_CLIENT_SECRET` (appli OAuth créée sur me.sumup.com > Développeurs). `SUMUP_SCOPES` facultatif, par défaut `user.profile_readonly transactions.history sales.read`.
+- Zettle : `ZETTLE_CLIENT_ID`, `ZETTLE_CLIENT_SECRET` (appli publique créée sur developer.zettle.com, droit `READ:PURCHASE`).
+
+Une caisse sans ses identifiants s'affiche « bientôt ». Toutes les caisses passent par le même format de vente et le même calcul (`api/_caisses/rapport.js`, aussi utilisé par `caisse/sumup-sync.js`). Pour en ajouter une : un fichier dans `api/_caisses/` sur le modèle de `zettle.js`.
+
+Lightspeed (K-Series) et Zelty n'ont pas d'accès libre : Lightspeed demande un accès partenaire validé, Zelty une inscription à sa place de marché pour obtenir une clé API par restaurant.
+
+## Moteur de coût par produit (`assets/moteur.js`)
+
+Calcul générique, valable pour tout commerce qui transforme ce qu'il vend (café, boulangerie, bar, glacier…) :
+coût complet = matière (recette × prix d'achat, pertes comprises) + coûts partagés répartis (électricité, personnel d'un créneau…),
+puis marge, prix conseillé et impact d'une hausse d'un prix d'achat.
+
+- `TNMoteur.analyser({ ingredients, produits, partages, ventes, tva })` : coût, marge et taux par produit, 3 conseils de prix.
+- `TNMoteur.impact(entree, 'cafe', 0.15)` : ce que coûte une hausse de 15 % du café, par produit et sur la période.
+- Coûts partagés répartis au volume ou au temps de préparation (`secondes`), pour le personnel par créneau.
+- Profils de démarrage : `assets/moteur/profils.json` (coffee shop, boulangerie, bar à cocktails).
+- La fiche de rentabilité (`/ma-fiche/`) l'utilise déjà, avec des résultats identiques à l'ancien calcul.
+- Tests : `node --test tests/*.test.js`.

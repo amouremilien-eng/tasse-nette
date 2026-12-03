@@ -1,0 +1,54 @@
+{
+  "_note": "Profils de démarrage du moteur de coût (assets/moteur.js). Prix d'achat HT indicatifs, à remplacer par ceux du commerçant.",
+  "cafe": {
+    "nom": "Coffee shop",
+    "tva": 0.1,
+    "ingredients": {
+      "cafe": { "nom": "Café en grains", "prix": 19, "par": "kg" },
+      "lait": { "nom": "Lait", "prix": 1.05, "par": "L" },
+      "gobelet": { "nom": "Gobelet + couvercle", "prix": 0.06, "par": "piece" }
+    },
+    "produits": [
+      { "id": "esp", "nom": "Espresso", "prixTTC": 2.2, "secondes": 40, "composants": [{ "ingredient": "cafe", "quantite": 9, "unite": "g" }] },
+      { "id": "cap", "nom": "Cappuccino", "prixTTC": 4.2, "secondes": 70, "composants": [{ "ingredient": "cafe", "quantite": 18, "unite": "g" }, { "ingredient": "lait", "quantite": 150, "unite": "ml" }, { "ingredient": "gobelet", "quantite": 1, "part": 0.5 }] },
+      { "id": "lat", "nom": "Latte", "prixTTC": 4.5, "secondes": 75, "composants": [{ "ingredient": "cafe", "quantite": 18, "unite": "g" }, { "ingredient": "lait", "quantite": 250, "unite": "ml" }, { "ingredient": "gobelet", "quantite": 1, "part": 0.5 }] }
+    ],
+    "partages": [{ "nom": "Électricité machine", "montant": 2.13, "repartition": "volume", "volume": 150 }]
+  },
+  "boulangerie": {
+    "nom": "Boulangerie",
+    "tva": 0.055,
+    "ingredients": {
+      "farine": { "nom": "Farine T65", "prix": 0.75, "par": "kg" },
+      "beurre": { "nom": "Beurre de tourage", "prix": 9.5, "par": "kg", "perte": 0.03 },
+      "levure": { "nom": "Levure", "prix": 4.2, "par": "kg" },
+      "sucre": { "nom": "Sucre", "prix": 1.1, "par": "kg" },
+      "chocolat": { "nom": "Bâtons de chocolat", "prix": 12, "par": "kg" },
+      "sel": { "nom": "Sel", "prix": 0.6, "par": "kg" }
+    },
+    "produits": [
+      { "id": "bag", "nom": "Baguette", "prixTTC": 1.2, "secondes": 30, "composants": [{ "ingredient": "farine", "quantite": 160, "unite": "g" }, { "ingredient": "levure", "quantite": 2, "unite": "g" }, { "ingredient": "sel", "quantite": 3, "unite": "g" }] },
+      { "id": "cro", "nom": "Croissant", "prixTTC": 1.3, "secondes": 60, "composants": [{ "ingredient": "farine", "quantite": 30, "unite": "g" }, { "ingredient": "beurre", "quantite": 15, "unite": "g" }, { "ingredient": "sucre", "quantite": 4, "unite": "g" }, { "ingredient": "levure", "quantite": 1, "unite": "g" }] },
+      { "id": "pac", "nom": "Pain au chocolat", "prixTTC": 1.4, "secondes": 65, "composants": [{ "ingredient": "farine", "quantite": 30, "unite": "g" }, { "ingredient": "beurre", "quantite": 15, "unite": "g" }, { "ingredient": "chocolat", "quantite": 6, "unite": "g" }, { "ingredient": "levure", "quantite": 1, "unite": "g" }] }
+    ],
+    "partages": [{ "nom": "Électricité four", "montant": 18, "repartition": "temps" }]
+  },
+  "bar": {
+    "nom": "Bar à cocktails",
+    "tva": 0.2,
+    "ingredients": {
+      "rhum": { "nom": "Rhum blanc", "prix": 14, "par": "L" },
+      "aperitif": { "nom": "Apéritif amer", "prix": 13, "par": "L" },
+      "prosecco": { "nom": "Prosecco", "prix": 7, "par": "L" },
+      "citron": { "nom": "Citron vert", "prix": 0.25, "par": "piece" },
+      "menthe": { "nom": "Botte de menthe", "prix": 0.9, "par": "piece" },
+      "sirop": { "nom": "Sirop de sucre", "prix": 4, "par": "L" },
+      "eau": { "nom": "Eau gazeuse", "prix": 0.6, "par": "L" }
+    },
+    "produits": [
+      { "id": "moj", "nom": "Mojito", "prixTTC": 10, "secondes": 120, "composants": [{ "ingredient": "rhum", "quantite": 5, "unite": "cl" }, { "ingredient": "citron", "quantite": 0.5 }, { "ingredient": "menthe", "quantite": 0.15 }, { "ingredient": "sirop", "quantite": 2, "unite": "cl" }, { "ingredient": "eau", "quantite": 6, "unite": "cl" }] },
+      { "id": "spr", "nom": "Spritz", "prixTTC": 9, "secondes": 45, "composants": [{ "ingredient": "aperitif", "quantite": 6, "unite": "cl" }, { "ingredient": "prosecco", "quantite": 9, "unite": "cl" }, { "ingredient": "eau", "quantite": 3, "unite": "cl" }] }
+    ],
+    "partages": [{ "nom": "Barman 18 h-22 h", "montant": 96, "repartition": "temps" }]
+  }
+}
