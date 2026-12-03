@@ -56,21 +56,28 @@
 .va-liste .ic svg{width:20px;height:20px}.va-liste b{font-size:16.5px}.va-liste span{color:var(--soft);font-size:15px;line-height:1.45}
 .perso{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
 .perso input{flex:1 1 180px;max-width:260px;padding:9px 12px;font-size:15px}
-.teintes{display:flex;gap:8px;flex:none}@media(max-width:480px){.perso input{max-width:none;flex-basis:100%}}.teintes button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0;background:var(--t)}
-.teintes button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
-.tdb{--m:#6b4226;--m2:#d39a5c;background:#fffdf8;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(58,40,29,.6),0 1px 0 var(--line);font-variant-numeric:tabular-nums;transition:--m .4s}
-.tdb-haut{background:var(--m);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px;transition:background .45s}
-.tdb-logo{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--m);display:grid;place-items:center;font:700 16px Fraunces,Georgia,serif;transition:color .45s;flex:none}
-.tdb-haut b{font:700 19px Fraunces,Georgia,serif;display:block;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tdb-haut small{opacity:.8;font-size:12.5px;white-space:nowrap}@media(max-width:480px){.tdb-haut .live{display:none}}
-.tdb-haut .live{margin-left:auto;font-size:11.5px;background:#ffffff26;border-radius:999px;padding:4px 10px;white-space:nowrap}
-.tdb-corps{padding:16px 18px 18px;display:grid;gap:12px}
-.tdb-k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:520px){.tdb-k{grid-template-columns:1fr 1fr}}
-.tdb-k div{background:#f6ede0;border-radius:12px;padding:10px}.tdb-k b{display:block;font:700 19px Fraunces,Georgia,serif;color:var(--m);transition:color .45s}.tdb-k span{font-size:11.5px;color:var(--soft)}
-.tdb-bas{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}@media(max-width:520px){.tdb-bas{grid-template-columns:1fr}}
-.tdb-carte{border:1px solid #efdfc8;border-radius:14px;padding:12px 14px}.tdb-carte h4{margin:0 0 10px;font:600 13px Inter,sans-serif;color:var(--soft)}
-.tdb-barres{display:flex;align-items:flex-end;gap:7px;height:86px}.tdb-barres i{flex:1;border-radius:6px 6px 2px 2px;background:var(--m2);opacity:.85;transition:background .45s,height .6s cubic-bezier(.2,.7,.2,1)}.tdb-barres i:last-child{background:var(--m);opacity:1}
-.jours{display:flex;gap:7px;margin-top:5px}.jours span{flex:1;text-align:center;font-size:10.5px;color:var(--soft)}
-.tdb-top{list-style:none;margin:0;padding:0;font-size:13.5px}.tdb-top li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #eadac4}.tdb-top li:last-child{border:0}.tdb-top em{font-style:normal;color:var(--terra);font-size:12px}
+.teintes{display:flex;gap:6px;flex:none;padding:4px;border-radius:999px;background:var(--paper);box-shadow:0 1px 0 var(--line)}@media(max-width:480px){.perso input{max-width:none;flex-basis:100%}}.teintes button{width:28px;height:28px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px #0000001f;cursor:pointer;padding:0;background:var(--t);transition:transform .2s,box-shadow .2s}
+.teintes button:hover{transform:scale(1.08)}.teintes button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #0000001f,0 0 0 2px var(--paper),0 0 0 3.5px var(--t)}.teintes button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.tdb{--m:#6b4226;--m2:#d39a5c;background:#fffdf8;border-radius:20px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(58,40,29,.55),0 2px 6px -2px rgba(58,40,29,.12),0 0 0 1px rgba(107,66,38,.08);font-variant-numeric:tabular-nums;color:var(--ink)}
+.tdb-haut{background:var(--m);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;transition:background .45s}
+.tdb-logo{width:42px;height:42px;border-radius:50%;background:#fffdf8;color:var(--m);display:grid;place-items:center;font:700 15px Fraunces,Georgia,serif;letter-spacing:.02em;transition:color .45s;flex:none;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px currentColor}
+.tdb-haut b{font:700 19px Fraunces,Georgia,serif;display:block;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tdb-haut small{opacity:.78;font-size:12.5px;white-space:nowrap}@media(max-width:480px){.tdb-haut .live{display:none}}
+.tdb-haut .live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11.5px;background:#00000024;border-radius:999px;padding:5px 11px 5px 9px;white-space:nowrap}.tdb-haut .live i{width:7px;height:7px;border-radius:50%;background:#8fd6a0;box-shadow:0 0 0 0 #8fd6a088;animation:tdb-live 2.2s infinite}@keyframes tdb-live{70%{box-shadow:0 0 0 6px #8fd6a000}}@media(max-width:480px){.tdb-haut .live{display:none}}.tdb-k>*,.tdb-bas>*{min-width:0}
+.tdb-corps{padding:18px 20px 20px;display:grid;gap:16px}
+.tdb-k{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;padding-bottom:16px;border-bottom:1px solid #efe3d1}
+.tdb-k .tdb-une b{display:block;font:500 44px/1 Fraunces,Georgia,serif;letter-spacing:-.02em;color:var(--m);transition:color .45s;transform-origin:left center}.tdb-k .tdb-une span{display:block;font-size:13px;color:var(--soft);margin-top:6px}
+.tdb-k .tdb-une .tdb-delta{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:12px;color:var(--ok);background:#4d6b3f14;border-radius:999px;padding:3px 9px 3px 7px}.tdb-delta svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tdb-k dl{margin:0;display:grid}.tdb-k dl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed #eadac4}.tdb-k dl div:last-child{border:0}.tdb-k dt{font-size:12.5px;color:var(--soft)}.tdb-k dd{margin:0}.tdb-k dd b{font:600 17px Fraunces,Georgia,serif;color:var(--ink);display:inline-block}
+@media(max-width:520px){.tdb-k{grid-template-columns:1fr;gap:10px}.tdb-k .tdb-une b{font-size:38px}}
+.tdb-bas{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}@media(max-width:520px){.tdb-bas{grid-template-columns:1fr;gap:18px}}
+.tdb-carte h4{margin:0 0 12px;font:600 13px Inter,sans-serif;color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tdb-carte h4 small{font-weight:400;font-size:11.5px;color:var(--soft)}
+.tdb-graphe{position:relative}
+.tdb-barres{display:flex;align-items:flex-end;gap:6px;height:118px;border-bottom:1px solid #e6d6bf}.tdb-barres i{flex:1;border-radius:5px 5px 1px 1px;background:color-mix(in srgb,var(--m2) 55%,#fffdf8);transition:background .45s,height .6s cubic-bezier(.2,.7,.2,1)}.tdb-barres i:last-child{background:var(--m)}
+.tdb-obj{position:absolute;left:0;right:0;bottom:76%;border-top:1.5px dashed color-mix(in srgb,var(--m) 55%,transparent);pointer-events:none}.tdb-obj span{position:absolute;left:0;bottom:4px;font-size:10.5px;color:var(--soft);background:#fffdf8;padding:0 6px 0 0;border-radius:3px}
+.jours{display:flex;gap:6px;margin-top:6px}.jours span{flex:1;text-align:center;font-size:10.5px;color:var(--soft)}.jours span:last-child{color:var(--ink);font-weight:600}
+.tdb-top{list-style:none;margin:0;padding:0;display:grid;gap:12px}.tdb-top li{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:baseline}.tdb-top li>span{font-size:13.5px;font-weight:500}.tdb-top em{font-style:normal;font-size:12px;color:var(--terra);font-weight:500}
+.tdb-jauge{grid-column:1/-1;position:relative;height:5px;border-radius:3px;background:#f1e6d6}.tdb-jauge i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--terra)}.tdb-jauge::after{content:"";position:absolute;left:72%;top:-3px;bottom:-3px;width:2px;border-radius:1px;background:var(--ink);opacity:.55}
+.tdb-top small{grid-column:1/-1;font-size:11.5px;color:var(--soft)}.tdb-top small b{color:var(--ink);font-weight:600}
 .va-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
 .va-note{font-size:12.5px;color:var(--soft);margin:10px 0 0}
 section.s{padding:56px 0;border-top:1px solid var(--line)}
@@ -270,12 +277,19 @@ footer{padding:0 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wra
     <button type="button" style="--t:#b4553a" data-m="#b4553a" data-m2="#ebb196" aria-pressed="false" aria-label="Terracotta"></button>
    </div></div>
    <div class="fx-tdb-3d"><div class="tdb" id="tdb" aria-label="Exemple de tableau de bord personnalisé">
-    <div class="tdb-haut"><span class="tdb-logo" id="tdb-logo">VC</span><div style="min-width:0"><b id="tdb-titre">Votre café</b><small>Aujourd'hui · mis à jour à 16 h 42</small></div><span class="live">● En direct</span></div>
+    <div class="tdb-haut"><span class="tdb-logo" id="tdb-logo">VC</span><div style="min-width:0"><b id="tdb-titre">Votre café</b><small>Aujourd'hui, mis à jour à 16 h 42</small></div><span class="live"><i></i>Synchronisé avec SumUp</span></div>
     <div class="tdb-corps">
-     <div class="tdb-k"><div><b>412 €</b><span>marge du jour</span></div><div><b>168</b><span>boissons vendues</span></div><div><b>0,57 €</b><span>coût moyen / tasse</span></div><div><b>1,4 c</b><span>électricité / tasse</span></div></div>
+     <div class="tdb-k">
+      <div class="tdb-une"><b>412 €</b><span>de marge aujourd'hui</span><span class="tdb-delta"><svg viewBox="0 0 12 12"><path d="M3 7.5 6 4.5l3 3"/></svg>+9 % sur lundi dernier</span></div>
+      <dl><div><dt>Boissons vendues</dt><dd><b>168</b></dd></div><div><dt>Coût moyen d'une tasse</dt><dd><b>0,57 €</b></dd></div><div><dt>Électricité par tasse</dt><dd><b>1,4 c</b></dd></div></dl>
+     </div>
      <div class="tdb-bas">
-      <div class="tdb-carte"><h4>Marge des 7 derniers jours</h4><div class="tdb-barres"><i style="height:58%"></i><i style="height:66%"></i><i style="height:49%"></i><i style="height:72%"></i><i style="height:88%"></i><i style="height:96%"></i><i style="height:80%"></i></div><div class="jours"><span>mar</span><span>mer</span><span>jeu</span><span>ven</span><span>sam</span><span>dim</span><span>auj</span></div></div>
-      <div class="tdb-carte"><h4>À surveiller</h4><ul class="tdb-top"><li><span>Chai latte</span><em>marge 64 %</em></li><li><span>Mocha</span><em>marge 69 %</em></li><li><span>Café en grains</span><em>+4 % ce mois</em></li></ul></div>
+      <div class="tdb-carte"><h4>Marge sur 7 jours <small>en euros</small></h4><div class="tdb-graphe"><div class="tdb-barres"><i style="height:58%"></i><i style="height:66%"></i><i style="height:49%"></i><i style="height:72%"></i><i style="height:88%"></i><i style="height:96%"></i><i style="height:80%"></i></div><div class="tdb-obj"><span>objectif 380 €</span></div></div><div class="jours"><span>mar</span><span>mer</span><span>jeu</span><span>ven</span><span>sam</span><span>dim</span><span>auj</span></div></div>
+      <div class="tdb-carte"><h4>À surveiller <small>objectif 72 %</small></h4><ul class="tdb-top">
+       <li><span>Chai latte</span><em>marge 64 %</em><span class="tdb-jauge"><i style="width:64%"></i></span><small>Prix conseillé <b>5,10 €</b> au lieu de 4,80 €</small></li>
+       <li><span>Mocha</span><em>marge 69 %</em><span class="tdb-jauge"><i style="width:69%"></i></span><small>Prix conseillé <b>4,90 €</b> au lieu de 4,70 €</small></li>
+       <li><span>Café en grains</span><em>+4 % ce mois</em><small>Hausse du torréfacteur, déjà comptée</small></li>
+      </ul></div>
      </div>
     </div>
    </div></div>
