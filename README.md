@@ -55,6 +55,10 @@ Variables Vercel :
 
 Une caisse sans ses identifiants s'affiche « bientôt ». Toutes les caisses passent par le même format de vente et le même calcul (`api/_caisses/rapport.js`, aussi utilisé par `caisse/sumup-sync.js`). Pour en ajouter une : un fichier dans `api/_caisses/` sur le modèle de `zettle.js`.
 
+**Square** (`api/_caisses/square.js`) : appli gratuite sur developer.squareup.com, droits `MERCHANT_PROFILE_READ ORDERS_READ`, même adresse de retour. Variables : `SQUARE_CLIENT_ID` (Application ID), `SQUARE_CLIENT_SECRET`, et `SQUARE_ENV=sandbox` pour tester.
+
+**Toutes les autres caisses : `/brancher-ma-caisse/`.** Le café choisit sa caisse ; sans branchement direct, il dépose l'export de ses ventes (CSV ou .xlsx). `assets/import-ventes.js` lit le fichier dans le navigateur, reconnaît les colonnes (produit, quantité, montant, date, heure, ticket ; modifiables à la main) et n'envoie que les lignes utiles à `POST /api/caisse?action=import`, qui renvoie le même rapport. Rien n'est enregistré. Tests : `node --test tests/*.test.js`.
+
 Lightspeed (K-Series) et Zelty n'ont pas d'accès libre : Lightspeed demande un accès partenaire validé, Zelty une inscription à sa place de marché pour obtenir une clé API par restaurant.
 
 ## Moteur de coût par produit (`assets/moteur.js`)

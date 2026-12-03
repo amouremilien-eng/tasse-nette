@@ -1,0 +1,169 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/compte.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/assets/vendor/supabase-js-2.45.4/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"></script>
+<script src="/assets/compte.js"></script>
+<script src="/assets/suivi.js"></script>
+<script src="/assets/import-ventes.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Brancher ma caisse, quelle qu'elle soit · Tasse Nette</title>
+<meta name="description" content="SumUp, Zettle, Square en un clic, ou n'importe quelle caisse par son fichier d'export : Tasse Nette lit vos ventes et calcule la marge de chaque boisson.">
+<link rel="canonical" href="https://www.tassenette.fr/brancher-ma-caisse/">
+<style>
+.pg{max-width:980px;margin:10px auto 72px;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.pg h1{font-size:clamp(32px,5.4vw,48px);margin:6px 0 10px}.pg .chapo{font-size:18px;color:var(--soft);max-width:640px;margin:0 0 30px}
+.pg h2{font-size:24px;margin:0 0 4px}.pg .sous{color:var(--soft);margin:0 0 16px;font-size:15px}
+.carte{background:var(--paper);border-radius:24px;padding:24px max(18px,3vw);margin-bottom:22px;box-shadow:0 1px 0 var(--line)}
+.caisses{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.caisses button{font:inherit;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:13px 14px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:3px;min-height:72px;transition:border-color .2s,transform .2s}
+.caisses button:hover{border-color:var(--crema);transform:translateY(-1px)}.caisses button:focus-visible{outline:2px solid var(--crema-t);outline-offset:2px}
+.caisses b{font-family:Fraunces,Georgia,serif;font-size:18px;color:var(--coffee)}.caisses small{font-size:12.5px;color:var(--soft)}
+.caisses .clic small{color:var(--ok);font-weight:600}.caisses .on{background:#e5ecdc;border-color:#b9c9a9}
+.depot{display:block;border:2px dashed #cfae86;border-radius:20px;padding:30px 18px;text-align:center;cursor:pointer;background:#fffdf8;transition:background .2s,border-color .2s}
+.depot.survol{background:#f6ead8;border-color:var(--crema-t)}.depot:focus-within{outline:2px solid var(--crema-t);outline-offset:3px}
+.depot b{font-family:Fraunces,Georgia,serif;font-size:21px;color:var(--coffee);display:block}.depot span{color:var(--soft);font-size:14px}
+.astuce{font-size:14px;color:var(--soft);background:#f6ecdc;border-radius:14px;padding:12px 14px;margin:14px 0 0;display:none}.astuce.on{display:block}.astuce b{color:var(--ink)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px;margin:18px 0 6px}.map label{margin:8px 0 4px}.map select{padding:9px 10px;font-size:14.5px}
+.apercu{overflow-x:auto;margin:14px 0 0;border-radius:12px;border:1px solid var(--line)}
+.apercu table,.res table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+.apercu th,.apercu td,.res th,.res td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.apercu th,.res th{background:#efe3cf;font-weight:600}
+.res td.n,.res th.n{text-align:right;font-variant-numeric:tabular-nums}.res tr.bas td{background:#fbeee7}.res tr.bas td:first-child{box-shadow:inset 3px 0 var(--terra)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 18px}
+.kpis div{background:#f6ecdc;border-radius:16px;padding:14px 16px}.kpis b{display:block;font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--coffee);line-height:1.1}.kpis span{font-size:13px;color:var(--soft)}
+.res .tablewrap{border-radius:12px;border:1px solid var(--line)}
+.prive{font-size:13.5px;color:var(--soft);margin-top:12px}
+[hidden]{display:none!important}
+</style>
+<script src="/assets/anim.js" defer></script></head><body><header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="/#outils">Les outils</a><a href="/guides/">Guides</a><a href="/espace/" id="lienCompte">Mon espace</a></nav></header>
+<main class="pg">
+<span class="hand">Toutes les caisses</span>
+<h1>Brancher ma caisse</h1>
+<p class="chapo">Tasse Nette lit vos ventes, sans jamais rien modifier, et calcule ce que vous gardez sur chaque boisson. Choisissez votre caisse : en un clic quand c'est possible, sinon avec son fichier d'export.</p>
+
+<section class="carte" aria-labelledby="t1">
+ <h2 id="t1">Quelle est votre caisse ?</h2>
+ <p class="sous" id="etatCompte">Connectez-vous pour brancher une caisse en un clic.</p>
+ <div class="caisses" id="caisses"></div>
+ <p class="msg" id="msg" role="status"></p>
+</section>
+
+<section class="carte" id="fichier" aria-labelledby="t2">
+ <h2 id="t2">Avec le fichier de votre caisse</h2>
+ <p class="sous">Toutes les caisses savent exporter leurs ventes. Déposez le fichier tel quel (CSV ou Excel) : Tasse Nette reconnaît seul les colonnes.</p>
+ <p class="astuce" id="astuce" aria-live="polite"></p>
+ <label class="depot" id="depot"><b>Déposer l'export des ventes</b><span>ou cliquer pour le choisir · .csv, .xlsx</span>
+  <input type="file" id="f" accept=".csv,.txt,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="vh" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+ <div id="etape2" hidden>
+  <p class="sous" id="resume" style="margin-top:18px"></p>
+  <div class="map" id="map"></div>
+  <div class="apercu" id="apercu"></div>
+  <div class="actions"><button class="btn" id="calculer">Calculer mes marges</button><span class="sous" id="compte" style="margin:0"></span></div>
+ </div>
+ <p class="prive">Le fichier reste sur votre ordinateur : seuls les produits, quantités, montants et heures de vente sont envoyés pour le calcul, et rien n'est conservé.</p>
+</section>
+
+<section class="carte res" id="res" hidden aria-live="polite"></section>
+</main>
+<script>
+const CLIC = [['sumup', 'SumUp'], ['zettle', 'Zettle'], ['square', 'Square']];
+// Caisses sans branchement direct pour l'instant : leur fichier d'export suffit
+const FICHIER = ['Lightspeed', 'Zelty', 'SumUp Caisse Pro', 'Hiboutik', "L'Addition", 'Popina', 'Innovorder', 'Cashpad', 'Autre caisse'];
+let session = null, etat = {}, lu = null;
+const api = (a, opts = {}) => fetch('/api/caisse?action=' + a + (opts.q || ''), { method: opts.m || 'GET', headers: { authorization: 'Bearer ' + session.access_token, ...(opts.body ? { 'content-type': 'application/json' } : {}) }, body: opts.body })
+ .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.erreur || (j.aConfigurer ? 'Ce branchement arrive bientôt.' : 'Service momentanément indisponible')); return j; });
+const eur = (n) => n == null ? '–' : n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+const pasConnecte = () => `<a href="/connexion/?retour=/brancher-ma-caisse/">Connectez-vous</a> (ou <a href="/inscription/">créez un compte gratuit</a>)`;
+
+function dessinerCaisses() {
+ $('caisses').innerHTML = CLIC.map(([id, nom]) => {
+  const e = etat[id] || {}, txt = e.branchee ? 'Branchée ✓' : e.disponible === false ? 'Bientôt en un clic' : 'En un clic';
+  return `<button type="button" class="${e.disponible === false ? '' : 'clic'} ${e.branchee ? 'on' : ''}" data-clic="${id}"><b>${nom}</b><small>${txt}</small></button>`;
+ }).join('') + FICHIER.map((nom, i) => `<button type="button" data-fichier="${i}"><b>${esc(nom)}</b><small>Par fichier d'export</small></button>`).join('');
+}
+dessinerCaisses();
+
+$('caisses').addEventListener('click', async (ev) => {
+ const b = ev.target.closest('button'); if (!b) return;
+ if (b.dataset.fichier != null) {
+  const nom = FICHIER[b.dataset.fichier];
+  tnEvent('caisse_choisie', { caisse: nom, mode: 'fichier' });
+  $('astuce').innerHTML = `<b>${esc(nom)}</b> : dans votre caisse, cherchez l'export des ventes (souvent dans Rapports, Statistiques ou Ventes). Choisissez le détail par article, sur 30 jours ou plus, en CSV ou Excel.`;
+  $('astuce').classList.add('on');
+  return $('fichier').scrollIntoView({ behavior: 'smooth' });
+ }
+ const id = b.dataset.clic, e = etat[id] || {};
+ tnEvent('caisse_choisie', { caisse: id, mode: 'clic' });
+ if (!session) { $('msg').className = 'msg on err'; $('msg').innerHTML = pasConnecte() + ' pour brancher votre caisse en un clic.'; return; }
+ if (e.branchee) return (location.href = '/caisse/');
+ if (e.disponible === false) { message("Ce branchement en un clic arrive bientôt. En attendant, utilisez le fichier d'export de votre caisse, ci-dessous."); return $('fichier').scrollIntoView({ behavior: 'smooth' }); }
+ b.disabled = true;
+ try { location.href = (await api('lien', { q: '&caisse=' + id, m: 'POST' })).url; } catch (err) { message(err.message); b.disabled = false; }
+});
+
+if (tn) tn.auth.getSession().then(async ({ data }) => {
+ session = data.session;
+ if (!session) { $('etatCompte').innerHTML = pasConnecte() + ' pour brancher une caisse en un clic ou calculer vos marges.'; $('lienCompte').textContent = 'Se connecter'; $('lienCompte').href = '/connexion/?retour=/brancher-ma-caisse/'; return; }
+ $('etatCompte').textContent = 'SumUp, Zettle et Square se branchent en un clic. Pour les autres caisses, le fichier d\'export suffit.';
+ try { etat = Object.fromEntries((await api('etat')).caisses.map((c) => [c.id, c])); dessinerCaisses(); } catch (e) {}
+});
+
+// ---- Fichier ----
+const depot = $('depot');
+['dragenter', 'dragover'].forEach((t) => depot.addEventListener(t, (e) => { e.preventDefault(); depot.classList.add('survol'); }));
+['dragleave', 'drop'].forEach((t) => depot.addEventListener(t, (e) => { e.preventDefault(); depot.classList.remove('survol'); }));
+depot.addEventListener('drop', (e) => e.dataTransfer.files[0] && lire(e.dataTransfer.files[0]));
+$('f').addEventListener('change', (e) => e.target.files[0] && lire(e.target.files[0]));
+
+async function lire(f) {
+ $('res').hidden = true;
+ if (f.size > 40e6) return alerte('Fichier trop lourd (40 Mo au plus). Exportez une période plus courte.');
+ try { lu = await TNImport.lireFichier(f); } catch (e) { return alerte("Ce fichier n'a pas pu être lu. Exportez-le en CSV ou en Excel (.xlsx)."); }
+ tnEvent('import_ventes_lu', { colonnes: Object.keys(lu.map).join(',') });
+ $('resume').innerHTML = `<b>${esc(f.name)}</b> · ${(lu.lignes.length - lu.debut - 1).toLocaleString('fr-FR')} lignes. Vérifiez les colonnes reconnues :`;
+ $('map').innerHTML = Object.entries(TNImport.NOMS_ROLES).map(([r, nom]) => `<div><label for="m-${r}">${nom}${['nom', 'date'].includes(r) ? ' *' : ''}</label><select id="m-${r}" data-r="${r}"><option value="">—</option>${lu.entetes.map((h, i) => `<option value="${i}" ${lu.map[r] === i ? 'selected' : ''}>${esc(h || 'Colonne ' + (i + 1))}</option>`).join('')}</select></div>`).join('');
+ $('apercu').innerHTML = `<table><thead><tr>${lu.entetes.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${lu.lignes.slice(lu.debut + 1, lu.debut + 6).map((l) => `<tr>${lu.entetes.map((_, i) => `<td>${esc(cellule(l[i]))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ $('etape2').hidden = false; verifier();
+}
+const cellule = (x) => x && typeof x === 'object' ? (TNImport.date(x) && x.n > 20000 && x.n < 80000 ? new Date(TNImport.date(x)).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : String(x.n)) : String(x ?? '');
+function alerte(t) { $('etape2').hidden = true; $('resume').textContent = ''; $('res').hidden = false; $('res').innerHTML = `<p class="msg on err" style="margin:0">${esc(t)}</p>`; }
+$('map').addEventListener('change', (e) => { const s = e.target; if (s.dataset.r) { lu.map[s.dataset.r] = s.value === '' ? undefined : +s.value; verifier(); } });
+function verifier() {
+ const manque = ['nom', 'date'].filter((r) => lu.map[r] == null).map((r) => TNImport.NOMS_ROLES[r]);
+ $('calculer').disabled = !!manque.length || !session;
+ $('compte').innerHTML = !session ? pasConnecte() + ' pour calculer vos marges.' : manque.length ? 'Indiquez la colonne : ' + manque.join(', ') + '.' : '';
+}
+
+$('calculer').addEventListener('click', async () => {
+ const { ventes, refus } = TNImport.ventes(lu.lignes, lu.debut, lu.map);
+ if (!ventes.length) return alerte('Aucune vente datée reconnue. Vérifiez les colonnes Produit et Date.');
+ const nb = ventes.reduce((t, v) => t + v.lignes.length, 0);
+ if (nb > 60000) return alerte('Trop de lignes (60 000 au plus). Exportez une période plus courte, 1 à 3 mois.');
+ $('calculer').disabled = true; $('calculer').textContent = 'Calcul en cours…';
+ try {
+  const r = await api('import', { m: 'POST', body: JSON.stringify({ ventes: ventes.map((v) => [v.date, v.lignes.map((l) => [l.nom, l.quantite, l.montant])]) }) });
+  tnEvent('import_ventes_calcule', { ventes: r.ventes });
+  afficher(r, refus);
+ } catch (e) { alerte(e.message); }
+ $('calculer').disabled = false; $('calculer').textContent = 'Calculer mes marges';
+});
+
+function afficher(r, refus) {
+ const avecMarge = r.produits.filter((p) => p.marge_unitaire != null), bas = new Set(avecMarge.slice().sort((a, b) => a.marge_unitaire - b.marge_unitaire).slice(0, 3).map((p) => p.nom));
+ const jj = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+ $('res').hidden = false;
+ $('res').innerHTML = `<span class="hand">Vos vrais chiffres</span><h2>Du ${jj(r.periode[0])} au ${jj(r.periode[1])}</h2>
+ <p class="sous">${r.ventes.toLocaleString('fr-FR')} ventes lues${refus.sans_date ? ` · ${refus.sans_date} lignes sans date ignorées` : ''}${r.heure_de_pointe ? ' · heure de pointe : ' + esc(r.heure_de_pointe) : ''}</p>
+ <div class="kpis"><div><b>${eur(r.ca_total)}</b><span>chiffre d'affaires</span></div><div><b>${eur(r.marge_boissons)}</b><span>gardés sur les boissons reconnues</span></div><div><b>${r.boissons.toLocaleString('fr-FR')}</b><span>boissons reconnues</span></div></div>
+ <div class="tablewrap"><table><thead><tr><th>Produit</th><th class="n">Vendus</th><th class="n">Prix moyen</th><th class="n">Coût par tasse</th><th class="n">Gardé par tasse</th></tr></thead><tbody>
+ ${r.produits.slice(0, 40).map((p) => `<tr class="${bas.has(p.nom) ? 'bas' : ''}"><td>${esc(p.nom)}</td><td class="n">${p.vendus.toLocaleString('fr-FR')}</td><td class="n">${eur(p.prix_moyen)}</td><td class="n">${eur(p.cout_tasse)}</td><td class="n">${eur(p.marge_unitaire)}</td></tr>`).join('')}
+ </tbody></table></div>
+ ${bas.size ? `<p class="sous" style="margin-top:12px">En rouge : vos ${bas.size} boissons les moins rentables.</p>` : ''}
+ ${r.sans_recette.length ? `<p class="sous">Sans coût connu (${r.sans_recette.length}) : ${esc(r.sans_recette.slice(0, 12).join(', '))}${r.sans_recette.length > 12 ? '…' : ''}. <a href="/mes-prix/">Renseignez vos prix d'achat</a> pour les calculer.</p>` : ''}`;
+ $('res').scrollIntoView({ behavior: 'smooth' });
+}
+</script></body></html>
