@@ -1,9 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /espace/
-Disallow: /connexion/
-Disallow: /pilotage/
-Disallow: /veille/
+# Pages privées : non bloquées ici pour que Google lise leur balise noindex
+# (un blocage robots.txt l'empêcherait de la voir et pourrait les indexer quand même).
 Disallow: /api/
 
 Sitemap: https://www.tassenette.fr/sitemap.xml
