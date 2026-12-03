@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baromètre du prix des boissons en coffee shop · Tasse Nette</title>
+<meta name="description" content="Chaque mois, le prix de vente, le coût et la marge médians de l'espresso, du cappuccino ou du latte dans les coffee shops indépendants en France, et les hausses des prix d'achat.">
+<link rel="canonical" href="https://www.tassenette.fr/barometre/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Tasse Nette">
+<meta property="og:title" content="Le baromètre du prix des boissons en coffee shop"><meta property="og:description" content="Prix, coût et marge médians par boisson, mois par mois, et les hausses des prix d'achat.">
+<meta property="og:url" content="https://www.tassenette.fr/barometre/"><meta property="og:image" content="https://www.tassenette.fr/assets/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/compte.css">
+<script src="/assets/vendor/supabase-js-2.45.4/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"></script>
+<script src="/assets/compte.js"></script>
+<script src="/assets/suivi.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.intro{max-width:720px;padding:18px 0 26px}
+.intro h1{font-size:clamp(32px,5vw,50px);margin:8px 0 14px;letter-spacing:-.01em}.intro h1 em{color:var(--crema-t);font-weight:500}
+.intro p{font-size:18px;color:var(--soft);margin:0;max-width:58ch}
+.bloc{background:var(--paper);border-radius:24px;padding:24px 24px 20px;margin-bottom:20px;box-shadow:0 1px 0 var(--line)}
+.bloc h2{font-size:24px;margin:0 0 4px}.bloc .sous{color:var(--soft);font-size:14.5px;margin:0 0 16px;max-width:62ch}
+.compteur{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#f6ede0;border-radius:18px;padding:16px 18px}
+.compteur b{font-family:Fraunces,Georgia,serif;font-size:44px;line-height:1;color:var(--coffee)}
+.compteur p{margin:0;font-size:14.5px;color:var(--soft);flex:1;min-width:220px}
+.jauge5{display:flex;gap:5px;margin-top:8px}.jauge5 i{width:26px;height:8px;border-radius:999px;background:#e6d6bf}.jauge5 i.on{background:var(--coffee)}
+.tablewrap{overflow-x:auto}
+.tab{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.tab th{font-weight:600;font-size:12px;color:var(--soft);text-align:right;padding:0 8px 8px;border-bottom:1px solid var(--line)}.tab th:first-child{text-align:left;padding-left:0}
+.tab td{padding:9px 8px;text-align:right;border-bottom:1px dashed #eadac4}.tab td:first-child{text-align:left;padding-left:0;font-weight:500}
+.up{color:var(--terra);font-weight:600}.down{color:var(--ok);font-weight:600}
+.vide{color:var(--soft);font-size:14.5px;margin:0}
+.tem{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tem figure{margin:0;background:#fff;border:1px solid #efdfc8;border-radius:18px;padding:16px 18px}
+.tem .g{font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--ok)}.tem .g small{font:500 13px Inter,sans-serif;color:var(--soft)}
+.tem blockquote{margin:8px 0;font-size:15px}.tem figcaption{font-size:13px;color:var(--soft)}
+.methode{font-size:13px;color:var(--soft);line-height:1.55}
+footer{padding:8px 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--soft)}
+</style>
+<script src="/assets/anim.js" defer></script></head><body>
+<header class="top"><a class="logo" href="/">Tasse Nette</a><nav><a href="/#outils">Les outils</a><a href="/guides/">Guides</a><a href="/connexion/" id="nav-compte">Se connecter</a></nav></header>
+<main class="wrap">
+<div class="intro">
+ <span class="hand">Chaque mois, avec de vrais cafés</span>
+ <h1>Le baromètre du prix <em>des boissons</em></h1>
+ <p>Combien coûte un cappuccino à servir, combien il se vend et ce qu'il laisse, dans les coffee shops indépendants en France. Uniquement des cartes réelles, jamais de chiffres inventés.</p>
+</div>
+
+<section class="bloc" aria-labelledby="b1">
+ <h2 id="b1">Prix et marge médians par boisson</h2>
+ <p class="sous" id="b1-sous">Dernier mois publié. Chaque ligne réunit au moins 5 cafés, sans qu'aucun ne soit reconnaissable.</p>
+ <div id="national"><p class="vide">Chargement…</p></div>
+</section>
+
+<section class="bloc" aria-labelledby="b2" id="bloc-region" hidden>
+ <h2 id="b2">Par région</h2>
+ <p class="sous">Cappuccino, prix de vente médian. Une région n'apparaît qu'à partir de 5 cafés.</p>
+ <div class="tablewrap" id="region"></div>
+</section>
+
+<section class="bloc" aria-labelledby="b3">
+ <h2 id="b3">Prix d'achat : ce qui bouge</h2>
+ <p class="sous">Prix affichés en ligne par des fournisseurs, relevés chaque lundi par Tasse Nette, ramenés au kilo, au litre ou au mille, hors taxe. Une variation n'est signalée qu'après 4 semaines de relevés.</p>
+ <div class="tablewrap" id="achats"><p class="vide">Chargement…</p></div>
+</section>
+
+<section class="bloc" aria-labelledby="b4" id="bloc-tem" hidden>
+ <h2 id="b4">Ils ont mesuré leur gain</h2>
+ <p class="sous">Montants calculés par Tasse Nette à partir de leur carte avant et après, à ventes égales, publiés avec leur accord.</p>
+ <div class="tem" id="tem"></div>
+</section>
+
+<section class="bloc">
+ <h2>Comment c'est calculé</h2>
+ <p class="methode">Les cafés qui font leur <a href="/ma-fiche/">fiche de rentabilité</a> et cochent la case de partage ajoutent leur carte au baromètre, sans leur nom. Pour chaque mois, nous prenons la dernière carte de chaque café, puis la médiane entre cafés : la moitié vend plus cher, l'autre moins cher. Le coût comprend le café, le lait, les autres ingrédients, le gobelet pour la part à emporter et l'électricité de la machine ; pas le loyer ni les salaires. La marge est calculée sur le prix hors TVA (10 %). Une case qui réunit moins de 5 cafés n'est jamais publiée. Les cartes d'exemple du site sont exclues. Chaque café peut retirer son accord à tout moment depuis sa fiche.</p>
+</section>
+
+<footer><a href="/">Accueil</a><a href="/ma-fiche/">Ma fiche de rentabilité</a><a href="/carte/">Carte des prix d'achat</a><a href="/marche/">Le marché</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="#" data-tn-cookies>Gérer les cookies</a></footer>
+</main>
+<script>
+const NOMS = { esp: 'Espresso', all: 'Café allongé / americano', cor: 'Cortado / noisette', flat: 'Flat white', cap: 'Cappuccino', lat: 'Latte', ice: 'Iced latte', moc: 'Mocha', cho: 'Chocolat chaud', chai: 'Chai latte', mat: 'Matcha latte', the: 'Thé', cold: 'Cold brew' };
+const ORDRE = Object.keys(NOMS), eur = (x) => (+x).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+const mois = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+const pc = (x) => (x > 0 ? '+' : '') + (x * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %';
+function indispo(id) { $(id).innerHTML = '<p class="vide">Indisponible pour le moment depuis votre connexion. Réessayez dans un instant.</p>'; }
+(async () => {
+ if (!tn) { ['national', 'achats'].forEach(indispo); return; }
+ const [b, r, n, cat, h, t] = await Promise.all([tn.rpc('barometre'), tn.rpc('barometre', { p_niveau: 'region' }), tn.rpc('participants_barometre'),
+  tn.from('derniers_prix_catalogue').select('produit,libelle,site,prix_unitaire_ht,releve_le'), tn.rpc('hausses_catalogue'), tn.rpc('temoignages_publies')]);
+ // 1. National
+ const B = b.data || [], nb = n.data || 0;
+ if (b.error) indispo('national');
+ else if (!B.length) {
+  $('b1-sous').textContent = 'Le baromètre se construit avec les cafés participants. Les premiers chiffres paraissent dès que 5 cafés ont partagé leur carte.';
+  $('national').innerHTML = `<div class="compteur"><b>${nb}</b><p>café${nb > 1 ? 's' : ''} participant${nb > 1 ? 's' : ''} à ce jour.<span class="jauge5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= nb ? 'on' : ''}"></i>`).join('')}</span></p><a class="btn" href="/ma-fiche/">Ajouter ma carte</a></div>`;
+ } else {
+  const ms = [...new Set(B.map((x) => x.mois))].sort(), der = ms[ms.length - 1], prec = ms[ms.length - 2];
+  const L = B.filter((x) => x.mois === der).sort((a, c) => ORDRE.indexOf(a.boisson) - ORDRE.indexOf(c.boisson));
+  const avant = (k) => B.find((x) => x.mois === prec && x.boisson === k);
+  $('b1-sous').textContent = `${mois(der)} · ${nb} cafés participants. Chaque ligne réunit au moins 5 cafés, sans qu'aucun ne soit reconnaissable.`;
+  $('national').innerHTML = `<div class="tablewrap"><table class="tab"><thead><tr><th>Boisson</th><th>Prix de vente</th><th>Coût</th><th>Marge</th>${prec ? '<th>Prix sur un mois</th>' : ''}<th>Cafés</th></tr></thead><tbody>${L.map((x) => { const a = avant(x.boisson), v = a ? x.prix_ttc / a.prix_ttc - 1 : null;
+   return `<tr><td>${esc(NOMS[x.boisson] || x.boisson)}</td><td>${eur(x.prix_ttc)}</td><td>${eur(x.cout_ht)}</td><td>${x.marge_pct} %</td>${prec ? `<td class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v == null ? '–' : pc(v)}</td>` : ''}<td>${x.nb_cafes}</td></tr>`; }).join('')}</tbody></table></div>`;
+ }
+ // 2. Régions (cappuccino, dernier mois)
+ const R = (r.data || []).filter((x) => x.boisson === 'cap'), dr = R.map((x) => x.mois).sort().pop();
+ if (R.length) { $('bloc-region').hidden = false; $('region').innerHTML = `<table class="tab"><thead><tr><th>Région</th><th>Cappuccino</th><th>Marge</th><th>Cafés</th></tr></thead><tbody>${R.filter((x) => x.mois === dr).sort((a, c) => c.prix_ttc - a.prix_ttc).map((x) => `<tr><td>${esc(x.zone)}</td><td>${eur(x.prix_ttc)}</td><td>${x.marge_pct} %</td><td>${x.nb_cafes}</td></tr>`).join('')}</tbody></table>`; }
+ // 3. Prix d'achat relevés
+ if (cat.error) indispo('achats');
+ else { const H = {}; (h.data || []).forEach((x) => H[x.produit] = x); const U = { cafe_grains: '/kg', lait_entier: '/L', avoine_barista: '/L', chocolat_poudre: '/kg', gobelet_8oz: '/1 000' };
+  const C = (cat.data || []).sort((a, c) => a.produit.localeCompare(c.produit));
+  $('achats').innerHTML = C.length ? `<table class="tab"><thead><tr><th>Produit</th><th>Prix HT</th><th>Sur 4 semaines</th><th>Relevé le</th></tr></thead><tbody>${C.map((x) => { const v = H[x.produit];
+   return `<tr><td>${esc(x.libelle || x.produit)}<br><small style="font-weight:400;color:var(--soft)">${esc(x.site)}</small></td><td>${eur(x.prix_unitaire_ht)}${U[x.produit] || ''}</td><td class="${v ? (v.variation > 0 ? 'up' : 'down') : ''}">${v ? pc(+v.variation) : 'stable ou trop récent'}</td><td>${new Date(x.releve_le).toLocaleDateString('fr-FR')}</td></tr>`; }).join('')}</tbody></table>` : '<p class="vide">Aucun relevé pour le moment.</p>'; }
+ // 4. Témoignages publiés
+ const T = t.data || [];
+ if (T.length) { $('bloc-tem').hidden = false; $('tem').innerHTML = T.map((x) => `<figure><div class="g">${+x.gain_mois >= 0 ? '+' : ''}${eur(x.gain_mois)} <small>de marge par mois</small></div><blockquote>« ${esc(x.texte)} »</blockquote><figcaption>${esc(x.signature)}${x.depart ? ' · mesuré du ' + new Date(x.depart + 'T12:00:00').toLocaleDateString('fr-FR') + ' au ' + new Date(x.actuel + 'T12:00:00').toLocaleDateString('fr-FR') : ''}</figcaption></figure>`).join(''); }
+})();
+</script>
+</body></html>

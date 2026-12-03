@@ -25,7 +25,9 @@
 <p class="small"><a href="#" id="oubli">Mot de passe oublié ?</a> · <a href="/inscription/">Créer un compte gratuit</a></p>
 </main>
 <script>
-if (tn) tn.auth.getSession().then(({ data }) => { if (data.session) location.href = '/espace/'; });
+// Retour après connexion : seulement un chemin de ce site (jamais une autre adresse)
+const RETOUR = ((r) => (/^\/[a-z0-9\-\/]*$/i.test(r || '') && !r.startsWith('//') ? r : '/espace/'))(new URLSearchParams(location.search).get('retour'));
+if (tn) tn.auth.getSession().then(({ data }) => { if (data.session) location.href = RETOUR; });
 else { message(TN_INDISPO); $('go').disabled = true; }
 $('f').addEventListener('submit', async (e) => {
   e.preventDefault(); if (!tn) return message(TN_INDISPO);
@@ -36,7 +38,7 @@ $('f').addEventListener('submit', async (e) => {
   $('go').disabled = false;
   if (error) return message(traduire(error));
   tnEvent('login', { method: 'email' });
-  location.href = '/espace/';
+  location.href = RETOUR;
 });
 $('oubli').addEventListener('click', async (e) => {
   e.preventDefault(); const email = $('email').value.trim();
