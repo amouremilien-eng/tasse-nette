@@ -36,6 +36,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
 .you b{font-family:Fraunces,serif;font-size:20px;color:var(--coffee)}.you span{display:block;font-size:11.5px;color:var(--soft)}
 .r{text-align:right}
 .scale{position:relative;height:38px}
+.scale::before{content:'';position:absolute;left:0;right:0;top:18px;height:2px;border-radius:2px;background:var(--line)}
 .scale .band{position:absolute;top:15px;height:8px;border-radius:99px;background:var(--kraft)}
 .scale .med{position:absolute;top:10px;width:2px;height:18px;background:var(--coffee);border-radius:2px}
 .scale .dot{position:absolute;top:12px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2.5px solid var(--paper);box-shadow:0 0 0 1.5px currentColor;background:currentColor}
@@ -57,6 +58,8 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
 .step{background:var(--paper);border-radius:20px;padding:16px 18px}
 .step .hand{font-size:22px}.step h3{font-size:17px;margin:4px 0}.step p{margin:0;font-size:13.5px;color:var(--soft)}
 .foot{font-size:12.5px;color:var(--soft);padding:0 4px}
+#saisie-info a,.foot a{color:var(--coffee);font-weight:600;text-decoration-color:var(--crema);text-underline-offset:3px}#saisie-info a:hover,.foot a:hover{color:var(--terra)}
+#fprix select{background:#fff;color:var(--ink);appearance:none;-webkit-appearance:none;padding-right:34px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b4226' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 @media (max-width:860px){.hero,.two{grid-template-columns:1fr}.hero h1{font-size:30px}.steps{grid-template-columns:1fr}
  .row{grid-template-columns:1fr auto;grid-template-areas:"p y" "s s" "g e"}.row.head{display:none}
  .row>.p{grid-area:p}.row>.you{grid-area:y;text-align:right}.row>.scale{grid-area:s}.row>.gap{grid-area:g}.row>.eur{grid-area:e}}
@@ -100,8 +103,8 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;text-wrap:b
     <div style="font-size:13.5px;color:var(--soft)" id="saisie-info">Recopiez une ligne de facture : le prix hors taxe ramené à l'unité, et ce que vous en achetez par mois.</div>
     <form id="fprix" novalidate style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px">
       <label style="font-size:13px;font-weight:600">Produit<select id="sp" style="width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1.5px solid rgba(107,66,38,.18);font:15px Inter,sans-serif"></select></label>
-      <label style="font-size:13px;font-weight:600"><span id="su">Prix HT</span><input id="sx" type="number" inputmode="decimal" step="0.01" min="0" style="width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1.5px solid rgba(107,66,38,.18);font:15px Inter,sans-serif"></label>
-      <label style="font-size:13px;font-weight:600"><span id="sq">Quantité par mois</span><input id="sm" type="number" inputmode="decimal" step="0.1" min="0" style="width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1.5px solid rgba(107,66,38,.18);font:15px Inter,sans-serif"></label>
+      <label style="font-size:13px;font-weight:600"><span id="su">Prix HT</span><input id="sx" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" style="width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1.5px solid rgba(107,66,38,.18);font:15px Inter,sans-serif"></label>
+      <label style="font-size:13px;font-weight:600"><span id="sq">Quantité par mois</span><input id="sm" type="text" inputmode="decimal" autocomplete="off" style="width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1.5px solid rgba(107,66,38,.18);font:15px Inter,sans-serif"></label>
       <button style="align-self:end;border:0;border-radius:999px;background:var(--coffee,#6b4226);color:#fff8ee;font:600 15px Inter,sans-serif;padding:12px 18px;cursor:pointer">Enregistrer</button>
     </form>
     <div id="msg" class="msg" role="status" style="margin-top:10px;font-size:14px"></div>
@@ -169,7 +172,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-k]');if(a&
  const {data:L}=await tn.from('lignes').select('produit,prix_ht,quantite,date_achat,id').eq('cafe_id',c.id).order('date_achat',{ascending:false}).order('id',{ascending:false});
  P.forEach(p=>{const l=(L||[]).find(x=>x.produit===p.k);p.you=l?+l.prix_ht:null;p.mois=l&&l.quantite?+l.quantite:0});
  await medianes();render();
- $('fprix').addEventListener('submit',async e=>{e.preventDefault();const k=$('sp').value,v=+$('sx').value,q=+$('sm').value||null;
+ $('fprix').addEventListener('submit',async e=>{e.preventDefault();const k=$('sp').value,v=+$('sx').value.replace(',','.').replace(/\s/g,''),q=+$('sm').value.replace(',','.').replace(/\s/g,'')||null;
   if(!(v>0))return message('Indiquez un prix hors taxe supérieur à 0.');
   const {error}=await tn.from('lignes').insert({cafe_id:c.id,produit:k,prix_ht:v,quantite:q});
   if(error)return message(traduire(error));

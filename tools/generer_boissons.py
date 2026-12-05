@@ -33,7 +33,7 @@ def nombre(x, dec=2):
 
 
 def eur(x, dec=2):
-    return nombre(x, dec) + " €"
+    return nombre(x, dec) + "\u00a0€"
 
 
 def pct(x):
@@ -166,7 +166,7 @@ PIED = """<div data-tn-question></div>
 </body></html>
 """
 
-CSS_CALC = """<style>.mc{background:var(--paper);border-radius:20px;padding:20px 22px 22px;margin:28px 0}.mc h2{margin-top:0}.mc fieldset{border:0;padding:0;margin:0;min-width:0}.mc legend{font-weight:600;font-size:15.5px;padding:0;margin-top:14px}.mc label{font-weight:500;color:var(--soft);margin:6px 0 4px}.mc .row{gap:10px}.mc-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:18px}.mc-res div{background:#efe3cf;border-radius:14px;padding:12px 14px}.mc-res b{display:block;font-family:Fraunces,Georgia,serif;font-size:24px;color:var(--coffee)}.mc-res span{font-size:13.5px;color:var(--soft)}.mc .note{font-size:14px;color:var(--soft);margin:12px 0 0}.art .hyp{font-size:14px;color:var(--soft)}.art .hyp li{font-size:14px;line-height:1.55}</style>
+CSS_CALC = """<style>.mc{background:var(--paper);border-radius:20px;padding:20px 22px 22px;margin:28px 0}.mc h2{margin-top:0}.mc fieldset{border:0;padding:0;margin:0;min-width:0}.mc legend{font-weight:600;font-size:15.5px;padding:0;margin-top:14px}.mc label{font-weight:500;color:var(--soft);margin:6px 0 4px}.mc .row{gap:10px}.mc-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:18px}.mc-res div{background:#efe3cf;border-radius:14px;padding:12px 14px}.mc-res b{display:block;font-family:Fraunces,Georgia,serif;font-size:24px;color:var(--coffee)}.mc-res span{font-size:13.5px;color:var(--soft)}.mc .note{font-size:14px;color:var(--soft);margin:12px 0 0}.art .hyp{font-size:14px;color:var(--soft)}.art .hyp li{font-size:14px;line-height:1.55}@media(max-width:600px){.mc fieldset:not([data-f]) .row{grid-template-columns:1fr}.tablewrap table{overflow:visible;font-size:14px}.tablewrap th,.tablewrap td{padding:9px 7px}.tablewrap th:first-child,.tablewrap td:first-child{position:sticky;left:0;z-index:1;background:var(--paper,#fffaf1);box-shadow:1px 0 0 var(--line)}.tablewrap th:first-child{background:#efe3cf}}</style>
 """
 
 SCRIPT_CALC = """<script>(function(){var f=document.querySelector('.mc-f');if(!f)return;var slug=f.getAttribute('data-slug'),vu=false;
@@ -226,8 +226,8 @@ def calculateur(b, lignes):
         u_dose = "nombre" if i["unite"] == "pièce" else i["unite"]
         champs.append(
             f'<fieldset data-f="{facteur(i["unite"])}"><legend>{html.escape(i["nom"])}</legend><div class="row">'
-            f'<div><label for="d-{k}">Quantité ({u_dose})</label><input id="d-{k}" data-k="d" type="number" inputmode="decimal" step="any" min="0" value="{l["dose"]}"></div>'
-            f'<div><label for="p-{k}">Prix HT ({i["unite_prix"]})</label><input id="p-{k}" data-k="p" type="number" inputmode="decimal" step="any" min="0" value="{i["prix"]}"></div>'
+            f'<div><label for="d-{k}">Quantité ({u_dose})</label><input id="d-{k}" data-k="d" type="text" inputmode="decimal" value="{str(l["dose"]).replace(".", ",")}"></div>'
+            f'<div><label for="p-{k}">Prix HT ({i["unite_prix"]})</label><input id="p-{k}" data-k="p" type="text" inputmode="decimal" value="{str(i["prix"]).replace(".", ",")}"></div>'
             f"</div></fieldset>")
     tva = b.get("tva", 10)
     opts = "".join(f'<option value="{v}"{" selected" if v == tva else ""}>{t}</option>' for v, t in
@@ -236,7 +236,7 @@ def calculateur(b, lignes):
 <p class="note" style="margin-top:0">Mettez vos doses et vos prix d'achat hors taxe tels qu'ils figurent sur vos factures. Rien n'est enregistré.</p>
 <form class="mc-f" data-slug="{b['slug']}" novalidate>
 {chr(10).join(champs)}
-<fieldset><legend>Prix de vente</legend><div class="row"><div><label for="mc-pv">Prix TTC (€)</label><input id="mc-pv" type="number" inputmode="decimal" step="0.1" min="0" value="{b['prix_ttc']}"></div>
+<fieldset><legend>Prix de vente</legend><div class="row"><div><label for="mc-pv">Prix TTC (€)</label><input id="mc-pv" type="text" inputmode="decimal" value="{('%.2f' % b['prix_ttc']).replace(".", ",")}"></div>
 <div><label for="mc-tva">TVA</label><select id="mc-tva">{opts}</select></div></div></fieldset>
 <div class="mc-res" aria-live="polite"><div><b data-o="cout">–</b><span>coût matière</span></div><div><b data-o="marge">–</b><span>marge brute par tasse</span></div><div><b data-o="coef">–</b><span>coefficient</span></div><div><b data-o="part">–</b><span>part matière</span></div></div>
 </form>

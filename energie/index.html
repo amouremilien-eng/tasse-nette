@@ -12,6 +12,7 @@
 .wrap{max-width:1360px;margin:0 auto;padding:22px max(16px,2.5vw) 50px}
 .bar{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}.logo{width:42px;height:42px;border-radius:12px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--d);font-size:20px}
 .bar input{font:700 16px var(--b);border:0;background:transparent;width:260px;color:var(--ink)}
+#lg.logo{display:flex;flex:none;line-height:1}.bar{flex-wrap:nowrap}.bar>div:last-child{flex:1;min-width:0}.bar input{max-width:100%}
 h1{font-family:var(--d);font-weight:500;font-size:32px;margin:0 0 4px}.hi{color:var(--mut);margin:0 0 18px;font-size:15px}
 .card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(60,40,20,.05)}
 .card h2{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 12px;font-weight:700}
@@ -19,7 +20,7 @@ h1{font-family:var(--d);font-weight:500;font-size:32px;margin:0 0 4px}.hi{color:
 .drop{position:relative;display:block;border:2px dashed #e0cdb8;border-radius:18px;padding:26px;text-align:center;cursor:pointer;transition:.2s}.drop:hover,.drop.on{background:var(--tint);border-color:var(--acc)}
 .drop b{display:block;font-size:17px;margin-bottom:6px}.drop span{color:var(--mut)}
 .btn{display:inline-block;border:0;background:var(--ink);color:#fff;padding:11px 18px;border-radius:30px;font:700 14px var(--b);cursor:pointer;margin-top:12px}
-.set{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.set label{font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.set label{font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;gap:4px;justify-content:space-between}
 .set input{font:600 15px var(--b);padding:9px 11px;border:1px solid #e6ddd0;border-radius:10px;background:#fdfaf6;width:100%}
 .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.k{background:var(--card);border-radius:20px;padding:18px}.k small{color:var(--mut);font-size:12.5px}.k b{display:block;font-family:var(--d);font-weight:500;font-size:34px;margin:4px 0}.k span{font-size:12.5px;color:var(--mut)}
 .k.hl{background:var(--acc);color:#fff}.k.hl small,.k.hl span{color:#fff8f3}
@@ -49,7 +50,7 @@ td input{width:70px;font:600 14px var(--b);padding:6px 8px;border:1px solid #e6d
 <button class="btn" id="demo">Ou essayer avec un relevé d'exemple</button><div class="err" id="err"></div></div>
 <div class="card"><h2>2. Les réglages du café</h2><div class="set">
 <label>Ouverture<input type="number" id="open" value="7" min="0" max="23"></label><label>Fermeture<input type="number" id="close" value="20" min="1" max="24"></label>
-<label>Prix du kWh (€ TTC)<input type="number" id="price" value="0.2516" step="0.001"></label><label>Puissance souscrite (kVA)<input type="number" id="kva" value="18"></label>
+<label>Prix du kWh (€ TTC)<input type="text" inputmode="decimal" id="price" value="0,2516"></label><label>Puissance souscrite (kVA)<input type="number" id="kva" value="18"></label>
 <label>Tasses vendues par jour<input type="number" id="cups" value="180"></label><label>Couleur du café<input type="color" id="col" value="#b15a34" style="height:40px;padding:4px"></label></div></div></div>
 
 <div id="res" class="hidden">
@@ -106,7 +107,7 @@ function sample(){
 }
 function render(){
   if(!DATA)return;
-  const o=+$('open').value,c=+$('close').value,pr=+$('price').value,kva=+$('kva').value,cups=+$('cups').value||1,acc=$('col').value;
+  const o=+$('open').value,c=+$('close').value,pr=+$('price').value.replace(',','.')||0,kva=+$('kva').value,cups=+$('cups').value||1,acc=$('col').value;
   document.documentElement.style.setProperty('--acc',acc);document.documentElement.style.setProperty('--tint',acc+'26');
   const nom=$('nom').value.trim()||'Votre café';$('lg').textContent=nom[0].toUpperCase();$('hello').textContent=`Bonjour l’équipe ${nom} 👋`;
   const days=new Set(DATA.map(p=>p.t.toDateString())).size;
