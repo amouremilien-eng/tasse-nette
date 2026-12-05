@@ -33,6 +33,8 @@
 .tab{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
 .tab th{font-weight:600;font-size:12px;color:var(--soft);text-align:right;padding:0 8px 8px;border-bottom:1px solid var(--line)}.tab th:first-child{text-align:left;padding-left:0}
 .tab td{padding:9px 8px;text-align:right;border-bottom:1px dashed #eadac4}.tab td:first-child{text-align:left;padding-left:0;font-weight:500}
+.tab td:not(:first-child){white-space:nowrap}.tab td.neutre{white-space:normal;color:var(--soft);font-size:12.5px;min-width:72px}
+@media(max-width:560px){.bloc{padding:20px 16px 16px}.tab{font-size:13.5px}.tab th{padding:0 6px 8px}.tab td{padding:9px 6px}.tab th:first-child,.tab td:first-child{position:sticky;left:0;background:var(--paper);z-index:1;padding-right:8px}.tab td:first-child{min-width:96px}}
 .up{color:var(--terra);font-weight:600}.down{color:var(--ok);font-weight:600}
 .vide{color:var(--soft);font-size:14.5px;margin:0}
 .tem{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
@@ -86,7 +88,7 @@ footer{padding:8px 0 40px;color:var(--soft);font-size:13.5px;display:flex;flex-w
 const NOMS = { esp: 'Espresso', all: 'Café allongé / americano', cor: 'Cortado / noisette', flat: 'Flat white', cap: 'Cappuccino', lat: 'Latte', ice: 'Iced latte', moc: 'Mocha', cho: 'Chocolat chaud', chai: 'Chai latte', mat: 'Matcha latte', the: 'Thé', cold: 'Cold brew' };
 const ORDRE = Object.keys(NOMS), eur = (x) => (+x).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 const mois = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
-const pc = (x) => (x > 0 ? '+' : '') + (x * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %';
+const pc = (x) => (x > 0 ? '+' : '') + (x * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + '\u00a0%';
 function indispo(id) { $(id).innerHTML = '<p class="vide">Indisponible pour le moment depuis votre connexion. Réessayez dans un instant.</p>'; }
 (async () => {
  if (!tn) { ['national', 'achats'].forEach(indispo); return; }
@@ -103,18 +105,18 @@ function indispo(id) { $(id).innerHTML = '<p class="vide">Indisponible pour le m
   const L = B.filter((x) => x.mois === der).sort((a, c) => ORDRE.indexOf(a.boisson) - ORDRE.indexOf(c.boisson));
   const avant = (k) => B.find((x) => x.mois === prec && x.boisson === k);
   $('b1-sous').textContent = `${mois(der)} · ${nb} cafés participants. Chaque ligne réunit au moins 5 cafés, sans qu'aucun ne soit reconnaissable.`;
-  $('national').innerHTML = `<div class="tablewrap"><table class="tab"><thead><tr><th>Boisson</th><th>Prix de vente</th><th>Coût</th><th>Marge</th>${prec ? '<th>Prix sur un mois</th>' : ''}<th>Cafés</th></tr></thead><tbody>${L.map((x) => { const a = avant(x.boisson), v = a ? x.prix_ttc / a.prix_ttc - 1 : null;
-   return `<tr><td>${esc(NOMS[x.boisson] || x.boisson)}</td><td>${eur(x.prix_ttc)}</td><td>${eur(x.cout_ht)}</td><td>${x.marge_pct} %</td>${prec ? `<td class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v == null ? '–' : pc(v)}</td>` : ''}<td>${x.nb_cafes}</td></tr>`; }).join('')}</tbody></table></div>`;
+  $('national').innerHTML = `<div class="tablewrap"><table class="tab"><thead><tr><th>Boisson</th><th>Prix de vente</th><th>Coût</th><th>Marge</th>${prec ? '<th>Sur 1 mois</th>' : ''}<th>Cafés</th></tr></thead><tbody>${L.map((x) => { const a = avant(x.boisson), v = a ? x.prix_ttc / a.prix_ttc - 1 : null;
+   return `<tr><td>${esc(NOMS[x.boisson] || x.boisson)}</td><td>${eur(x.prix_ttc)}</td><td>${eur(x.cout_ht)}</td><td>${x.marge_pct}&nbsp;%</td>${prec ? `<td class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v == null ? '–' : pc(v)}</td>` : ''}<td>${x.nb_cafes}</td></tr>`; }).join('')}</tbody></table></div>`;
  }
  // 2. Régions (cappuccino, dernier mois)
  const R = (r.data || []).filter((x) => x.boisson === 'cap'), dr = R.map((x) => x.mois).sort().pop();
- if (R.length) { $('bloc-region').hidden = false; $('region').innerHTML = `<table class="tab"><thead><tr><th>Région</th><th>Cappuccino</th><th>Marge</th><th>Cafés</th></tr></thead><tbody>${R.filter((x) => x.mois === dr).sort((a, c) => c.prix_ttc - a.prix_ttc).map((x) => `<tr><td>${esc(x.zone)}</td><td>${eur(x.prix_ttc)}</td><td>${x.marge_pct} %</td><td>${x.nb_cafes}</td></tr>`).join('')}</tbody></table>`; }
+ if (R.length) { $('bloc-region').hidden = false; $('region').innerHTML = `<table class="tab"><thead><tr><th>Région</th><th>Cappuccino</th><th>Marge</th><th>Cafés</th></tr></thead><tbody>${R.filter((x) => x.mois === dr).sort((a, c) => c.prix_ttc - a.prix_ttc).map((x) => `<tr><td>${esc(x.zone)}</td><td>${eur(x.prix_ttc)}</td><td>${x.marge_pct}&nbsp;%</td><td>${x.nb_cafes}</td></tr>`).join('')}</tbody></table>`; }
  // 3. Prix d'achat relevés
  if (cat.error) indispo('achats');
- else { const H = {}; (h.data || []).forEach((x) => H[x.produit] = x); const U = { cafe_grains: '/kg', lait_entier: '/L', avoine_barista: '/L', chocolat_poudre: '/kg', gobelet_8oz: '/1 000' };
+ else { const H = {}; (h.data || []).forEach((x) => H[x.produit] = x); const U = { cafe_grains: '/kg', lait_entier: '/L', avoine_barista: '/L', chocolat_poudre: '/kg', gobelet_8oz: '/1\u00a0000' };
   const C = (cat.data || []).sort((a, c) => a.produit.localeCompare(c.produit));
-  $('achats').innerHTML = C.length ? `<table class="tab"><thead><tr><th>Produit</th><th>Prix HT</th><th>Sur 4 semaines</th><th>Relevé le</th></tr></thead><tbody>${C.map((x) => { const v = H[x.produit];
-   return `<tr><td>${esc(x.libelle || x.produit)}<br><small style="font-weight:400;color:var(--soft)">${esc(x.site)}</small></td><td>${eur(x.prix_unitaire_ht)}${U[x.produit] || ''}</td><td class="${v ? (v.variation > 0 ? 'up' : 'down') : ''}">${v ? pc(+v.variation) : 'stable ou trop récent'}</td><td>${new Date(x.releve_le).toLocaleDateString('fr-FR')}</td></tr>`; }).join('')}</tbody></table>` : '<p class="vide">Aucun relevé pour le moment.</p>'; }
+  $('achats').innerHTML = C.length ? `<table class="tab"><thead><tr><th>Produit</th><th>Prix HT</th><th>4 semaines</th><th>Relevé le</th></tr></thead><tbody>${C.map((x) => { const v = H[x.produit];
+   return `<tr><td>${esc(x.libelle || x.produit)}<br><small style="font-weight:400;color:var(--soft)">${esc(x.site)}</small></td><td>${eur(x.prix_unitaire_ht)}${U[x.produit] || ''}</td><td class="${v ? (v.variation > 0 ? 'up' : 'down') : 'neutre'}">${v ? pc(+v.variation) : 'stable ou trop récent'}</td><td>${new Date(x.releve_le).toLocaleDateString('fr-FR')}</td></tr>`; }).join('')}</tbody></table>` : '<p class="vide">Aucun relevé pour le moment.</p>'; }
  // 4. Témoignages publiés
  const T = t.data || [];
  if (T.length) { $('bloc-tem').hidden = false; $('tem').innerHTML = T.map((x) => `<figure><div class="g">${+x.gain_mois >= 0 ? '+' : ''}${eur(x.gain_mois)} <small>de marge par mois</small></div><blockquote>« ${esc(x.texte)} »</blockquote><figcaption>${esc(x.signature)}${x.depart ? ' · mesuré du ' + new Date(x.depart + 'T12:00:00').toLocaleDateString('fr-FR') + ' au ' + new Date(x.actuel + 'T12:00:00').toLocaleDateString('fr-FR') : ''}</figcaption></figure>`).join(''); }
